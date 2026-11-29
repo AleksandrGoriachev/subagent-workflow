@@ -1,12 +1,12 @@
 {
   "project": "subagent-workflow",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "panelVersion": "0.9.41",
-  "releaseName": "2.8.0 — пред-приёмочный регресс",
+  "releaseName": "2.8.1 — повторная приёмка и рецепт review без --file",
   "packageRoot": "subagent-workflow-v2",
-  "task": "docs/tasks/0201",
-  "releaseCommand": "node tools/release.mjs release 2.8.0",
-  "preflightCommand": "node tools/release.mjs preflight 2.8.0",
+  "task": "docs/tasks/0203",
+  "releaseCommand": "node tools/release.mjs release 2.8.1",
+  "preflightCommand": "node tools/release.mjs preflight 2.8.1",
   "versionCheckCommand": "node tools/check-version.mjs",
   "versionFiles": [
     "VERSION",
@@ -20,7 +20,7 @@
   "panelMetadataField": {
     "file": "package.json",
     "key": "dshPanelVersion",
-    "value": "0.9.40"
+    "value": "0.9.41"
   },
   "credentialSource": {
     "path": "~/.git-credentials",
@@ -41,7 +41,7 @@
   ],
   "failurePolicy": "stop-and-rollback-draft",
   "acceptance": {
-    "task": "docs/tasks/0201",
+    "task": "docs/tasks/0203",
     "rule": "приёмка следует за candidate-коммитом выпуска: вердикт подписывает отдельная сессия приёмщика"
   }
 }
