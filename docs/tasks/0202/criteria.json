@@ -1,0 +1,73 @@
+{
+  "task": "0202",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1",
+      "C2"
+    ],
+    "mustPass": [
+      "C3"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "нужен --file",
+      "C2": "дрейф HEAD"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "check-review --task без --file",
+      "command": "node spec/checks/review-task-arg.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/check-review.mjs"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "REVIEW-TASK OK c1"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "повторная приёмка на своём кандидате",
+      "command": "node spec/checks/accept-reaccept.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/lib/common/git-status.mjs"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "REACCEPT OK"
+      }
+    },
+    {
+      "id": "C3",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
