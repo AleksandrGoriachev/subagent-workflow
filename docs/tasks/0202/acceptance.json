@@ -1,0 +1,172 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0202",
+  "title": "Приёмка и ревью: два дефекта из письма structure--14 (check-review --task, повторная приёмка)",
+  "risk": "medium",
+  "taskFileSha256": "0becc4b3763a0e2e206e5302ddcd018d5644087f5a1d79f71a329787397f09ac",
+  "criteriaSha256": "5b0a48ab10880c35099de8cb455ba06c1c6f49e5eae7db32a6a16bb61ad9e5c8",
+  "criteriaJsonSha256": "3dcb5858c1752aa91ffc5d8830f798494f5fa7264b7be63dcb5efc7c48fe8198",
+  "contractCommit": "46c9ad56a2a0cc77c4bc7133ff9770d3403c87a7",
+  "baseCommit": "46c9ad56a2a0cc77c4bc7133ff9770d3403c87a7",
+  "candidateCommit": "236f6e4e7fd8e85025d28fedd23883b327185b81",
+  "tree": "0114d4f401cb1b273b4324916b04e8877912b58d",
+  "worktreeDigest": "223e36f78b88822735f72e38b8d32aef10335f770d060031359735f7f4fdd349",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "483052fe-6d0d-4622-a8b5-cb6b392211e0",
+    "model": "glm-5.3-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "ec2b8d949befefcad16e06f8e95134cd",
+    "runKind": "accept",
+    "startedAt": "2026-11-29T22:36:43.074Z",
+    "finishedAt": "2026-11-29T22:38:29.283Z",
+    "durationMs": 106209,
+    "host": "PC3348",
+    "node": "v25.4.0",
+    "verifySha256": "55686fa34d868b8c507a9be0495f6d39f371aea07ffec8ced7e9985005dc4ac4",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "46c9ad56a2a0cc77c4bc7133ff9770d3403c87a7",
+    "contractCommit": "46c9ad56a2a0cc77c4bc7133ff9770d3403c87a7",
+    "criteriaJsonSha256": "3dcb5858c1752aa91ffc5d8830f798494f5fa7264b7be63dcb5efc7c48fe8198",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C2"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2"
+      ],
+      "mustPass": [
+        "C3"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 2,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 5,
+          "total": 6,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/review-task-arg.mjs",
+      "exitCode": 0,
+      "durationMs": 27951,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/checks/accept-reaccept.mjs",
+      "exitCode": 0,
+      "durationMs": 91441,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 91148,
+      "passed": true
+    }
+  ],
+  "acceptedAt": "2026-11-29T22:38:31.027Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "46c9ad56a2a0cc77c4bc7133ff9770d3403c87a7",
+    "taskFileSha256": "0becc4b3763a0e2e206e5302ddcd018d5644087f5a1d79f71a329787397f09ac",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 2,
+    "digest": "3a3a5a8ae3fc58b45232432e716928f622da2163f7f479dce668d1170e1a157f",
+    "assumed": [],
+    "confirmed": 2
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "deviation": "корень пакета вне разрешённых корней спавна узла judge (root-not-allowed); приёмку выполняет отдельная сессия узла judge",
+  "worktree": {
+    "headBefore": "46c9ad56a2a0cc77c4bc7133ff9770d3403c87a7",
+    "head": "46c9ad56a2a0cc77c4bc7133ff9770d3403c87a7",
+    "trackedChanges": 3,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "n+kTkh03ADYh/pGD9QIJioOu81E4Z4AfIEqETehISGmlDiqk4IWN4hd6wWIQhwsFn0ph/N0RYEFOwU/GCWZdCA=="
+}
