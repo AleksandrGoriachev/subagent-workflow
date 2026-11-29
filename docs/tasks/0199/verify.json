@@ -1,0 +1,298 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": null,
+  "runKind": "self",
+  "task": "0199",
+  "createdAt": "2026-11-29T16:14:07.492Z",
+  "headSha": "e9e73db4ee49109c0754d336e04e617cfd2e9533",
+  "vcs": "git",
+  "contractCommit": "e9e73db4ee49109c0754d336e04e617cfd2e9533",
+  "criteriaSha256": "4cae77324b5f55d87b2923faa9a4072ed887f20f12df1006899ac435081031a6",
+  "criteriaJsonSha256": "f84e25125d8dd2b2377acc8a28589013514730a2002360d4ad40b705fa8b9625",
+  "taskFileSha256": "2ae33205d875a08a99feb051117f9962e42b78fead7213603148ebfbf66dd4f9",
+  "changedPaths": [
+    "docs/tasks/0199/criteria.lock",
+    "docs/tasks/0199/gates.jsonl",
+    "docs/tasks/0199/gates.jsonl.tip",
+    "docs/tasks/0199/red.json",
+    "spec/SPEC.md",
+    "spec/scripts/lib/accept/regress.mjs",
+    "spec/scripts/task-accept.mjs",
+    "spec/scripts/task-regress.mjs",
+    "spec/templates/acceptance.schema.json"
+  ],
+  "coverage": {
+    "declared": 15,
+    "covered": [
+      {
+        "path": "spec/scripts/lib/accept/regress.mjs",
+        "criterion": "C1"
+      },
+      {
+        "path": "spec/scripts/task-accept.mjs",
+        "criterion": "C1"
+      },
+      {
+        "path": "spec/scripts/task-regress.mjs",
+        "criterion": "C4"
+      },
+      {
+        "path": "spec/templates/acceptance.schema.json",
+        "criterion": "C9"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/preaccept-regress.mjs c1",
+      "exitCode": 0,
+      "durationMs": 149977,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "8accb7989f93f5b0caef390d75de3ab557d267282ee94652a45a7498c73b551c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c1: fail останавливает приёмку до записи и называет задачу с критерием\n\nPREACCEPT OK c1\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node spec/checks/preaccept-regress.mjs c2",
+      "exitCode": 0,
+      "durationMs": 157188,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "acf769f22c9a1595e11507abb5a42137415f9a0e61f1d77cf3c2460f5417aa55",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c2: warn пропускает и оставляет предупреждение в записи и журнале\n\nPREACCEPT OK c2\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node spec/checks/preaccept-regress.mjs c3",
+      "exitCode": 1,
+      "durationMs": 139593,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не содержит: PREACCEPT OK c3"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "1cafa56a6683aca1a05e28a5cd7bd72a3c04e66aadac99b06483dcd5465a074c",
+      "stdoutPreview": "",
+      "stderrPreview": "file:///C:/Users/Goryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/spec/checks/preaccept-regress.mjs:107\r\n  if (accept.code !== 0) throw new Error('accept 0001: ' + accept.out.trim());\r\n                               ^\r\n\r\nError: accept 0001: task-accept: WARN в записи нет actor.node: укажите узел (--node <узел> или WF_ACTOR_NODE) или объясните отсутствие (--deviation \"<причина>\")\r\ntask-accept: свежий прогон verify (таймаут 1800 с)\r\ntask-accept: свежий прогон приёмщика не прошёл (exit=1):\r\n{\r\n  \"version\": 4,\r\n  \"kind\": \"verify\",\r\n  \"acceptanceNonce\": \"67fea12b1c490ea3cb2ceb371d028d67\",\r\n  \"runKind\": \"accept\",\r\n  \"task\": \"0001\",\r\n  \"createdAt\": \"2026-11-29T16:06:52.980Z\",\r\n  \"headSha\": \"d34f9c3fb5064f8abedb48b091af2444f55c9b13\",\r\n  \"vcs\": \"git\",\r\n  \"contractCommit\": \"d34f9c3fb5064f8abedb48b091af2444f55c9b13\",\r\n  \"criteriaSha256\": \"ec61588751862108dc2056a650908cfbcf4e6941c5234e727a08398c4ab964e9\",\r\n  \"criteriaJsonSha256\": \"7dc9172af9e9d7c149eadc0f2e3420c5ad230eec4ac32ac3fe734ae8cc3a1bbd\",\r\n  \"taskFileSha256\": \"359f21aa9cd369c9afb055f7a9a47d311cc2983ede865cc0a8fbbc7d60227951\",\r\n  \"changedPaths\": [\r\n    \"docs/tasks/0001/criteria.lock\",\r\n    \"docs/tasks/0001/gates.jsonl\",\r\n    \"docs/tasks/0001/gates.jsonl.tip\",\r\n    \"docs/tasks/0001/verify.executor.json\",\r\n    \"docs/tasks/0001/verify.json\"\r\n  ],\r\n  \"coverage\": {\r\n    \"declared\": 1,\r\n    \"covered\": [],\r\n    \"uncovered\": [],\r\n    \"mode\": \"fail\",\r\n    \"warnings\": []\r\n  },\r\n  \"effects\": {\r\n    \"required\": false,\r\n    \"checked\": false,\r\n    \"mode\": \"fail\",\r\n    \"declared\": [],\r\n    \"links\": [],\r\n    \"ok\": true\r\n  },\r\n  \"results\": [\r\n    {\r\n      \"id\": \"C1\",\r\n      \"command\": \"node -e \\\"const fs=require('fs');process.exit(fs.readFileSync('src/value.txt','utf8').trim()==='ok'?0:1)\\\"\",\r\n      \"exitCode\": 124,\r\n      \"durationMs\": 60100,\r\n      \"passed\": false,\r\n      \"timedOut\": true,\r\n      \"checkDefect\": null,\r\n      \"reasons\": [\r\n        \"exit code 124 != 0\"\r\n      ],\r\n      \"stdoutSha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\r\n      \"stderrSha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\r\n      \"stdoutPreview\": \"\",\r\n      \"stderrPreview\": \"\"\r\n    }\r\n  ],\r\n  \"executed\": 1,\r\n  \"failed\": 1,\r\n  \"manualSkipped\": 0,\r\n  \"allPassed\": false,\r\n  \"violations\": [],\r\n  \"bypasses\": {\r\n    \"allowMissingRed\": true,\r\n    \"allowManual\": false\r\n  },\r\n  \"red\": null,\r\n  \"changes\": \"own-uncommitted\",\r\n  \"headAtVerify\": \"d34f9c3fb5064f8abedb48b091af2444f55c9b13\",\r\n  \"headDrift\": null,\r\n  \"worktreeDigest\": \"fb872111c8d130d110edbf2924a439c1a96dd6914a9be1c682a300a3ccc5e51a\",\r\n  \"log\": \"verify.log\"\r\n}\r\n    at prepareAcceptedTask (file:///C:/Users/Goryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/spec/checks/preaccept-regress.mjs:107:32)\r\n    at templateRepo (file:///C:/Users/Goryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/spec/checks/preaccept-regress.mjs:115:5)\r\n    at withRepo (file:///C:/Users/Goryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/spec/checks/preaccept-regress.mjs:121:16)\r\n    at Object.c3 (file:///C:/Users/Goryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/spec/checks/preaccept-regress.mjs:194:17)\r\n    at file:///C:/Users/Goryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/spec/checks/preaccept-regress.mjs:275:40\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:654:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\r\n\r\nNode.js v25.4.0\r\n"
+    },
+    {
+      "id": "C4",
+      "command": "node spec/checks/preaccept-regress.mjs c4",
+      "exitCode": 0,
+      "durationMs": 156985,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "8936e86d18ac8a8620453bd57cd72dd4ff72cad14cb10327d43ee257403cc619",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c4: кандидат вне covers принимается при fail\n\nPREACCEPT OK c4\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node spec/checks/preaccept-regress.mjs c5",
+      "exitCode": 1,
+      "durationMs": 424734,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не содержит: PREACCEPT OK c5"
+      ],
+      "stdoutSha256": "67ad9c412d878ab880a1ea1ffb845dd93ee0fc135e59cbf631a3a935b43bca0e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL фикстура: c5 — accept 0003: task-accept: WARN в записи нет actor.node: укажите узел (--node <узел> или WF_ACTOR_NODE) или объясните отсутствие (--deviation \"<причина>\")\ntask-accept: свежий прогон verify (таймаут 1800 с)\n\nPREACCEPT FAIL: 1\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6",
+      "command": "node spec/checks/preaccept-regress.mjs c6",
+      "exitCode": 0,
+      "durationMs": 167995,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "2ac79d675bc2523650264ad7e4be52016f7f76638e93b020697dc30908c6286c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c6: allowlist снимает известный долг и остаётся видимым\n\nPREACCEPT OK c6\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6b",
+      "command": "node spec/checks/preaccept-regress.mjs c6b",
+      "exitCode": 0,
+      "durationMs": 157063,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "1f63556bf5e5839cbc57217dd9a20b1593d29aae7e1b05a9b8fdd0fc6e1f9761",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c6b: просроченный reviewBy не подавляет провал\n\nPREACCEPT OK c6b\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C7",
+      "command": "node spec/checks/preaccept-regress.mjs c7",
+      "exitCode": 0,
+      "durationMs": 216191,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "d984b15918d6efaf4eb9d936c9b3276354b13f31c3ebf0f047ff2fc1b85ef377",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c7: scope-критерий старой задачи пропущен в режиме changed\n\nPREACCEPT OK c7\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C8",
+      "command": "node spec/checks/preaccept-regress.mjs c8",
+      "exitCode": 0,
+      "durationMs": 87885,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "b62b7382046759f7cb3f10188c23d32159f2ec2dfc6fc4387451eeadccff3325",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c8: dry-run регресс не гоняет\n\nPREACCEPT OK c8\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C9",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 85331,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "38a7ac8615b181482f86a585708c2ce7473d634605e893c4edb823004b56773d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nPASS  regress: задача из baseline с регрессом всё равно валит прогон\nPASS  regress: погашенный долг валит только при --strict и просрочке\nPASS  regress: нарушение не гасится baseline\nPASS  regress: --write-baseline берёт только законный долг\nPASS  regress: нарушения попадают в baseline только с --include-violations\nPASS  запись medium с отдельной сессией принимается\nPASS  подмена поля ломает подпись\nPASS  запись v3 принимается как legacy\nPASS  самоприёмка (сессия = issuedBy) отклоняется\nPASS  medium без аттестованной сессии отклоняется\nPASS  declared-актор не проходит для medium\nPASS  high-risk с ключом агента отклоняется\nPASS  high-risk с человеческим ключом принимается\nPASS  low с declared-актором принимается\nPASS  актор harness: env / separate-session\nPASS  актор runner: env / separate-session\nPASS  актор ci: declared / declared\nPASS  актор manual: declared / declared\nPASS  пустое окружение: none/declared, сессии и источника нет\nPASS  legacy-конфиг: primary → harness, fallback → manual\nPASS  legacy-конфиг не меняет поведения: env/separate-session и declared\nPASS  конфиг без legacy-полей не падает: дефолты подставлены\nPASS  неизвестный вид источника: ошибка конфига, а не сессия\nPASS  модель берётся из modelSources, без них — unknown\nPASS  запись с источником runner и separate-session принимается\nPASS  источник ci с уровнем separate-session отклоняется\nPASS  запись v5 с assumed-решением принимается, но releaseReady=false\nPASS  releaseReady=true при assumed-решениях отклоняется\nPASS  спрятанный assumed ловится по контракту\nPASS  красный прогон от другого контракта отклоняется\nPASS  запись со ссылкой на отсутствующий attack.json отклоняется\nPASS  metadata-коммит с правкой кода отклоняется\nPASS  acceptance внутри кандидата отклоняется\nPASS  U1: решение ссылается на измеритель — связь есть\nPASS  U2: решение ссылается на носитель — связь есть\nPASS  U3: решение вне цепи эффекта — ошибка с именем решения и цепи\nPASS  U4: наружу выходит только несвязанное решение\nPASS  U5: внутреннее решение вне цепи — не нарушение\nPASS  U6: доказательство спецификацией — не применимо\nPASS  U7: manual-критерий — человеческое доказательство, не применимо\nPASS  U8a: mechanical user-visible без эффекта — required ловит, consistency молчит\nPASS  U8b: mechanical user-visible вне цепи — consistency не применяется\nPASS  U9: решений нет — правило молчит, checked=false\nPASS  U10: решение входит во вторую цепь — pass\nPASS  U11: мусор в decisions не роняет проверку\nPASS  U12: невалидный эффект не даёт каскада consistency\nPASS  R1: согласованная запись принимается\nPASS  R2: ok=false при согласованном контракте — расхождение записи\nPASS  R4: links не совпадают с контрактом\nPASS  R5: запись без блока (до 2.4.0) не ломается\nPASS  R6: запись без блока и без флага не ломается\nPASS  R3a: policy.decisions=fail валит несогласованную запись\nPASS  R3b: policy.decisions=warn — предупреждение, запись принимается\nPASS  TOOL совпадает с VERSION\nPASS  doctor: без задач risk: high про ключ human-* молчит\nPASS  doctor: задача risk: high включает предупреждение о human-*\nPASS  W5: обращений в чужие воркспейсы без разрешения нет\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тени названы или разобраны\n      отклонение 0152: первый verify упал на C3: ассетов 2.6.113 ещё не было в дереве выпуска; после сборки ассетов повторный verify зелёный — исправлено предусловие прогона, доказательство не переписано\n      отклонение 0181: первый verify 0181 упал на C4: после раскладки common.mjs TOOL стал subagent-workflow/0.0.0 (engine-version ис\n…[truncated 252 chars]",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 10,
+  "failed": 2,
+  "manualSkipped": 0,
+  "allPassed": false,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "e9e73db4ee49109c0754d336e04e617cfd2e9533",
+    "contractCommit": "e9e73db4ee49109c0754d336e04e617cfd2e9533",
+    "criteriaJsonSha256": "f84e25125d8dd2b2377acc8a28589013514730a2002360d4ad40b705fa8b9625",
+    "failed": 5,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C5",
+      "C6",
+      "C6b"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C5",
+        "C6",
+        "C6b"
+      ],
+      "mustPass": [
+        "C3",
+        "C4",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        },
+        {
+          "id": "C5",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        },
+        {
+          "id": "C6",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        },
+        {
+          "id": "C6b",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "e9e73db4ee49109c0754d336e04e617cfd2e9533",
+  "headDrift": null,
+  "worktreeDigest": "0287a115e5d881da4f54ffc5ee4d519e16f425288bc69d3dbf7ed00711f065d3",
+  "log": "verify.log"
+}
