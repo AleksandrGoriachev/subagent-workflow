@@ -1,0 +1,207 @@
+{
+  "task": "0199",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1",
+      "C2",
+      "C5",
+      "C6",
+      "C6b"
+    ],
+    "mustPass": [
+      "C3",
+      "C4",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "fail останавливает приёмку",
+      "C2": "запись несёт предупреждение",
+      "C5": "исчерпание бюджета останавливает приёмку",
+      "C6": "allowlist виден в записи",
+      "C6b": "просроченный reviewBy не подавляет"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "fail останавливает приёмку до записи",
+      "command": "node spec/checks/preaccept-regress.mjs c1",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-accept.mjs",
+        "spec/scripts/lib/accept/regress.mjs",
+        "spec/checks/preaccept-regress-0198.mjs"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PREACCEPT OK c1"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "warn оставляет предупреждение",
+      "command": "node spec/checks/preaccept-regress.mjs c2",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-accept.mjs",
+        "spec/scripts/lib/accept/regress.mjs"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PREACCEPT OK c2"
+      }
+    },
+    {
+      "id": "C3",
+      "title": "off по умолчанию",
+      "command": "node spec/checks/preaccept-regress.mjs c3",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/lib/accept/regress.mjs"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PREACCEPT OK c3"
+      }
+    },
+    {
+      "id": "C4",
+      "title": "нет пересечения covers — нет отказа",
+      "command": "node spec/checks/preaccept-regress.mjs c4",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-regress.mjs"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PREACCEPT OK c4"
+      }
+    },
+    {
+      "id": "C5",
+      "title": "бюджет не выдаётся за зелёное",
+      "command": "node spec/checks/preaccept-regress.mjs c5",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-accept.mjs",
+        "spec/scripts/lib/accept/regress.mjs"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PREACCEPT OK c5"
+      }
+    },
+    {
+      "id": "C6",
+      "title": "allowlist снимает известный долг",
+      "command": "node spec/checks/preaccept-regress.mjs c6",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-regress.mjs"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PREACCEPT OK c6"
+      }
+    },
+    {
+      "id": "C6b",
+      "title": "просроченный reviewBy не подавляет",
+      "command": "node spec/checks/preaccept-regress.mjs c6b",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-regress.mjs"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PREACCEPT OK c6b"
+      }
+    },
+    {
+      "id": "C7",
+      "title": "scope-критерий не даёт ложного отказа",
+      "command": "node spec/checks/preaccept-regress.mjs c7",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-regress.mjs"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PREACCEPT OK c7"
+      }
+    },
+    {
+      "id": "C8",
+      "title": "dry-run регресс не гоняет",
+      "command": "node spec/checks/preaccept-regress.mjs c8",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-accept.mjs"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PREACCEPT OK c8"
+      }
+    },
+    {
+      "id": "C9",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md",
+        "spec/templates/acceptance.schema.json"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
