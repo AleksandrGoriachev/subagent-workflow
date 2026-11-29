@@ -1,0 +1,250 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.7.1",
+  "task": "0198",
+  "createdAt": "2026-11-29T14:55:32.217Z",
+  "base": "HEAD",
+  "baseSha": "ba3c8bb8fcc65ea7ff67292bff8822a2d3ed0fe7",
+  "headSha": "ba3c8bb8fcc65ea7ff67292bff8822a2d3ed0fe7",
+  "contractCommit": "ba3c8bb8fcc65ea7ff67292bff8822a2d3ed0fe7",
+  "criteriaSha256": "4cae77324b5f55d87b2923faa9a4072ed887f20f12df1006899ac435081031a6",
+  "criteriaJsonSha256": "7f60aadda887d02eaf938c26e5a87bbf41287f3ced0b19477cb03c06ac84a2af",
+  "dirtyPaths": [
+    "docs/tasks/0198/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/preaccept-regress-0198.mjs c1",
+      "exitCode": 1,
+      "durationMs": 167613,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не содержит: PREACCEPT OK c1"
+      ],
+      "stdoutSha256": "37205fbad51da6fb9decc2a928a592acd83c02e3901e818586fd31bdf97b35f5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL c1: fail останавливает приёмку — exit=0\n\nPREACCEPT FAIL: 1\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node spec/checks/preaccept-regress-0198.mjs c2",
+      "exitCode": 1,
+      "durationMs": 170125,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не содержит: PREACCEPT OK c2"
+      ],
+      "stdoutSha256": "231b1c3553499f1f0ca590a45c6eabf8d417ea862ed01cd7915f84de0e2ea053",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL c2: запись несёт предупреждение\n\nPREACCEPT FAIL: 1\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node spec/checks/preaccept-regress-0198.mjs c3",
+      "exitCode": 0,
+      "durationMs": 67010,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "722d82112d4b64521d8cc7a5e3484d0000e43405108738f9ce9373ea762eb386",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c3: off по умолчанию не запускает регресс\n\nPREACCEPT OK c3\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node spec/checks/preaccept-regress-0198.mjs c4",
+      "exitCode": 0,
+      "durationMs": 67332,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "8936e86d18ac8a8620453bd57cd72dd4ff72cad14cb10327d43ee257403cc619",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c4: кандидат вне covers принимается при fail\n\nPREACCEPT OK c4\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node spec/checks/preaccept-regress-0198.mjs c5",
+      "exitCode": 1,
+      "durationMs": 211494,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не содержит: PREACCEPT OK c5"
+      ],
+      "stdoutSha256": "a784da3b19f2d3105dc4a0913603f2a3ee89c961ac4a3e97f9c9ce96c2280534",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL c5: исчерпание бюджета останавливает приёмку — exit=0\n\nPREACCEPT FAIL: 1\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6",
+      "command": "node spec/checks/preaccept-regress-0198.mjs c6",
+      "exitCode": 1,
+      "durationMs": 162566,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не содержит: PREACCEPT OK c6"
+      ],
+      "stdoutSha256": "909390b7f7f2a2b22fb672e4055c4e3e9259bc25cd6a03a5a30f52a45de25211",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL c6: allowlist виден в записи\n\nPREACCEPT FAIL: 1\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6b",
+      "command": "node spec/checks/preaccept-regress-0198.mjs c6b",
+      "exitCode": 1,
+      "durationMs": 81845,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не содержит: PREACCEPT OK c6b"
+      ],
+      "stdoutSha256": "817111e20b103a8579faf067c9fbd066ba4f99c7a0f81a7e20a82a566cc2d2bf",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL c6b: просроченный reviewBy не подавляет — exit=0\n\nPREACCEPT FAIL: 1\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C7",
+      "command": "node spec/checks/preaccept-regress-0198.mjs c7",
+      "exitCode": 0,
+      "durationMs": 65698,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "d984b15918d6efaf4eb9d936c9b3276354b13f31c3ebf0f047ff2fc1b85ef377",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c7: scope-критерий старой задачи пропущен в режиме changed\n\nPREACCEPT OK c7\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C8",
+      "command": "node spec/checks/preaccept-regress-0198.mjs c8",
+      "exitCode": 0,
+      "durationMs": 54833,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "b62b7382046759f7cb3f10188c23d32159f2ec2dfc6fc4387451eeadccff3325",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c8: dry-run регресс не гоняет\n\nPREACCEPT OK c8\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C9",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 48941,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "38a7ac8615b181482f86a585708c2ce7473d634605e893c4edb823004b56773d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nPASS  regress: задача из baseline с регрессом всё равно валит прогон\nPASS  regress: погашенный долг валит только при --strict и просрочке\nPASS  regress: нарушение не гасится baseline\nPASS  regress: --write-baseline берёт только законный долг\nPASS  regress: нарушения попадают в baseline только с --include-violations\nPASS  запись medium с отдельной сессией принимается\nPASS  подмена поля ломает подпись\nPASS  запись v3 принимается как legacy\nPASS  самоприёмка (сессия = issuedBy) отклоняется\nPASS  medium без аттестованной сессии отклоняется\nPASS  declared-актор не проходит для medium\nPASS  high-risk с ключом агента отклоняется\nPASS  high-risk с человеческим ключом принимается\nPASS  low с declared-актором принимается\nPASS  актор harness: env / separate-session\nPASS  актор runner: env / separate-session\nPASS  актор ci: declared / declared\nPASS  актор manual: declared / declared\nPASS  пустое окружение: none/declared, сессии и источника нет\nPASS  legacy-конфиг: primary → harness, fallback → manual\nPASS  legacy-конфиг не меняет поведения: env/separate-session и declared\nPASS  конфиг без legacy-полей не падает: дефолты подставлены\nPASS  неизвестный вид источника: ошибка конфига, а не сессия\nPASS  модель берётся из modelSources, без них — unknown\nPASS  запись с источником runner и separate-session принимается\nPASS  источник ci с уровнем separate-session отклоняется\nPASS  запись v5 с assumed-решением принимается, но releaseReady=false\nPASS  releaseReady=true при assumed-решениях отклоняется\nPASS  спрятанный assumed ловится по контракту\nPASS  красный прогон от другого контракта отклоняется\nPASS  запись со ссылкой на отсутствующий attack.json отклоняется\nPASS  metadata-коммит с правкой кода отклоняется\nPASS  acceptance внутри кандидата отклоняется\nPASS  U1: решение ссылается на измеритель — связь есть\nPASS  U2: решение ссылается на носитель — связь есть\nPASS  U3: решение вне цепи эффекта — ошибка с именем решения и цепи\nPASS  U4: наружу выходит только несвязанное решение\nPASS  U5: внутреннее решение вне цепи — не нарушение\nPASS  U6: доказательство спецификацией — не применимо\nPASS  U7: manual-критерий — человеческое доказательство, не применимо\nPASS  U8a: mechanical user-visible без эффекта — required ловит, consistency молчит\nPASS  U8b: mechanical user-visible вне цепи — consistency не применяется\nPASS  U9: решений нет — правило молчит, checked=false\nPASS  U10: решение входит во вторую цепь — pass\nPASS  U11: мусор в decisions не роняет проверку\nPASS  U12: невалидный эффект не даёт каскада consistency\nPASS  R1: согласованная запись принимается\nPASS  R2: ok=false при согласованном контракте — расхождение записи\nPASS  R4: links не совпадают с контрактом\nPASS  R5: запись без блока (до 2.4.0) не ломается\nPASS  R6: запись без блока и без флага не ломается\nPASS  R3a: policy.decisions=fail валит несогласованную запись\nPASS  R3b: policy.decisions=warn — предупреждение, запись принимается\nPASS  TOOL совпадает с VERSION\nPASS  doctor: без задач risk: high про ключ human-* молчит\nPASS  doctor: задача risk: high включает предупреждение о human-*\nPASS  W5: обращений в чужие воркспейсы без разрешения нет\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тени названы или разобраны\n      отклонение 0152: первый verify упал на C3: ассетов 2.6.113 ещё не было в дереве выпуска; после сборки ассетов повторный verify зелёный — исправлено предусловие прогона, доказательство не переписано\n      отклонение 0181: первый verify 0181 упал на C4: после раскладки common.mjs TOOL стал subagent-workflow/0.0.0 (engine-version ис\n…[truncated 252 chars]",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 10,
+  "failed": 5,
+  "failedIds": [
+    "C1",
+    "C2",
+    "C5",
+    "C6",
+    "C6b"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1",
+      "C2",
+      "C5",
+      "C6",
+      "C6b"
+    ],
+    "mustPass": [
+      "C3",
+      "C4",
+      "C7",
+      "C8",
+      "C9"
+    ],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 1,
+        "total": 2,
+        "window": 25
+      },
+      {
+        "id": "C2",
+        "ok": true,
+        "distance": 1,
+        "total": 2,
+        "window": 25
+      },
+      {
+        "id": "C5",
+        "ok": true,
+        "distance": 1,
+        "total": 2,
+        "window": 25
+      },
+      {
+        "id": "C6",
+        "ok": true,
+        "distance": 1,
+        "total": 2,
+        "window": 25
+      },
+      {
+        "id": "C6b",
+        "ok": true,
+        "distance": 1,
+        "total": 2,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}
