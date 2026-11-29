@@ -29,7 +29,9 @@ let failed = 0;
 const pass = (name) => console.log('PASS ' + name);
 const fail = (name, detail) => { failed += 1; console.log('FAIL ' + name + (detail ? ' — ' + detail : '')); };
 
-function run(cmd, args, cwd, env, timeout = 300000) {
+const T0 = Date.now();
+const mark = (name) => { if (process.env.WF_PREACCEPT_TIME === '1') console.error('[time] ' + name + ' ' + (Date.now() - T0) + 'ms'); };
+function run(cmd, args, cwd, env, timeout = 900000) {
   const result = spawnSyncPipeFree(cmd, args, { cwd, encoding: 'utf8', env: env || process.env, timeout });
   return { code: result.status, out: String(result.stdout || '') + String(result.stderr || '') };
 }
@@ -66,7 +68,7 @@ function addTask(repo, id, { allowedPaths, covers, command, extraCriteria = [] }
   const criteria = {
     task: id,
     criteria: [
-      { id: 'C1', title: 'поведение', command, covers, timeoutMs: 60000, expect: { exitCode: 0 }, tags: ['fast'] },
+      { id: 'C1', title: 'поведение', command, covers, timeoutMs: 300000, expect: { exitCode: 0 }, tags: ['fast'] },
       ...extraCriteria,
     ],
   };
@@ -85,7 +87,9 @@ function makeRepo() {
   git(repo, ['init', '-q']);
   git(repo, ['config', 'user.email', 'preaccept@local']);
   git(repo, ['config', 'user.name', 'preaccept']);
+  mark('repo-start');
   const init = run(process.execPath, [path.join(PKG, 'spec', 'scripts', 'init.mjs'), '--repo', repo, '--force', '--key-out', keys], PKG);
+  mark('init-done');
   if (init.code !== 0) throw new Error('init: ' + init.out.trim());
   write(path.join(repo, 'src', 'value.txt'), 'ok\n');
   commit(repo, 'base src');
@@ -103,10 +107,42 @@ function prepareAcceptedTask(repo, keys) {
   if (hash.code !== 0) throw new Error('hash 0001: ' + hash.out.trim());
   const verify = nodeAt(repo, 'task-verify.mjs', ['--task', 'docs/tasks/0001', '--allow-missing-red']);
   if (verify.code !== 0) throw new Error('verify 0001: ' + verify.out.trim());
+  mark('verify-0001-done');
   const accept = acceptTask(repo, keys, '0001');
+  mark('accept-0001-done');
   if (accept.code !== 0) throw new Error('accept 0001: ' + accept.out.trim());
   commit(repo, 'task 0001: приёмка (metadata)');
 }
+
+/*
+ * Критерии verify идут параллельно, и каждая проверка — тяжёлая фикстура.
+ * Под нагрузкой вложенные accept/verify упираются в собственные таймауты,
+ * поэтому проверки сериализуются файловым замком: медленнее, но честно.
+ */
+const LOCK = path.join(os.tmpdir(), 'wf-preaccept-regress.lock');
+function acquireLock() {
+  const started = Date.now();
+  for (;;) {
+    try {
+      const fd = fs.openSync(LOCK, 'wx');
+      fs.writeSync(fd, String(process.pid));
+      fs.closeSync(fd);
+      return;
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+      try {
+        const owner = Number(fs.readFileSync(LOCK, 'utf8'));
+        let alive = false;
+        try { process.kill(owner, 0); alive = true; } catch (probe) { alive = probe && probe.code === 'EPERM'; }
+        if (!Number.isFinite(owner) || owner <= 0 || !alive) fs.rmSync(LOCK, { force: true });
+        else if (Date.now() - fs.statSync(LOCK).mtimeMs > 20 * 60000) fs.rmSync(LOCK, { force: true });
+      } catch { /* замок исчез — повторим */ }
+      if (Date.now() - started > 20 * 60000) throw new Error('замок проверки не освободился за 20 минут');
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200);
+    }
+  }
+}
+function releaseLock() { try { fs.rmSync(LOCK, { force: true }); } catch { /* ignore */ } }
 
 let template = null;
 function templateRepo() {
@@ -149,6 +185,7 @@ function prepareCandidate(repo, id, { change = { file: 'src/value.txt', text: 'b
   const hash = nodeAt(repo, 'task-hash.mjs', ['--task', 'docs/tasks/' + id, '--write']);
   if (hash.code !== 0) throw new Error('hash ' + id + ': ' + hash.out.trim());
   const verify = nodeAt(repo, 'task-verify.mjs', ['--task', 'docs/tasks/' + id, '--allow-missing-red']);
+  mark('verify-' + id + '-done');
   if (verify.code !== 0) throw new Error('verify ' + id + ': ' + verify.out.trim());
 }
 function acceptCandidate(repo, keys, extra = []) {
@@ -167,8 +204,11 @@ function gateRows(repo) {
 
 function c1() { withRepo((repo, keys) => {
   setPolicy(repo, 'fail');
+  mark('policy-done');
   prepareCandidate(repo, '0002', {});
+  mark('candidate-ready');
   const accept = acceptCandidate(repo, keys);
+  mark('accept-done');
   if (accept.code === 0) return fail('c1: fail останавливает приёмку', 'exit=0');
   if (!/регресс|regress/u.test(accept.out)) return fail('c1: fail останавливает приёмку', 'в отказе нет слова регресс: ' + accept.out.trim().slice(0, 300));
   if (!/0001/u.test(accept.out) || !/C1/u.test(accept.out)) return fail('c1: отказ называет задачу и критерий', accept.out.trim().slice(0, 300));
@@ -251,7 +291,7 @@ function allowlistScenario(expired, expectAccept) { withRepo((repo, keys) => {
 
 function c7() { withRepo((repo, keys) => {
   acceptFixtureTask(repo, keys, '0004', 'node -e "process.exit(0)"', [
-    { id: 'C2', title: 'границы', command: "node -e \"const fs=require('fs');const f='src/other.txt';process.exit(fs.existsSync(f) && fs.readFileSync(f,'utf8').trim()!=='ok'?1:0)\"", covers: ['src/**'], timeoutMs: 60000, expect: { exitCode: 0 }, tags: ['scope'] },
+    { id: 'C2', title: 'границы', command: "node -e \"const fs=require('fs');const f='src/other.txt';process.exit(fs.existsSync(f) && fs.readFileSync(f,'utf8').trim()!=='ok'?1:0)\"", covers: ['src/**'], timeoutMs: 300000, expect: { exitCode: 0 }, tags: ['scope'] },
   ]);
   setPolicy(repo, 'fail');
   prepareCandidate(repo, '0002', { change: { file: 'src/other.txt', text: 'changed\n' } });
@@ -271,11 +311,14 @@ function c8() { withRepo((repo, keys) => {
 
 const cases = { c1, c2, c3, c4, c5, c6: () => allowlistScenario(false, true), c6b: () => allowlistScenario(true, false), c7, c8 };
 try {
+  acquireLock();
   if (caseId === 'all') for (const fn of Object.values(cases)) fn();
+  else if (caseId === 'rest') { c3(); c4(); c7(); c8(); }
   else if (cases[caseId]) cases[caseId]();
   else { console.log('FAIL неизвестный сценарий: ' + caseId); failed += 1; }
 } finally {
   cleanupTemplate();
+  releaseLock();
 }
 if (failed > 0) {
   console.log('');
