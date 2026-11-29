@@ -1,0 +1,227 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0200",
+  "title": "Пред-приёмочный регресс: отбор по covers, политика и бюджет (переиздание 0198)",
+  "risk": "medium",
+  "taskFileSha256": "e3d1c3e665298d1bd2e168e89316cf2196b9722dc56a4a1962d4ece08a2b6b1e",
+  "criteriaSha256": "4cae77324b5f55d87b2923faa9a4072ed887f20f12df1006899ac435081031a6",
+  "criteriaJsonSha256": "038acac411d82a3a8af4fba7e9357a43484e6e8ed50dbcb7854bbf04ed524d19",
+  "contractCommit": "08b889a9272607242eaa9ac169dc6f7fdcfa1a70",
+  "baseCommit": "08b889a9272607242eaa9ac169dc6f7fdcfa1a70",
+  "candidateCommit": "7b70c63c2a4babc3fd700f66165f9fb35573cece",
+  "tree": "01087f676cbf638816f17039677157f3a13b4413",
+  "worktreeDigest": "ff638e9480ada1bf71a65047c70b2eb6eed0763ba711aaca51db0b4deebb6187",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "4514319a-b982-48fb-8bc6-6757bd04beff",
+    "model": "glm-5.3-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "subagent:judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "c224fb2e97316f12d4bb9eb892c61aed",
+    "runKind": "accept",
+    "startedAt": "2026-11-29T16:47:39.383Z",
+    "finishedAt": "2026-11-29T16:57:37.369Z",
+    "durationMs": 597986,
+    "host": "PC3348",
+    "node": "v25.4.0",
+    "verifySha256": "73d2db5c472420c017928f96a66810dde283b7ef99cc0b5d750b9833925cf2dd",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "08b889a9272607242eaa9ac169dc6f7fdcfa1a70",
+    "contractCommit": "08b889a9272607242eaa9ac169dc6f7fdcfa1a70",
+    "criteriaJsonSha256": "038acac411d82a3a8af4fba7e9357a43484e6e8ed50dbcb7854bbf04ed524d19",
+    "failed": 5,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C5",
+      "C6",
+      "C6b"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C5",
+        "C6",
+        "C6b"
+      ],
+      "mustPass": [
+        "C3",
+        "C9"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        },
+        {
+          "id": "C5",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        },
+        {
+          "id": "C6",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        },
+        {
+          "id": "C6b",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/preaccept-regress.mjs c1",
+      "exitCode": 0,
+      "durationMs": 68347,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/checks/preaccept-regress.mjs c2",
+      "exitCode": 0,
+      "durationMs": 333630,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node spec/checks/preaccept-regress.mjs rest",
+      "exitCode": 0,
+      "durationMs": 583527,
+      "passed": true
+    },
+    {
+      "id": "C5",
+      "command": "node spec/checks/preaccept-regress.mjs c5",
+      "exitCode": 0,
+      "durationMs": 171098,
+      "passed": true
+    },
+    {
+      "id": "C6",
+      "command": "node spec/checks/preaccept-regress.mjs c6",
+      "exitCode": 0,
+      "durationMs": 178986,
+      "passed": true
+    },
+    {
+      "id": "C6b",
+      "command": "node spec/checks/preaccept-regress.mjs c6b",
+      "exitCode": 0,
+      "durationMs": 227924,
+      "passed": true
+    },
+    {
+      "id": "C9",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 74704,
+      "passed": true
+    }
+  ],
+  "acceptedAt": "2026-11-29T16:57:38.752Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "08b889a9272607242eaa9ac169dc6f7fdcfa1a70",
+    "taskFileSha256": "e3d1c3e665298d1bd2e168e89316cf2196b9722dc56a4a1962d4ece08a2b6b1e",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 1,
+    "digest": "22666f5cbd028fd32172b2017a087a97f8cf69a0a2c5f80565e8f41ce441076c",
+    "assumed": [],
+    "confirmed": 1
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "deviation": "корень пакета вне разрешённых корней спавна узла judge (root-not-allowed); приёмку выполняет отдельная сессия узла judge",
+  "worktree": {
+    "headBefore": "08b889a9272607242eaa9ac169dc6f7fdcfa1a70",
+    "head": "08b889a9272607242eaa9ac169dc6f7fdcfa1a70",
+    "trackedChanges": 4,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "SsP1ugXPUFwLm3L4jkJIA3fc4K+dBos/9wFY1jryyovbCo+wMbcW/vqTOSApILtvowGnQij2DtXMZvEbkf7FDg=="
+}
