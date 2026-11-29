@@ -129,6 +129,13 @@ try {
   commit(f.repo, 'task 0001: контракт');
   const hash = nodeAt(f.repo, 'task-hash.mjs', ['--task', 'docs/tasks/0001', '--write']);
   if (hash.code !== 0) throw new Error('hash: ' + hash.out.trim());
+  /*
+   * 0204: verify ДО приёмки — как в рабочем цикле. Без него журнал ворот и его tip
+   * не попадают в кандидата, и дефект «tip не считается артефактом» не проявляется:
+   * именно этот порядок был в пробах structure (0431) и в развёрнутой копии.
+   */
+  const preVerify = nodeAt(f.repo, 'task-verify.mjs', ['--task', 'docs/tasks/0001', '--allow-missing-red']);
+  if (preVerify.code !== 0) throw new Error('verify перед приёмкой: ' + preVerify.out.trim().slice(-400));
   const first = accept(f.repo, f.keys);
   if (first.code !== 0) throw new Error('первая приёмка: ' + first.out.trim().slice(-600));
   const firstRecord = recordOf(f.repo);
