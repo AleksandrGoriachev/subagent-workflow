@@ -741,7 +741,14 @@ try {
 
   const taskRel = relPosix(repo, taskDir);
   const acceptanceRel = taskRel + '/acceptance.json';
-  const artifacts = ['red.json', 'red.log', 'verify.json', 'verify.log', 'report.md']
+  /*
+   * 0204: журнал ворот и его tip — такие же артефакты приёмки, как verify/red.
+   * Пока tip не входил в набор, восстановление потерянной записи на HEAD=кандидат
+   * упиралось в accept-foreign-worktree: свежий verify дописывал tip, а он для
+   * кандидата «чужая правка». Проявляется, когда verify уже был до приёмки (рабочий
+   * цикл) и tip попал в кандидата.
+   */
+  const artifacts = ['red.json', 'red.log', 'verify.json', 'verify.log', 'report.md', 'gates.jsonl.tip']
     .map((name) => taskRel + '/' + name)
     .filter((file) => exists(path.join(repo, file)));
   const gatesRel = taskRel + '/gates.jsonl';
