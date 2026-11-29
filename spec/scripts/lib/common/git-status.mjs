@@ -176,6 +176,7 @@ export function finalizationLines(options = {}) {
     '  git add ' + acceptanceRel + ' ' + gateRel,
     '  git commit -m "task ' + taskId + ': приёмка (metadata)"',
     '  # gates.jsonl несёт строку accept: без git add её выбросит reset --hard',
+    '  # acceptance.json пишется ПОСЛЕ кандидата и в кандидата не входит: если файл уже в индексе, reset --hard его удалит — закоммитьте запись до reset либо повторите task-accept (HEAD на своём кандидате повтор допускает)',
     'Проверка записи: node ' + checkScriptRel + ' --file ' + acceptanceRel + ' --repo .',
   ];
 }
@@ -237,6 +238,35 @@ export function diffPaths(repo, base) {
  * но только пока контрактные хеши совпали (это проверяет verifyLock) и чужие
  * коммиты не задели пути этого задания. Иначе — отказ с названными путями.
  */
+/*
+ * 0202: свои коммиты финализации. Приёмка и координатор пишут в историю коммиты
+ * «task <id>: …» — кандидат, metadata, факты. Для ЭТОГО задания они не чужие:
+ * повторный запуск приёмки на HEAD=собственный кандидат — восстановление после
+ * сбоя (письмо structure--14, п.2), а не правка задания извне. Остальные коммиты
+ * после контракта по-прежнему чужие, и их пути проверяются как раньше.
+ */
+function ownFinalizationCommits(repo, contractCommit, head, taskId) {
+  const id = String(taskId || '');
+  if (id === '') return { own: [], foreign: [] };
+  const prefix = 'task ' + id + ':';
+  const own = [];
+  const foreign = [];
+  const list = git(repo, ['rev-list', '--reverse', contractCommit + '..' + head]);
+  if (list.exitCode !== 0) return { own: [], foreign: [] };
+  for (const sha of String(list.stdout || '').split(/\r?\n/u).filter(Boolean)) {
+    const subject = git(repo, ['log', '-1', '--format=%s', sha]);
+    const title = subject.exitCode === 0 ? String(subject.stdout || '').trim() : '';
+    if (title.startsWith(prefix)) own.push(sha);
+    else foreign.push(sha);
+  }
+  return { own, foreign };
+}
+
+function commitPaths(repo, sha) {
+  const r = git(repo, ['diff-tree', '--no-commit-id', '-r', '--name-only', '-z', sha]);
+  return r.exitCode === 0 ? String(r.stdout || '').split('\0').filter(Boolean).map(toPosix) : [];
+}
+
 export function headDrift(repo, contractCommit, meta, taskDir) {
   const head = headCommit(repo);
   if (!head) return { drift: false, ok: false, errors: ['в репозитории нет HEAD'] };
@@ -246,16 +276,21 @@ export function headDrift(repo, contractCommit, meta, taskDir) {
   if (anc.exitCode !== 0) return { drift: true, ok: false, errors: ['contractCommit ' + String(contractCommit).slice(0, 12) + ' не предок HEAD ' + head.slice(0, 12)] };
   const committed = git(repo, ['diff', '--name-only', '-z', contractCommit, head, '--']);
   const paths = committed.exitCode === 0 ? committed.stdout.split('\0').filter(Boolean).map(toPosix) : [];
-  const countRaw = git(repo, ['rev-list', '--count', contractCommit + '..' + head]);
-  const foreignCommits = countRaw.exitCode === 0 ? Number(countRaw.stdout.trim()) || 0 : 0;
   const taskRel = relPosix(repo, taskDir);
+  const split = ownFinalizationCommits(repo, contractCommit, head, meta && meta.id);
   /*
    * 0114 (2.6.100): чужой коммит в allowedPaths не блокирует — код исполнитель
    * не коммитит, кандидата создаёт task-accept, значит коммит чужой. Блокирует
    * только правка собственного каталога задания (контракт).
+   *
+   * 0202: фильтр — по путям ИМЕННО чужих коммитов, а не по всему диффу. Иначе
+   * путь, который есть в кандидате, заодно прощал бы чужую правку того же пути.
    */
   const own = [taskRel + '/**'];
-  const overlap = paths.filter((p) => matchesAny(p, own));
+  const foreignPaths = new Set();
+  for (const sha of split.foreign) for (const p of commitPaths(repo, sha)) foreignPaths.add(p);
+  const overlap = [...foreignPaths].filter((p) => matchesAny(p, own)).sort();
+  const foreignCommits = split.foreign.length;
   if (overlap.length) {
     return { drift: true, ok: false, errors: ['коммиты после контракта задели пути задания: ' + overlap.join(', ')], from: contractCommit, to: head, foreignCommits, paths };
   }

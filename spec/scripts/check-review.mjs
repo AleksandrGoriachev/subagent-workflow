@@ -9,6 +9,8 @@
  *
  *   node spec/scripts/check-review.mjs --file docs/tasks/0001/review.json \
  *        [--task docs/tasks/0001] [--json]
+ *   node spec/scripts/check-review.mjs --task docs/tasks/0001 [--json]
+ *        # 0202: review.json ищется в каталоге задания — так рецепт и вызывают
  *
  * Коды: 0 — ок, 1 — отказ (схема/привязка/квитанция), 2 — нет файла или аргументов.
  */
@@ -22,6 +24,7 @@ import { readTask } from './lib/common.mjs';
 const argv = parseArgv(process.argv.slice(2));
 if (argv.help) {
   console.log('Usage: node check-review.mjs --file <review.json> [--task <каталог задания>] [--json]');
+  console.log('       node check-review.mjs --task <каталог задания> [--json]   # review.json ищется в каталоге');
   console.log('       Проверяет схему review.json (decision accepted|rework, remarks[]),');
   console.log('       привязку к контракту (contractCommit, taskFileSha256) и квитанцию,');
   console.log('       если meta задания объявляет reviewer/reviewerNode.');
@@ -33,9 +36,23 @@ const errors = [];
 const hints = [];
 function refuse(message) { errors.push(message); }
 
-const file = argv.file === undefined ? '' : String(argv.file);
+const taskArg = argv.task === undefined ? '' : String(argv.task);
+let file = argv.file === undefined ? '' : String(argv.file);
+/*
+ * 0202 (письмо structure--14, п.1): рецепт называет --task, а CLI требовал --file
+ * и отказывал с кодом 2. Каталог задания однозначен: review.json живёт в нём;
+ * --task достаточно, явный --file по-прежнему главнее.
+ */
+if (file === '' && taskArg !== '') {
+  const guess = path.join(path.resolve(taskArg), 'review.json');
+  if (fs.existsSync(guess)) file = guess;
+  else {
+    console.log('check-review: в каталоге задания нет review.json: ' + guess + '; укажите --file <review.json>');
+    process.exit(2);
+  }
+}
 if (file === '') {
-  console.log('check-review: нужен --file <review.json>');
+  console.log('check-review: нужен --file <review.json> или --task <каталог задания>');
   process.exit(2);
 }
 const reviewPath = path.resolve(file);
@@ -63,7 +80,7 @@ if (review && typeof review === 'object' && review.reviewer === undefined && rev
 }
 
 /* Привязка к контракту: значения берём из criteria.lock задания. */
-const taskRel = argv.task === undefined ? '' : String(argv.task);
+const taskRel = taskArg;
 if (taskRel !== '') {
   const taskDir = path.resolve(taskRel);
   const lockFile = path.join(taskDir, 'criteria.lock');
