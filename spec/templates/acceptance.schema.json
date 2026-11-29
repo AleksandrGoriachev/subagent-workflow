@@ -243,6 +243,25 @@
       },
       "additionalProperties": false
     },
+    "regress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy", "mode", "changed", "tasks", "executed", "failed", "allowed", "notRun", "budgetMs", "warned"],
+      "properties": {
+        "policy": { "enum": ["off", "warn", "fail"] },
+        "mode": { "const": "changed" },
+        "changed": { "type": "integer", "minimum": 0 },
+        "tasks": { "type": "integer", "minimum": 0 },
+        "executed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "failedTasks": { "type": "integer", "minimum": 0 },
+        "allowed": { "type": "integer", "minimum": 0 },
+        "notRun": { "type": "integer", "minimum": 0 },
+        "allowlistExpired": { "type": "integer", "minimum": 0 },
+        "budgetMs": { "type": "integer", "minimum": 1 },
+        "warned": { "type": "boolean" }
+      }
+    },
     "releaseReady": { "type": "boolean" },
     "signatureAlgorithm": { "const": "ed25519" },
     "keyId": { "type": "string", "minLength": 1 },

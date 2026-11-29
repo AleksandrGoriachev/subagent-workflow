@@ -22,7 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   parseArgv, readTask, loadConfig, exists, writeJson, relPosix,
-  runCommand, evaluateExpectation, isManual, formatMs, headCommit,
+  runCommand, evaluateExpectation, isManual, formatMs, headCommit, matchesAny, toPosix,
 } from './lib/common.mjs';
 import { loadAcceptors, verifyRecord } from './sign.mjs';
 import {
@@ -34,7 +34,9 @@ const argv = parseArgv(process.argv.slice(2));
 if (argv.help) {
   console.log('Usage: node task-regress.mjs --repo <dir> [--task <dir>] [--strict] [--json] [--out <file>]');
   console.log('       [--baseline <file>] [--write-baseline <file>] [--include-violations] [--timeout <ms>]');
-  console.log('       [--allowlist <file>]');
+  console.log('       [--allowlist <file>] [--changed "<a,b>" | --changed-file <file>] [--budget-ms <ms>]');
+  console.log('--changed/--changed-file: только задания, чьи covers пересекают пути (режим приёмки).');
+  console.log('--budget-ms: не начинать задание после исчерпания бюджета; не прогнанные попадут в отчёт.');
   console.log('Перезапускает критерии принятых заданий; ничего не принимает и не пишет в задачи.');
   console.log('--allowlist: известные провалы критериев (по умолчанию ' + ALLOWLIST_PROJECT_PATH + ').');
   console.log('  Порядок: --allowlist → workflow.config.json → regress.allowlist → проект → docs/tasks/<id>/regress.allowlist.json.');
@@ -47,6 +49,9 @@ const repo = path.resolve(argv.repo || process.cwd());
 const config = loadConfig(repo);
 const tasksRoot = path.resolve(repo, String(config.tasksDir || 'docs/tasks'));
 const timeoutMs = Number(argv.timeout || 300000);
+/* 0198: режим приёмки — только затронутые задания и бюджет шага. */
+const changed = readChangedPaths(argv, repo);
+const budgetMs = Number(argv['budget-ms']) > 0 ? Math.floor(Number(argv['budget-ms'])) : 0;
 const strict = Boolean(argv.strict);
 const keysFile = path.resolve(repo, String(config.keysFile));
 
@@ -124,6 +129,48 @@ function readRecord(file) {
   return JSON.parse(buffer.toString('utf8').replace(/^\uFEFF/, ''));
 }
 
+/* 0198: пути кандидата — аргументом или файлом; нормализуем в posix сразу. */
+function readChangedPaths(args, root) {
+  const out = new Set();
+  const split = (value) => String(value).split(/[;,\r\n]+/u).map((item) => item.trim()).filter(Boolean);
+  for (const key of ['changed', 'changed-paths']) {
+    const value = args[key];
+    if (typeof value === 'string' && value.trim() !== '') for (const item of split(value)) out.add(toPosix(item));
+  }
+  const fileArg = typeof args['changed-file'] === 'string' ? args['changed-file'].trim() : '';
+  if (fileArg !== '') {
+    const file = path.resolve(root, fileArg);
+    if (!exists(file)) {
+      console.error('task-regress: нет файла изменённых путей: ' + file);
+      process.exit(1);
+    }
+    for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/u)) {
+      const value = line.trim();
+      if (value !== '' && !value.startsWith('#')) out.add(toPosix(value));
+    }
+  }
+  return [...out];
+}
+
+/* 0198: covers задания пересекают хотя бы один путь кандидата. */
+function coversChangedPath(taskDir) {
+  try {
+    const { criteria } = readTask(taskDir);
+    return criteria.criteria.some((criterion) => {
+      const covers = Array.isArray(criterion.covers) ? criterion.covers.map(String) : [];
+      const patterns = [];
+      for (const cover of covers) {
+        patterns.push(cover);
+        if (!cover.endsWith('/**')) patterns.push(cover.replace(/\/$/u, '') + '/**');
+      }
+      return changed.some((file) => matchesAny(file, patterns));
+    });
+  } catch {
+    /* Битое задание не прячем: оно попадёт в прогон и в отчёт. */
+    return true;
+  }
+}
+
 function taskDirs() {
   if (argv.task) return [path.resolve(String(argv.task))];
   let names = [];
@@ -133,9 +180,11 @@ function taskDirs() {
       .map((entry) => entry.name)
       .sort();
   } catch { names = []; }
-  return names
+  const dirs = names
     .map((name) => path.join(tasksRoot, name))
     .filter((dir) => exists(path.join(dir, 'acceptance.json')) && exists(path.join(dir, 'task.md')));
+  if (changed.length === 0) return dirs;
+  return dirs.filter((dir) => coversChangedPath(dir));
 }
 
 async function regressTask(taskDir, allowlistForTask) {
@@ -186,6 +235,18 @@ async function regressTask(taskDir, allowlistForTask) {
     for (const criterion of criteria.criteria) {
       const id = String(criterion.id);
       if (isManual(criterion)) { results.push({ id, passed: null, manual: true, durationMs: 0, reasons: [] }); continue; }
+      /*
+       * 0198: критерий границ проверяет, что дерево не вышло за allowedPaths СВОЕГО
+       * задания. В режиме приёмки в дереве лежат изменения кандидата, и такой
+       * критерий старой задачи неизбежно краснеет. Границы кандидата проверяет его
+       * verify; здесь scope-критерий пропускается и это видно в отчёте.
+       */
+      const isScope = (Array.isArray(criterion.tags) && criterion.tags.includes('scope'))
+        || /\bscope\b/iu.test(String(criterion.command));
+      if (changed.length > 0 && isScope) {
+        results.push({ id, passed: null, skipped: true, scope: true, durationMs: 0, reasons: [] });
+        continue;
+      }
       const cwd = criterion.cwd ? path.resolve(repo, criterion.cwd) : repo;
       const run = await runCommand(criterion.command, { cwd, env, timeoutMs: Number(criterion.timeoutMs || timeoutMs) });
       const expectation = evaluateExpectation(criterion.expect, run);
@@ -215,6 +276,7 @@ async function regressTask(taskDir, allowlistForTask) {
   const executed = results.filter((item) => item.passed !== null);
   const failed = executed.filter((item) => item.passed === false && !item.allowedBy);
   result.executed = executed.length;
+  result.skipped = results.filter((item) => item.skipped === true).length;
   result.failed = failed.length;
   result.failedIds = failed.map((item) => item.id);
   result.timedOutIds = failed.filter((item) => item.timedOut).map((item) => item.id);
@@ -239,15 +301,41 @@ const report = {
   head: headCommit(repo),
   strict,
   baseline: null,
+  filter: changed.length > 0 ? { mode: 'changed', paths: changed } : null,
+  budgetMs: budgetMs > 0 ? budgetMs : null,
+  notRun: [],
   tasks: [],
 };
 
 if (tasks.length === 0) {
+  if (argv.out) writeJson(path.resolve(repo, String(argv.out)), report);
   console.log('task-regress: принятых заданий нет (в ' + path.relative(repo, tasksRoot) + ')');
   process.exit(0);
 }
 
+const regressStartedAt = Date.now();
 for (const taskDir of tasks) {
+  /* 0198: бюджет шага — не начинать следующее задание после исчерпания; не прогнанное видно. */
+  if (budgetMs > 0 && Date.now() - regressStartedAt >= budgetMs) {
+    const taskId = path.basename(taskDir);
+    report.notRun.push(taskId);
+    report.tasks.push({
+      task: taskId,
+      dir: path.relative(repo, taskDir).split(path.sep).join('/'),
+      status: 'not-run',
+      provenance: 'not-run',
+      reason: 'бюджет шага ' + budgetMs + ' ms исчерпан: критерии не запускались',
+      executed: 0,
+      failed: 0,
+      failedIds: [],
+      timedOutIds: [],
+      results: [],
+      allowed: [],
+      baseline: null,
+      expiredBaseline: false,
+    });
+    continue;
+  }
   try {
     report.tasks.push(await regressTask(taskDir, allowlistForTask));
   } catch (err) {
@@ -302,6 +390,7 @@ report.summary = {
   total: report.tasks.length,
   ...counts,
   ...(allowedCount > 0 ? { allowed: allowedCount } : {}),
+  ...(report.notRun.length > 0 ? { notRun: report.notRun.length } : {}),
   ...(allowedExpired > 0 ? { allowlistExpired: allowedExpired } : {}),
   ...(timeouts > 0 ? { timeout: timeouts } : {}),
 };
@@ -351,5 +440,5 @@ if (argv.json) {
 }
 
 /* Exit: регресс, ошибка, недоверенная запись и нарушение — всегда; долг — по правилам. */
-const failing = report.tasks.filter((item) => shouldFail(item, strict));
+const failing = report.tasks.filter((item) => item.status === 'not-run' || shouldFail(item, strict));
 process.exit(failing.length > 0 ? 1 : 0);

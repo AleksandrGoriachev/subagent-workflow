@@ -41,6 +41,7 @@ import { validateReviewReceipt } from './lib/review-receipt.mjs';
 import { setProgressContext, writeProgress, fail } from './lib/accept/progress.mjs';
 import { gateHasAccept, createCandidate } from './lib/accept/candidate.mjs';
 import { validateVerify, backupExecutorVerify } from './lib/accept/validate.mjs';
+import { preAcceptPolicy, runPreAcceptRegress, formatRegressFailure } from './lib/accept/regress.mjs';
 import { engineShadow } from './lib/accept/shadow.mjs';
 import { printAcceptance } from './lib/accept/summary.mjs';
 
@@ -519,6 +520,36 @@ try {
     }
   }
 
+  /*
+   * 0198 (T1): пред-приёмочный регресс. После verify и до accepted: принятые
+   * задания, чьи covers пересекают пути кандидата, перезапускают свои критерии.
+   * fail — отказ до записи приёмки и строки accept; warn — предупреждение в
+   * записи и журнале. off (по умолчанию) поведение не меняет.
+   */
+  const preAccept = preAcceptPolicy(config);
+  let regressGate = null;
+  if (preAccept.policy !== 'off') {
+    regressGate = runPreAcceptRegress({
+      repo,
+      taskId: String(meta.id),
+      changedPaths: Array.isArray(verify.changedPaths) ? verify.changedPaths : [],
+      policy: preAccept.policy,
+      budgetMs: preAccept.budgetMs,
+    });
+    const mustStop = Boolean(regressGate.error)
+      || (regressGate.problems && regressGate.problems.length > 0)
+      || (regressGate.notRun && regressGate.notRun.length > 0);
+    if (mustStop && preAccept.policy === 'fail') {
+      fail('регресс не пройден (regress.preAccept=fail):' + String.fromCharCode(10) + formatRegressFailure(regressGate));
+    }
+    if (mustStop) {
+      console.log('task-accept: WARN регресс не пройден (regress.preAccept=warn):');
+      console.log(formatRegressFailure(regressGate));
+    } else if (regressGate.summary && regressGate.summary.allowed > 0) {
+      console.log('task-accept: regress: известные провалы по allowlist — ' + regressGate.summary.allowed);
+    }
+  }
+
   const bypasses = { ...(verify.bypasses || {}), ...(red && red.bypasses ? red.bypasses : {}) };
   if (argv['allow-missing-red'] && verify.bypasses && verify.bypasses.allowMissingRed) bypasses.allowMissingRed = true;
   const activeBypasses = Object.entries(bypasses).filter(([, value]) => value === true).map(([key]) => key);
@@ -665,6 +696,7 @@ try {
         }
       : null,
     checks: (verify.results || []).map((r) => ({ id: r.id, command: r.command, exitCode: r.exitCode, durationMs: r.durationMs, passed: r.passed })),
+    ...(regressGate && regressGate.summary ? { regress: regressGate.summary } : {}),
     acceptor,
     acceptedAt: new Date().toISOString(),
     humanSignoff: Boolean(requiresHuman && humanSigner),
@@ -772,7 +804,9 @@ try {
     criteria: gateCriteriaOf(verify.results || []),
     verdict: 'accepted',
     bypasses,
-    exitSummary: 'exit=0; accepted; checks=' + ((verify.results || []).length) + '; releaseReady=' + releaseReady,
+    exitSummary: 'exit=0; accepted; checks=' + ((verify.results || []).length)
+      + (regressGate && regressGate.summary ? '; regress=' + regressGate.summary.tasks + ' tasks, failed ' + regressGate.summary.failed + ', notRun ' + regressGate.summary.notRun : '')
+      + '; releaseReady=' + releaseReady,
   }));
   if (!journalPending.ok) console.log('WARN журнал ворот: ' + journalPending.error);
   let candidate;
