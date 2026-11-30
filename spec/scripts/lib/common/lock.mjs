@@ -320,11 +320,26 @@ export function verifyLock(repo, taskDir, meta, taskMd, criteria, options = {}) 
   }
   const lockMap = new Map((lock.protected || []).map((x) => [x.path, x.sha256]));
   const actualMap = new Map(actual.protected.map((x) => [x.path, x.sha256]));
+  /*
+   * 0212 (письмо structure--17): замок — снимок путей на момент контракта.
+   * Новый файл под защищённым глобом (contract 0439: protectedPaths ["lib/**"],
+   * следующая задача добавила lib/exchange/local-box.js) появился ПОСЛЕ приёмки
+   * и не является правкой защищённого доказательства: его не было, значит и
+   * менять было нечего. Считать его «появившимся защищённым файлом» значит
+   * объявлять контракт недействительным навсегда при каждом новом файле под
+   * глобом. Нарушениями остаются только изменения и исчезновения записанных
+   * путей; новые под глобом видны в notes как факт проекта.
+   */
+  const appeared = [];
   for (const [p, h] of actualMap) {
-    if (!lockMap.has(p)) errors.push('защищённый файл появился: ' + p);
-    else if (lockMap.get(p) !== h) errors.push('защищённый файл изменён: ' + p);
+    if (!lockMap.has(p)) { appeared.push(p); continue; }
+    if (lockMap.get(p) !== h) errors.push('защищённый файл изменён: ' + p);
   }
   for (const p of lockMap.keys()) if (!actualMap.has(p)) errors.push('защищённый файл исчез: ' + p);
+  if (appeared.length > 0) {
+    notes.push('новые файлы под защищённым глобом не нарушение: ' + appeared.length
+      + ' (' + appeared.slice(0, 3).join(', ') + (appeared.length > 3 ? ', …' : '') + ')');
+  }
   for (const error of contract.errors) errors.push('контракт: ' + error);
   return { ok: errors.length === 0, errors, notes, expected: lock, actual, drift };
 }
