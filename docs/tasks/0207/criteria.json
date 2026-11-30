@@ -1,0 +1,56 @@
+{
+  "task": "0207",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "corpusStatus не экспортируется"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "корпус применим только при наличии фактов; отказ объясним",
+      "command": "node spec/checks/corpus-scope.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/engine.mjs",
+        "spec/checks/corpus-scope.mjs"
+      ],
+      "timeoutMs": 120000,
+      "tags": [
+        "fast",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "CORPUS-SCOPE OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/selftest.mjs",
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
