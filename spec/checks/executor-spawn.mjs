@@ -69,10 +69,15 @@ try {
   };
   setPolicy('fail');
 
-  /* Журнал прогонов хоста: одна запись с childId ребёнка. */
+  /* Журнал знает все детские сессии фикстуры: иначе c3 (childId = сессия verify) и c4
+   * (чужой узел) отсекались бы самим журналом, не доходя до решения приёмки. */
   write(journal, JSON.stringify({
     root: repo,
-    entries: [{ node: 'executor', childId: 'child-1', state: 'done', since: Date.now() - 1000 }],
+    entries: [
+      { node: 'executor', childId: 'child-1', state: 'done', since: Date.now() - 3000 },
+      { node: 'executor', childId: 'session-verify', state: 'done', since: Date.now() - 2000 },
+      { node: 'worker', childId: 'child-worker', state: 'done', since: Date.now() - 1000 },
+    ],
   }, null, 2) + '\n');
 
   const addTask = (id, executor = 'subagent:executor') => {
@@ -164,7 +169,7 @@ try {
 
   /* c4: узел не совпадает с объявленным. */
   addTask('0004', 'subagent:executor');
-  const s4 = spawnAs('0004', 'child-1', { node: 'worker', journal });
+  const s4 = spawnAs('0004', 'child-worker', { node: 'worker', journal });
   if (s4.code !== 0) fail('c4: task-spawn для 0004', s4.out.trim().slice(-300));
   else {
     const v4 = verifyAs('0004', 'session-verify');
