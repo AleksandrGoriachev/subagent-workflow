@@ -1,0 +1,55 @@
+{
+  "task": "0212",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "защищённый файл появился"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "защищённый глоб и новые файлы",
+      "command": "node spec/checks/protected-glob.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/lib/common/lock.mjs",
+        "spec/checks/protected-glob.mjs"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PROTECTED-GLOB OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
