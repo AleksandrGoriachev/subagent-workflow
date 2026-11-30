@@ -71,7 +71,7 @@
       ],
       "expect": {
         "exitCode": 0,
-        "stdoutContains": "REGRESS-ALLOWLIST OK"
+        "stdoutContains": "regress-allowlist: OK"
       }
     }
   ]
