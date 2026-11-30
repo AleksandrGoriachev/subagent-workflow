@@ -102,8 +102,20 @@ try {
     const hash = run(process.execPath, [path.join(repo, 'docs', 'subagent-workflow', 'scripts', 'task-hash.mjs'), '--task', 'docs/tasks/' + id, '--write'], repo, process.env, 600000);
     if (hash.code !== 0) throw new Error('hash ' + id + ': ' + hash.out.trim());
   };
-  const verifyAs = (id, session) => run(process.execPath, [path.join(repo, 'docs', 'subagent-workflow', 'scripts', 'task-verify.mjs'), '--task', 'docs/tasks/' + id, '--allow-missing-red'], repo, { ...process.env, DSH_SESSION_ID: session, WF_ACTOR_NODE: 'executor' }, 600000);
-  const acceptAs = (id, session) => run(process.execPath, [path.join(repo, 'docs', 'subagent-workflow', 'scripts', 'task-accept.mjs'), '--task', 'docs/tasks/' + id, '--acceptor', 'judge', '--key', path.join(keys, 'agent-judge.key.pem'), '--key-id', 'agent-judge', '--allow-missing-red', '--note', 'фикстура: низкий риск'], repo, { ...process.env, DSH_SESSION_ID: session, WF_ACTOR_NODE: 'executor' }, 600000);
+  /*
+   * 0217: проверка может быть запущена ИЗ свежего прогона приёмки (task-accept ->
+   * task-verify с TASK_ACCEPT_RUN=accept). Если это окружение протечь в фикстуру,
+   * её verify сочтёт себя приёмщиком и не запишет исполнительскую запись — 0216
+   * падал у судьи именно так. Чистим маркеры вложенной приёмки.
+   */
+  const cleanEnv = (extra) => {
+    const env = { ...process.env, ...extra };
+    delete env.TASK_ACCEPT_RUN;
+    delete env.TASK_ACCEPT_NONCE;
+    return env;
+  };
+  const verifyAs = (id, session) => run(process.execPath, [path.join(repo, 'docs', 'subagent-workflow', 'scripts', 'task-verify.mjs'), '--task', 'docs/tasks/' + id, '--allow-missing-red'], repo, cleanEnv({ DSH_SESSION_ID: session, WF_ACTOR_NODE: 'executor' }), 600000);
+  const acceptAs = (id, session) => run(process.execPath, [path.join(repo, 'docs', 'subagent-workflow', 'scripts', 'task-accept.mjs'), '--task', 'docs/tasks/' + id, '--acceptor', 'judge', '--key', path.join(keys, 'agent-judge.key.pem'), '--key-id', 'agent-judge', '--allow-missing-red', '--note', 'фикстура: низкий риск'], repo, cleanEnv({ DSH_SESSION_ID: session, WF_ACTOR_NODE: 'executor' }), 600000);
 
   addTask('0001');
   const v1 = verifyAs('0001', 'executor-session');
