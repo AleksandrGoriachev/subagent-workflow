@@ -1,12 +1,12 @@
 {
   "project": "subagent-workflow",
-  "version": "2.8.6",
+  "version": "2.8.7",
   "panelVersion": "0.9.41",
-  "releaseName": "2.8.6 — повтор приёмки после metadata-коммита",
+  "releaseName": "2.8.7 — исполнитель доказывается записью",
   "packageRoot": "subagent-workflow-v2",
-  "task": "docs/tasks/0215",
-  "releaseCommand": "node tools/release.mjs release 2.8.6",
-  "preflightCommand": "node tools/release.mjs preflight 2.8.6",
+  "task": "docs/tasks/0218",
+  "releaseCommand": "node tools/release.mjs release 2.8.7",
+  "preflightCommand": "node tools/release.mjs preflight 2.8.7",
   "versionCheckCommand": "node tools/check-version.mjs",
   "versionFiles": [
     "VERSION",
@@ -41,7 +41,7 @@
   ],
   "failurePolicy": "stop-and-rollback-draft",
   "acceptance": {
-    "task": "docs/tasks/0215",
+    "task": "docs/tasks/0218",
     "rule": "приёмка следует за candidate-коммитом выпуска: вердикт подписывает отдельная сессия приёмщика"
   }
 }
