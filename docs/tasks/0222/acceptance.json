@@ -1,0 +1,181 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0222",
+  "title": "executor-launched: запись спавна вместо сессии verify (переиздание 0221)",
+  "risk": "medium",
+  "taskFileSha256": "6812c643ee7436c751b5733b28a65499bf5448ddd7adf76954b051710f97c517",
+  "criteriaSha256": "4cbd06b330741b6946d8e1cf8306b710e8d6876b8f913420b48aa285d20c2cb6",
+  "criteriaJsonSha256": "9de557614a8e15c03caa37fb1d74af47d55220da5d685d0f00c560369037088c",
+  "contractCommit": "9b620cff36e9bd040a9ce36df35f7dc8d250c31b",
+  "baseCommit": "9b620cff36e9bd040a9ce36df35f7dc8d250c31b",
+  "candidateCommit": "5cd56f241703d6606a8eddda26e6350d20131a00",
+  "tree": "df1110da586fbd98cec415604e1b76b4e487a3ea",
+  "worktreeDigest": "d8963d01d3c1d28075cf6166b50a2891fc4d9f30f945951a7fa140c7d9aa1822",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "c14e3c05-371c-4d88-85c4-d645424d6216",
+    "model": "glm-5.3-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "9e63822ee17ba3bf1c1c0e30e0042874",
+    "runKind": "accept",
+    "startedAt": "2026-11-30T18:43:35.538Z",
+    "finishedAt": "2026-11-30T18:46:34.144Z",
+    "durationMs": 178618,
+    "host": "PC3348",
+    "node": "v25.4.0",
+    "verifySha256": "d6a6e566b7efec6857108b0221e2997b0ecd65b3be79177fccf655e34a80a13e",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "9b620cff36e9bd040a9ce36df35f7dc8d250c31b",
+    "contractCommit": "9b620cff36e9bd040a9ce36df35f7dc8d250c31b",
+    "criteriaJsonSha256": "9de557614a8e15c03caa37fb1d74af47d55220da5d685d0f00c560369037088c",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C3"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C3"
+      ],
+      "mustPass": [
+        "C2"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 36,
+          "total": 55,
+          "window": 60
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 60
+        }
+      ],
+      "reasonWindow": 60
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/executor-spawn.mjs",
+      "exitCode": 0,
+      "durationMs": 162450,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 75781,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node spec/checks/executor-run.mjs",
+      "exitCode": 0,
+      "durationMs": 786,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-a7d2443c-1a53-4609-b428-5f42b8551f93",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-11-30T18:39:47.515Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-11-30T18:46:35.975Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "9b620cff36e9bd040a9ce36df35f7dc8d250c31b",
+    "taskFileSha256": "6812c643ee7436c751b5733b28a65499bf5448ddd7adf76954b051710f97c517",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 2,
+    "digest": "504c413786686133bbd40bd44eeeb1e93343d2e2f98cef43bce852992755394b",
+    "assumed": [],
+    "confirmed": 2
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0221 закрыт переизданием 0222: проверка фикстуры исправлена",
+  "deviation": "корень пакета вне разрешённых корней спавна узла judge (root-not-allowed); приёмка в отдельной сессии узла judge",
+  "worktree": {
+    "headBefore": "9b620cff36e9bd040a9ce36df35f7dc8d250c31b",
+    "head": "9b620cff36e9bd040a9ce36df35f7dc8d250c31b",
+    "trackedChanges": 3,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "jlooUFp/r0mcUSdwhWBVg62RsDPyLzKU+z2MKjAKXV6F7UnU2l5RW6yGs5vm95M1KYROlnPZ+Fb90e95K1IjAw=="
+}
