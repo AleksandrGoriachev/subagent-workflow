@@ -43,7 +43,8 @@ import { gateHasAccept, createCandidate } from './lib/accept/candidate.mjs';
 import { validateVerify, backupExecutorVerify } from './lib/accept/validate.mjs';
 import { preAcceptPolicy, runPreAcceptRegress, formatRegressFailure } from './lib/accept/regress.mjs';
 /* 0216: исполнительская запись и политика executor.policy. */
-import { readExecutorRun, evaluateExecutorRun, executorPolicy } from './lib/executor-run.mjs';
+import { readExecutorRun, executorPolicy } from './lib/executor-run.mjs';
+import { readExecutorSpawn, evaluateExecutorSpawn } from './lib/executor-spawn.mjs';
 import { engineShadow } from './lib/accept/shadow.mjs';
 import { printAcceptance } from './lib/accept/summary.mjs';
 
@@ -650,7 +651,13 @@ try {
    * всегда, когда она есть.
    */
   const executorRun = readExecutorRun(taskDir);
-  const executorDecision = evaluateExecutorRun(executorRun, { meta, record: { issuedBy }, policy: executorPolicy(config).policy });
+  const executorSpawn = readExecutorSpawn(taskDir);
+  const executorDecision = evaluateExecutorSpawn(executorSpawn, {
+    meta,
+    record: { issuedBy },
+    verifySession: executorRun && executorRun.session ? String(executorRun.session) : '',
+    policy: executorPolicy(config).policy,
+  });
   for (const note of executorDecision.notes) console.log('task-accept: executor: ' + note);
   if (executorDecision.problems.length > 0) {
     if (executorDecision.level === 'fail') {
@@ -732,6 +739,7 @@ try {
     checks: (verify.results || []).map((r) => ({ id: r.id, command: r.command, exitCode: r.exitCode, durationMs: r.durationMs, passed: r.passed })),
     ...(regressGate && regressGate.summary ? { regress: regressGate.summary } : {}),
     executorRun: executorRun || null,
+    executorSpawn: executorSpawn || null,
     acceptor,
     acceptedAt: new Date().toISOString(),
     humanSignoff: Boolean(requiresHuman && humanSigner),

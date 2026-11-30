@@ -142,7 +142,7 @@
     "acceptor": { "type": "string", "minLength": 1 },
     "executorRun": {
       "type": ["object", "null"],
-      "description": "0216: доказательство запуска исполнителя (сессия, узел, источник); пишет task-verify исполнения, читает приёмка",
+      "description": "0216: запись сессии, запустившей verify (verifiedBy), а не доказательство исполнителя — 0221",
       "properties": {
         "session": { "type": ["string", "null"] },
         "node": { "type": ["string", "null"] },
@@ -150,6 +150,27 @@
         "source": { "type": "string" },
         "declared": { "type": ["string", "null"] },
         "at": { "type": "string" }
+      }
+    },
+    "executorSpawn": {
+      "type": ["object", "null"],
+      "description": "0221: запись спавна из ответа хоста (childId = id сессии исполнителя), пишет task-spawn; доказательство запуска",
+      "properties": {
+        "childId": { "type": "string" },
+        "node": { "type": ["string", "null"] },
+        "provider": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] },
+        "declared": { "type": ["string", "null"] },
+        "source": { "type": "string" },
+        "at": { "type": "string" },
+        "journal": {
+          "type": ["object", "null"],
+          "properties": {
+            "checked": { "type": "boolean" },
+            "ok": { "type": ["boolean", "null"] },
+            "reason": { "type": "string" }
+          }
+        }
       }
     },
     "deviation": { "type": "string", "minLength": 10 },
