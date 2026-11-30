@@ -10,7 +10,7 @@
     "mustPass": [
       "C2"
     ],
-    "reasonWindow": 25,
+    "reasonWindow": 60,
     "reasons": {
       "C1": "task-spawn",
       "C3": "executor-spawn"
