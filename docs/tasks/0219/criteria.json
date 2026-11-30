@@ -1,0 +1,54 @@
+{
+  "task": "0219",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "tools/commit.ps1"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "обёртка коммита в развёрнутой копии",
+      "command": "node spec/checks/commit-wrapper.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/tools/commit.ps1"
+      ],
+      "timeoutMs": 600000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "COMMIT-WRAPPER OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
