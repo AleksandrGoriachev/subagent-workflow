@@ -1,12 +1,12 @@
 {
   "project": "subagent-workflow",
-  "version": "2.8.4",
+  "version": "2.8.5",
   "panelVersion": "0.9.41",
-  "releaseName": "2.8.4 — счётчики отбора в отказе регресса",
+  "releaseName": "2.8.5 — защищённый глоб не стареет от новых файлов",
   "packageRoot": "subagent-workflow-v2",
-  "task": "docs/tasks/0211",
-  "releaseCommand": "node tools/release.mjs release 2.8.4",
-  "preflightCommand": "node tools/release.mjs preflight 2.8.4",
+  "task": "docs/tasks/0213",
+  "releaseCommand": "node tools/release.mjs release 2.8.5",
+  "preflightCommand": "node tools/release.mjs preflight 2.8.5",
   "versionCheckCommand": "node tools/check-version.mjs",
   "versionFiles": [
     "VERSION",
@@ -41,7 +41,7 @@
   ],
   "failurePolicy": "stop-and-rollback-draft",
   "acceptance": {
-    "task": "docs/tasks/0211",
+    "task": "docs/tasks/0213",
     "rule": "приёмка следует за candidate-коммитом выпуска: вердикт подписывает отдельная сессия приёмщика"
   }
 }
