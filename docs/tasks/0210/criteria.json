@@ -1,0 +1,55 @@
+{
+  "task": "0210",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "отказ называет размер отбора"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "текст отказа: отбор и провалы раздельно",
+      "command": "node spec/checks/preaccept-regress.mjs c1",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/lib/accept/regress.mjs",
+        "spec/checks/preaccept-regress.mjs"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PREACCEPT OK c1"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
