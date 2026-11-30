@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "task": "0223",
+  "status": "superseded",
+  "reason": "объявленный acceptorNode judge требует свидетельства запуска узла для корня пакета, а корень вне разрешённых корней спавна (root-not-allowed); переиздано 0224 без acceptorNode по deviation",
+  "by": "координатор",
+  "at": "2026-11-30T19:13:47.646Z",
+  "successor": "0224",
+  "evidence": []
+}
