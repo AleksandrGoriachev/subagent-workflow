@@ -212,6 +212,8 @@ function c1() { withRepo((repo, keys) => {
   if (accept.code === 0) return fail('c1: fail останавливает приёмку', 'exit=0');
   if (!/регресс|regress/u.test(accept.out)) return fail('c1: fail останавливает приёмку', 'в отказе нет слова регресс: ' + accept.out.trim().slice(0, 300));
   if (!/0001/u.test(accept.out) || !/C1/u.test(accept.out)) return fail('c1: отказ называет задачу и критерий', accept.out.trim().slice(0, 300));
+  /* 0209: перечень провалов не должен читаться как весь отбор — названо, сколько отобрано и сколько провалилось. */
+  if (!/отобрано заданий: \d+, провалились: \d+/u.test(accept.out)) return fail('c1: отказ называет размер отбора и число провалов', accept.out.trim().slice(0, 400));
   if (recordOf(repo)) return fail('c1: запись приёмки не пишется', 'acceptance.json появился');
   if (gateRows(repo).some((row) => row.kind === 'accept')) return fail('c1: строки accept нет', 'gates.jsonl содержит accept');
   pass('c1: fail останавливает приёмку до записи и называет задачу с критерием');
