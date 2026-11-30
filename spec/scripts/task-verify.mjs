@@ -11,6 +11,8 @@ import {
   ownChanges,
 } from './lib/common.mjs';
 import { policyOf, applyLevel } from './lib/policy.mjs';
+/* 0214: доказательство прежней приёмки — запись или строка accept в gates.jsonl. */
+import { gateHasAccept } from './lib/accept/candidate.mjs';
 
 const NL = String.fromCharCode(10);
 const argv = parseArgv(process.argv.slice(2));
@@ -57,7 +59,20 @@ try {
   const { files, taskMd, meta, criteria } = readTask(taskDir);
   /* 0170: локальная задача (vcs=none) не использует git: база — хеши контракта, кандидат — digest дерева. */
   const localMode = String(meta.vcs || '') === 'none';
-  const lockCheck = verifyLock(repo, taskDir, meta, taskMd, criteria);
+  /*
+   * 0214 (письмо structure--18): повторная проверка уже принятого задания.
+   * metadata-коммит уводит HEAD с кандидата; verify, запущенный при повторе
+   * приёмки, обязан видеть это как ожидаемый финал, иначе приёмка падает на
+   * собственном свежем прогоне. Послабление узкое: запись приёмки с тем же
+   * контрактом либо (запись потеряна) строка accept в журнале ворот.
+   */
+  let lockContract = '';
+  try { lockContract = String(readJson(files.lock).contractCommit || ''); } catch { lockContract = ''; }
+  let acceptedContract = '';
+  try { acceptedContract = String(readJson(files.acceptance).contractCommit || ''); } catch { acceptedContract = ''; }
+  const restoredProof = !exists(files.acceptance) && gateHasAccept(taskDir, meta.id);
+  const acceptedTolerant = (acceptedContract !== '' && lockContract !== '' && acceptedContract === lockContract) || restoredProof;
+  const lockCheck = verifyLock(repo, taskDir, meta, taskMd, criteria, acceptedTolerant ? { acceptedTolerant: true, restoredProof } : {});
   if (!lockCheck.ok) {
     for (const e of lockCheck.errors) console.error('task-verify: lock: ' + e);
     /* 0060 (WC-41): причина отказа видна в stdout, а не только в stderr. */

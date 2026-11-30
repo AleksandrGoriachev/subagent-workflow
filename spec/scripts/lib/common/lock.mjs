@@ -300,7 +300,16 @@ export function verifyLock(repo, taskDir, meta, taskMd, criteria, options = {}) 
    *    основание: иначе пустой acceptance.json снимал бы инвариант «HEAD не
    *    двигался после verify» одним касанием (находка ревью 2.4.9).
    */
-  const accepted = options.acceptedTolerant === true && hasAcceptedRecord(files.acceptance, meta.id);
+  /*
+   * 0214: доказательством приёмки может быть не только запись, но и строка accept в
+   * gates.jsonl (0119: строка пишется до кандидата и входит в него). Восстановление
+   * потерянной записи на metadata-коммите иначе упирается в дрейф: файла нет, значит
+   * hasAcceptedRecord=false, и послабление не срабатывает. Доверие к строке даёт
+   * вызывающий: options.restoredProof передаёт только task-accept и только когда
+   * acceptance.json отсутствует И строка accept есть (gateHasAccept).
+   */
+  const accepted = options.acceptedTolerant === true
+    && (hasAcceptedRecord(files.acceptance, meta.id) || options.restoredProof === true);
   /* 0110 (2.6.98): сдвиг HEAD чужими коммитами допустим, если не задел пути задания. */
   const drift = lock.contractCommit !== actual.contractCommit
     ? headDrift(repo, lock.contractCommit, meta, taskDir)

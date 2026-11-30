@@ -117,7 +117,21 @@ try {
    * в журнале сама доказывает, что задание принимали. Запись восстанавливается.
    */
   const restoredAcceptance = !exists(files.acceptance) && gateHasAccept(taskDir, meta.id);
-  const lockCheck = verifyLock(repo, taskDir, meta, taskMd, criteria, restoredAcceptance ? { acceptedTolerant: true } : {});
+  /*
+   * 0214 (письмо structure--18): повтор приёмки после ШТАТНОЙ финализации.
+   * metadata-коммит уводит HEAD с кандидата, и дрейф замка — ожидаемый финал, а не
+   * «коммиты после контракта задели пути задания». Послабление узкое: только при
+   * валидной записи приёмки, чей contractCommit совпадает с замком. Запись на
+   * другом контракте (или битая) послабления не даёт — дрейф остаётся ошибкой.
+   */
+  let acceptedContract = '';
+  try { acceptedContract = String(readJson(files.acceptance).contractCommit || ''); } catch { acceptedContract = ''; }
+  let lockContract = '';
+  try { lockContract = String(readJson(files.lock).contractCommit || ''); } catch { lockContract = ''; }
+  const finalizationTolerant = acceptedContract !== '' && lockContract !== '' && acceptedContract === lockContract;
+  const lockCheck = verifyLock(repo, taskDir, meta, taskMd, criteria, (restoredAcceptance || finalizationTolerant)
+    ? { acceptedTolerant: true, restoredProof: restoredAcceptance === true }
+    : {});
   if (!lockCheck.ok) {
     for (const e of lockCheck.errors) console.error('task-accept: lock: ' + e);
     process.exit(1);
