@@ -160,6 +160,17 @@ export function runPreAcceptRegress({ repo, taskId, changedPaths, policy = 'fail
 export function formatRegressFailure(gate) {
   const lines = [];
   if (gate && gate.error) lines.push(gate.error);
+  /*
+   * 0209 (письмо structure--16): перечень ниже — только ПРОВАЛИВШИЕСЯ задания,
+   * а не весь отбор. Без этой строки «нет задачи X в списке» читается как
+   * «X не отобрана» (structure искал, почему нет 0433, хотя она прошла).
+   */
+  const s = gate && gate.summary ? gate.summary : null;
+  if (s) {
+    lines.push('  отобрано заданий: ' + s.tasks + ', провалились: ' + s.failedTasks
+      + (s.notRun > 0 ? ', не прогнаны: ' + s.notRun : '')
+      + '; прогонов критериев: ' + s.executed + ' (бюджет ' + s.budgetMs + ' ms)');
+  }
   for (const item of (gate && gate.problems) || []) {
     const ids = item.ids.length > 0 ? item.ids.join(', ') : (item.reason || item.status);
     lines.push('  ' + item.task + ': ' + ids);
