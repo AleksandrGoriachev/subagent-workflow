@@ -1,12 +1,12 @@
 {
   "project": "subagent-workflow",
-  "version": "2.8.2",
+  "version": "2.8.3",
   "panelVersion": "0.9.41",
-  "releaseName": "2.8.2 — восстановление потерянной записи приёмки",
+  "releaseName": "2.8.3 — CORPUS без корпуса и причины отказа движка",
   "packageRoot": "subagent-workflow-v2",
-  "task": "docs/tasks/0206",
-  "releaseCommand": "node tools/release.mjs release 2.8.2",
-  "preflightCommand": "node tools/release.mjs preflight 2.8.2",
+  "task": "docs/tasks/0208",
+  "releaseCommand": "node tools/release.mjs release 2.8.3",
+  "preflightCommand": "node tools/release.mjs preflight 2.8.3",
   "versionCheckCommand": "node tools/check-version.mjs",
   "versionFiles": [
     "VERSION",
@@ -41,7 +41,7 @@
   ],
   "failurePolicy": "stop-and-rollback-draft",
   "acceptance": {
-    "task": "docs/tasks/0206",
+    "task": "docs/tasks/0208",
     "rule": "приёмка следует за candidate-коммитом выпуска: вердикт подписывает отдельная сессия приёмщика"
   }
 }
