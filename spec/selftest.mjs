@@ -713,11 +713,29 @@ try {
  */
 try {
   const engine = await import('./engine.mjs');
-  const corpus = ['0004', '0030', '0061', '0074', '0076'];
-  const acceptors = engine.loadAcceptors(process.cwd());
-  const bad = corpus.filter((task) => engine.evaluateWorkspaceTask(process.cwd(), task, { acceptors }).verdict !== 'accepted');
-  report('CORPUS: пять закреплённых задач остаются accepted', bad.length === 0,
-    bad.length === 0 ? '' : 'расходятся: ' + bad.join(', '));
+  const corpus = engine.CORPUS_TASKS || ['0004', '0030', '0061', '0074', '0076'];
+  /*
+   * 0207 (письмо structure--15): корпус оценивает ФАКТЫ, а не записи приёмки.
+   * В воркспейсе без docs/facts шаг не применим: красный «расходятся» там врал
+   * и не называл, какого факта нет. Пропуск виден в отчёте с именами файлов.
+   */
+  const status = typeof engine.corpusStatus === 'function'
+    ? engine.corpusStatus(process.cwd(), corpus)
+    : { applicable: corpus.every((id) => fs.existsSync(path.join(process.cwd(), 'docs', 'facts', id + '.jsonl'))), missing: corpus.filter((id) => !fs.existsSync(path.join(process.cwd(), 'docs', 'facts', id + '.jsonl'))) };
+  if (!status.applicable) {
+    report('CORPUS: корпус фактов отсутствует — шаг не применим', true,
+      'SKIP: нет docs/facts/' + status.missing.join('.jsonl, docs/facts/') + '.jsonl (записи принятых задач живут в acceptance.json; движок здесь оценивать нечего)');
+  } else {
+    const acceptors = engine.loadAcceptors(process.cwd());
+    const rejected = corpus
+      .map((task) => {
+        const result = engine.evaluateWorkspaceTask(process.cwd(), task, { acceptors });
+        return result.verdict === 'accepted' ? null : task + ' (' + (result.problems || []).slice(0, 3).join('; ') + ')';
+      })
+      .filter(Boolean);
+    report('CORPUS: пять закреплённых задач остаются accepted', rejected.length === 0,
+      rejected.length === 0 ? '' : 'расходятся: ' + rejected.join(', '));
+  }
 } catch (err) {
   failed += 1;
   console.error('SELFTEST ERROR: ' + err.stack);

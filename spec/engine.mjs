@@ -228,7 +228,32 @@ export function evaluateTask(read, options = {}) {
   const applicable = report.filter((item) => item.status !== 'not-applicable');
   const passed = applicable.filter((item) => item.status === 'pass');
   const verdict = applicable.length > 0 && passed.length === applicable.length ? 'accepted' : 'rejected';
-  return { task: t ? t.id : '?', run: targetRun, report, verdict, passed: passed.length, applicable: applicable.length };
+  /*
+   * 0207: отказ обязан быть объяснимым. Раньше API отдавал только report, а
+   * вызывающий, напечатав «rejected» и пустой список причин, не мог понять, что
+   * чинить (письмо structure--15). problems — плоский список «C7: нет файла фактов».
+   */
+  const problems = report
+    .filter((item) => item.status === 'fail')
+    .map((item) => item.id + ': ' + item.detail);
+  return { task: t ? t.id : '?', run: targetRun, problems, report, verdict, passed: passed.length, applicable: applicable.length };
+}
+
+/** 0207: пять закреплённых заданий регрессионного корпуса (selftest CORPUS). */
+export const CORPUS_TASKS = ['0004', '0030', '0061', '0074', '0076'];
+
+/**
+ * 0207: применим ли корпус фактов в этом воркспейсе.
+ *
+ * Корпус — это файлы docs/facts/<id>.jsonl. В развёрнутой копии их может не быть:
+ * записи приёмки современные (acceptance.json + criteria.lock + gates), а фактов
+ * старой модели нет. Тогда CORPUS не «расходится», а не применим — и обязан
+ * назвать отсутствующие файлы, а не молчать.
+ */
+export function corpusStatus(workspace, ids = CORPUS_TASKS) {
+  const list = Array.isArray(ids) && ids.length > 0 ? ids.map(String) : [...CORPUS_TASKS];
+  const missing = list.filter((id) => !fs.existsSync(factFileOf(workspace, id)));
+  return { applicable: missing.length === 0, missing, ids: list };
 }
 
 /** Оценить задачу воркспейса по id. */
