@@ -1,0 +1,164 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0219",
+  "title": "Обёртка commit.ps1 в развёрнутой копии: политика процесса не блокирует работу",
+  "risk": "medium",
+  "taskFileSha256": "3df72c5447b3d8be9d430138c07671ac0814116b89db895eeac74f87c292af87",
+  "criteriaSha256": "d442c9252081d55fb7b5b63f553a67c2da2726b16ead89c8dc66680dcf577150",
+  "criteriaJsonSha256": "69668aad5c3f7a41c66004d0877a5b752c09880f0f24b171bea2457aab2dec79",
+  "contractCommit": "1deda48c09f8d27151a2ae4fb80a1bd44358a324",
+  "baseCommit": "1deda48c09f8d27151a2ae4fb80a1bd44358a324",
+  "candidateCommit": "89f743b607d0157fe3d994be5b1b4188cb1551e6",
+  "tree": "429f4872182b10ad461c3333e4c1fa5e6a4c7e01",
+  "worktreeDigest": "5b06293e274db521b72ffbcd19a101968883064757efa89671756f1d8b8946b2",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "9d83c28a-67b4-449e-8f89-51414e77a1fc",
+    "model": "glm-5.3-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "547bb28674fb4bfdfe9d2b98f3147196",
+    "runKind": "accept",
+    "startedAt": "2026-11-30T15:07:15.416Z",
+    "finishedAt": "2026-11-30T15:08:37.450Z",
+    "durationMs": 82035,
+    "host": "PC3348",
+    "node": "v25.4.0",
+    "verifySha256": "ce15b30f8f0bdfecb9ae2c49a86f122b40f47ed95623ecb0470302200e397ed8",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "1deda48c09f8d27151a2ae4fb80a1bd44358a324",
+    "contractCommit": "1deda48c09f8d27151a2ae4fb80a1bd44358a324",
+    "criteriaJsonSha256": "69668aad5c3f7a41c66004d0877a5b752c09880f0f24b171bea2457aab2dec79",
+    "failed": 1,
+    "failedIds": [
+      "C1"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1"
+      ],
+      "mustPass": [
+        "C2"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/commit-wrapper.mjs",
+      "exitCode": 0,
+      "durationMs": 18934,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 63456,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-eceafc45-4b60-4614-abe3-c21aa1a76432",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-11-30T15:01:12.880Z"
+  },
+  "acceptedAt": "2026-11-30T15:08:40.087Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "1deda48c09f8d27151a2ae4fb80a1bd44358a324",
+    "taskFileSha256": "3df72c5447b3d8be9d430138c07671ac0814116b89db895eeac74f87c292af87",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 1,
+    "digest": "2ea78f8d2cb914ee6e52936619f3cb0246f29e693a557e58c0bf36f4f8742fa2",
+    "assumed": [],
+    "confirmed": 1
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "deviation": "корень пакета вне разрешённых корней спавна узла judge (root-not-allowed); приёмку выполняет отдельная сессия узла judge",
+  "worktree": {
+    "headBefore": "1deda48c09f8d27151a2ae4fb80a1bd44358a324",
+    "head": "1deda48c09f8d27151a2ae4fb80a1bd44358a324",
+    "trackedChanges": 1,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "C7S1w/HwNAuk2+RrRnmv1bqTtpunRJs2uXC4ImRZRgg0YPoxH60M6tnp2nT3sbdAw+/hFAkqwqXgf+aVSTNSDA=="
+}
