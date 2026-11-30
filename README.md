@@ -1,4 +1,4 @@
-# subagent-workflow 2.8.3 — полный пакет делегирования и приёмки
+# subagent-workflow 2.8.4 — полный пакет делегирования и приёмки
 
 [![ci](https://github.com/AleksandrGoriachev/subagent-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/AleksandrGoriachev/subagent-workflow/actions/workflows/ci.yml)
 
