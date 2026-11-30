@@ -1,0 +1,58 @@
+{
+  "task": "0216",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "executor-run.json"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "исполнительская запись и политика",
+      "command": "node spec/checks/executor-run.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-accept.mjs",
+        "spec/scripts/task-verify.mjs",
+        "spec/scripts/lib/executor-run.mjs",
+        "spec/templates/acceptance.schema.json",
+        "spec/checks/executor-run.mjs"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "EXECUTOR-RUN OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
