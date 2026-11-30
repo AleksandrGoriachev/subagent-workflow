@@ -138,7 +138,8 @@ try {
   write(path.join(repo, 'docs', 'subagent-workflow', 'regress.allowlist.json'), JSON.stringify({
     entries: [{ task: '0001', criteria: ['C1'], reason: 'просрочено', owner: 'fixture', reviewBy: '2020-01-01' }],
   }, null, 2) + '\n');
-  const expired = nodeAt(repo, 'task-regress.mjs', ['--repo', repo, '--changed', 'src/value.txt', '--out', 'regress2.json']);
+  /* Просрочка не подавляет только при --strict (0198): без strict запись подавляет и помечается. */
+  const expired = nodeAt(repo, 'task-regress.mjs', ['--repo', repo, '--changed', 'src/value.txt', '--strict', '--out', 'regress2.json']);
   if (expired.code === 0) fail('c4: просроченная запись не подавляет', 'exit=0');
   else pass('c4: просроченная запись провал не подавляет');
 } catch (error) {
