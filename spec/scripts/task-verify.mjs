@@ -13,6 +13,8 @@ import {
 import { policyOf, applyLevel } from './lib/policy.mjs';
 /* 0214: доказательство прежней приёмки — запись или строка accept в gates.jsonl. */
 import { gateHasAccept } from './lib/accept/candidate.mjs';
+/* 0216: исполнительская запись — доказательство запуска, а не слово контракта. */
+import { executorRunFile, executorRunFromEnv } from './lib/executor-run.mjs';
 
 const NL = String.fromCharCode(10);
 const argv = parseArgv(process.argv.slice(2));
@@ -340,6 +342,15 @@ try {
   };
   writeJson(files.verify, output);
   writeText(files.verifyLog, log.join(NL));
+  /*
+   * 0216 (письмо structure--19): исполнительская запись. Пишет тот, кто реально
+   * исполнял; прогон приёмщика (TASK_ACCEPT_RUN=accept) её не перезаписывает —
+   * иначе доказательством запуска стала бы сессия судьи. Приёмка читает файл и
+   * решает по политике executor.policy (off|warn|fail).
+   */
+  if ((process.env.TASK_ACCEPT_RUN || 'self') !== 'accept') {
+    writeJson(executorRunFile(taskDir), executorRunFromEnv({ meta }));
+  }
 
   /*
    * 0051: журнал вердиктов — одна строка на прогон, с причинами отказа каждого

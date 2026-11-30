@@ -140,6 +140,18 @@
       }
     },
     "acceptor": { "type": "string", "minLength": 1 },
+    "executorRun": {
+      "type": ["object", "null"],
+      "description": "0216: доказательство запуска исполнителя (сессия, узел, источник); пишет task-verify исполнения, читает приёмка",
+      "properties": {
+        "session": { "type": ["string", "null"] },
+        "node": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] },
+        "source": { "type": "string" },
+        "declared": { "type": ["string", "null"] },
+        "at": { "type": "string" }
+      }
+    },
     "deviation": { "type": "string", "minLength": 10 },
     "acceptedAt": { "type": "string", "format": "date-time" },
     "humanSignoff": { "type": "boolean" },

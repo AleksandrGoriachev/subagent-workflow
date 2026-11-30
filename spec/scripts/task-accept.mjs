@@ -42,6 +42,8 @@ import { setProgressContext, writeProgress, fail } from './lib/accept/progress.m
 import { gateHasAccept, createCandidate } from './lib/accept/candidate.mjs';
 import { validateVerify, backupExecutorVerify } from './lib/accept/validate.mjs';
 import { preAcceptPolicy, runPreAcceptRegress, formatRegressFailure } from './lib/accept/regress.mjs';
+/* 0216: исполнительская запись и политика executor.policy. */
+import { readExecutorRun, evaluateExecutorRun, executorPolicy } from './lib/executor-run.mjs';
 import { engineShadow } from './lib/accept/shadow.mjs';
 import { printAcceptance } from './lib/accept/summary.mjs';
 
@@ -640,6 +642,24 @@ try {
   if (decisionSummary.assumed.length) releaseReady = false;
   if (attackCheck && attackCheck.summary.unresolved > 0) releaseReady = false;
 
+  /*
+   * 0216 (письмо structure--19): исполнитель доказывается записью, а не словом
+   * контракта. Политика проекта — workflow.config.json -> executor.policy:
+   * off | warn (по умолчанию) | fail. fail отказывает до подписи записи, warn
+   * печатает предупреждение; запись executorRun попадает в acceptance.json
+   * всегда, когда она есть.
+   */
+  const executorRun = readExecutorRun(taskDir);
+  const executorDecision = evaluateExecutorRun(executorRun, { meta, record: { issuedBy }, policy: executorPolicy(config).policy });
+  for (const note of executorDecision.notes) console.log('task-accept: executor: ' + note);
+  if (executorDecision.problems.length > 0) {
+    if (executorDecision.level === 'fail') {
+      fail('исполнитель не доказан (executor.policy=fail): ' + executorDecision.problems.join('; '));
+    } else if (executorDecision.level === 'warn') {
+      for (const problem of executorDecision.problems) console.log('task-accept: WARN исполнитель: ' + problem);
+    }
+  }
+
   const body = {
     version: 6,
     status: 'accepted',
@@ -711,6 +731,7 @@ try {
       : null,
     checks: (verify.results || []).map((r) => ({ id: r.id, command: r.command, exitCode: r.exitCode, durationMs: r.durationMs, passed: r.passed })),
     ...(regressGate && regressGate.summary ? { regress: regressGate.summary } : {}),
+    executorRun: executorRun || null,
     acceptor,
     acceptedAt: new Date().toISOString(),
     humanSignoff: Boolean(requiresHuman && humanSigner),
