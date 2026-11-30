@@ -110,8 +110,8 @@ function makeRepo() {
   return { repo, keys };
 }
 
-function accept(repo, keys) {
-  return nodeAt(repo, 'task-accept.mjs', ['--task', 'docs/tasks/0001', '--acceptor', 'judge', '--key', path.join(keys, 'agent-judge.key.pem'), '--key-id', 'agent-judge', '--allow-missing-red', '--note', 'фикстура: низкий риск']);
+function accept(repo, keys, taskId = '0001') {
+  return nodeAt(repo, 'task-accept.mjs', ['--task', 'docs/tasks/' + taskId, '--acceptor', 'judge', '--key', path.join(keys, 'agent-judge.key.pem'), '--key-id', 'agent-judge', '--allow-missing-red', '--note', 'фикстура: низкий риск']);
 }
 
 const taskDir = (repo) => path.join(repo, 'docs', 'tasks', '0001');
@@ -174,13 +174,45 @@ try {
     pass('c1: повторная приёмка после потери записи проходит без ручного reset');
   }
 
-  /* c3: чужой коммит, задевший каталог задания, — по-прежнему отказ. */
-  fs.appendFileSync(path.join(taskDir(f.repo), 'gates.jsonl'), JSON.stringify({ kind: 'note', task: '0001', note: 'чужой' }) + '\n');
-  commit(f.repo, 'чужой коммит: правка журнала');
-  const fourth = accept(f.repo, f.keys);
-  if (fourth.code === 0) fail('c3: чужой коммит в каталоге задания отклонён', 'exit=0');
-  else if (!/задели пути задания/u.test(fourth.out)) fail('c3: отказ называет пути задания', fourth.out.trim().slice(-500));
-  else pass('c3: чужой коммит в каталоге задания по-прежнему отказ');
+  /*
+   * 0214: штатная финализация — metadata-коммит с ПРОИЗВОЛЬНОЙ темой (не «task 0001:»).
+   * Гейт 2.8.1 узнавал свой коммит по теме; письмо structure--18 показало, что тема
+   * бывает другой, и повтор упирался в дрейф. Теперь послабление — по валидной записи.
+   */
+  git(f.repo, ['add', 'docs/tasks/0001']);
+  const metaCommit = git(f.repo, ['commit', '-q', '-m', 'фиксация приёмки 0001 (metadata) [workflow-bypass: фикстура проверки]']);
+  if (metaCommit.code !== 0) throw new Error('metadata-коммит: ' + metaCommit.out.trim());
+
+  /* c2b: запись на месте, HEAD — metadata-коммит с чужой темой. */
+  const afterMeta = accept(f.repo, f.keys);
+  if (afterMeta.code === 0) fail('c2b: повтор после metadata-коммита', 'exit=0 — должна назвать состояние');
+  else {
+    if (/задели пути задания/u.test(afterMeta.out)) fail('c2b: повтор после metadata-коммита не должен быть дрейфом', afterMeta.out.trim().slice(-500));
+    else if (!/уже принято/u.test(afterMeta.out)) fail('c2b: отказ называет состояние «уже принято»', afterMeta.out.trim().slice(-400));
+    else pass('c2b: metadata-коммит с произвольной темой — повтор говорит «уже принято»');
+  }
+
+  /* c1b: запись потеряна уже после metadata-коммита — восстановление без reset. */
+  if (fs.existsSync(acceptancePath(f.repo))) fs.rmSync(acceptancePath(f.repo), { force: true });
+  const recoverAfterMeta = accept(f.repo, f.keys);
+  if (recoverAfterMeta.code !== 0) fail('c1b: восстановление записи после metadata-коммита', recoverAfterMeta.out.trim().slice(-2500));
+  else {
+    const again = recordOf(f.repo);
+    if (!again || again.status !== 'accepted' || String(again.candidateCommit || '') === '') fail('c1b: запись восстановлена и названа', JSON.stringify(again && { status: again.status, candidate: again.candidateCommit }));
+    else pass('c1b: запись восстановлена после metadata-коммита без ручного reset');
+  }
+
+  /* c3: чужой коммит, задевший каталог НЕпринятого задания, — по-прежнему отказ. */
+  addTask(f.repo, '0002');
+  commit(f.repo, 'task 0002: контракт');
+  const hash2 = nodeAt(f.repo, 'task-hash.mjs', ['--task', 'docs/tasks/0002', '--write']);
+  if (hash2.code !== 0) throw new Error('hash 0002: ' + hash2.out.trim());
+  write(path.join(f.repo, 'docs', 'tasks', '0002', 'чужой.txt'), 'чужая правка\n');
+  commit(f.repo, 'чужой коммит: правка каталога 0002');
+  const foreign = accept(f.repo, f.keys, '0002');
+  if (foreign.code === 0) fail('c3: чужой коммит в каталоге непринятого задания отклонён', 'exit=0');
+  else if (!/задели пути задания/u.test(foreign.out)) fail('c3: отказ называет пути задания', foreign.out.trim().slice(-500));
+  else pass('c3: чужой коммит в каталоге непринятого задания по-прежнему отказ');
 } catch (error) {
   fail('фикстура', error && error.message ? error.message : String(error));
 } finally {

@@ -1,0 +1,57 @@
+{
+  "task": "0214",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "не должен быть дрейфом"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "повтор приёмки: кандидат, metadata, потеря записи, чужой коммит",
+      "command": "node spec/checks/accept-reaccept.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-accept.mjs",
+        "spec/scripts/task-verify.mjs",
+        "spec/scripts/lib/common/lock.mjs",
+        "spec/checks/accept-reaccept.mjs"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "REACCEPT OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
