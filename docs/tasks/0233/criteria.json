@@ -1,0 +1,58 @@
+{
+  "task": "0233",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "secrets:"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "selftest: скан только добавленных строк",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/lib/common/git-status.mjs",
+        "spec/scripts/lib/common/secrets.mjs",
+        "spec/scripts/task-verify.mjs",
+        "spec/selftest.mjs",
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "прежняя проверка allowlist",
+      "command": "node spec/checks/regress-allowlist.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/lib/common.mjs"
+      ],
+      "timeoutMs": 300000,
+      "tags": [
+        "fast"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "regress-allowlist: OK"
+      }
+    }
+  ]
+}

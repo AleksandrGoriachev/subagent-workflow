@@ -9,9 +9,13 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { generateKeyPair, signRecord } from './scripts/sign.mjs';
-import { summarizeDecisions, evaluateEffects, TOOL, loadConfig, spawnSyncPipeFree, hungMessage, addedLinesOf, scanSecrets } from './scripts/lib/common.mjs';
+import { summarizeDecisions, evaluateEffects, TOOL, loadConfig, spawnSyncPipeFree, hungMessage, scanSecrets } from './scripts/lib/common.mjs';
 import { detectActor, assessIndependence } from './scripts/actor.mjs';
 import { classifyAcceptance, loadBaseline, baselineEntry, isExpired, baselineCandidates, shouldFail } from './scripts/lib/regress.mjs';
+
+/* 0233: отсутствие нового экспорта — это report(false), а не падение проверки. */
+const commonNamespace = await import('./scripts/lib/common.mjs');
+const addedLinesOf = typeof commonNamespace.addedLinesOf === 'function' ? commonNamespace.addedLinesOf : null;
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CHECKER = path.join(HERE, 'scripts', 'task-check-acceptance.mjs');
