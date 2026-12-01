@@ -9,7 +9,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { generateKeyPair, signRecord } from './scripts/sign.mjs';
-import { summarizeDecisions, evaluateEffects, TOOL, loadConfig, spawnSyncPipeFree, hungMessage } from './scripts/lib/common.mjs';
+import { summarizeDecisions, evaluateEffects, TOOL, loadConfig, spawnSyncPipeFree, hungMessage, addedLinesOf, scanSecrets } from './scripts/lib/common.mjs';
 import { detectActor, assessIndependence } from './scripts/actor.mjs';
 import { classifyAcceptance, loadBaseline, baselineEntry, isExpired, baselineCandidates, shouldFail } from './scripts/lib/regress.mjs';
 
@@ -88,6 +88,17 @@ try {
   report('regress: baseline просрочен', isExpired({ reviewBy: '2020-01-01' }) === true && isExpired({ reviewBy: '2999-01-01' }) === false);
   const baselineProbe = loadBaseline(JSON.stringify({ version: 1, entries: [{ task: '0001', status: 'unproven-lawful', reviewBy: '2026-11-26' }] }));
   report('regress: baseline находит запись по задаче и статусу', baselineEntry(baselineProbe, '0001', 'unproven-lawful') !== null && baselineEntry(baselineProbe, '0001', 'unproven-violation') === null);
+
+  /* 0232: скан секретов читает только добавленные строки, а не контекст диффа. */
+  const diffContext = "@@ -13 +13 @@\n const SECRET = 'JBSWY3DPEHPK3PXP';\n";
+  const diffAdded = "@@ -1 +1,2 @@\n+const SECRET = 'JBSWY3DPEHPK3PXP';\n+x\n";
+  const diffDeleted = "@@ -1 +1 @@\n-const SECRET = 'JBSWY3DPEHPK3PXP';\n+x\n";
+  report('secrets: контекстная строка диффа не сканируется', typeof addedLinesOf === 'function' && !addedLinesOf(diffContext).join('\n').includes('JBSWY3'));
+  report('secrets: добавленная строка диффа сканируется', addedLinesOf(diffAdded).join('\n').includes('JBSWY3'));
+  report('secrets: удалённая строка диффа не сканируется', !addedLinesOf(diffDeleted).join('\n').includes('JBSWY3'));
+  report('secrets: заголовок +++ не считается добавленной строкой', addedLinesOf('+++ b/file\n+x').join('\n') === 'x');
+  report('secrets: i18n-ключ не считается секретом', scanSecrets("password: 'err.weak_password'").length === 0);
+  report('secrets: добавленный секрет ловится', scanSecrets("password: 'JBSWY3DPEHPK3PXP'").length === 1);
 
   /* 2.3.2: baseline фиксирует долг провенанса, а не разрешение ломаться. */
   report('regress: задача из baseline с регрессом всё равно валит прогон',
