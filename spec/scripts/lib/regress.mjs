@@ -247,3 +247,56 @@ export function applyAllowlistToResults(results, allowlist, task, { strict = fal
   }
   return allowed;
 }
+
+/**
+ * 0225: разбор долга allowlist — какие записи ещё что-то разрешают, какие уже мертвы.
+ *
+ * stale — задание отобрано в регресс и его критерий ПРОШЁЛ: долг закрыт, запись больше
+ * ничего не подавляет. unexercised — задание не отобрано или критерий не запускался:
+ * судить нельзя, выдавать её за мёртвую значило бы требовать удаления живого долга.
+ * expiring — reviewBy ближе expiringDays дней (по умолчанию 7) и ещё не просрочен:
+ * предупреждение, а не отказ.
+ */
+export function analyzeAllowlist(entries, tasks, { now = new Date(), expiringDays = 7 } = {}) {
+  const list = Array.isArray(entries) ? entries : [];
+  const byTask = new Map((Array.isArray(tasks) ? tasks : []).map((item) => [String(item && item.task), item]));
+  const stale = [];
+  const used = [];
+  const unexercised = [];
+  const expiring = [];
+  const days = Number.isFinite(Number(expiringDays)) && Number(expiringDays) >= 0 ? Number(expiringDays) : 7;
+  const brief = (entry) => ({
+    task: String(entry.task),
+    criteria: Array.isArray(entry.criteria) ? entry.criteria.map(String) : [],
+    reviewBy: entry.reviewBy || null,
+    owner: entry.owner || '',
+    reason: entry.reason || '',
+  });
+  for (const entry of list) {
+    if (!entry || typeof entry !== 'object') continue;
+    const task = byTask.get(String(entry.task));
+    const criterion = Array.isArray(entry.criteria) && entry.criteria.length > 0 ? String(entry.criteria[0]) : '';
+    const result = task && Array.isArray(task.results) ? task.results.find((item) => String(item && item.id) === criterion) : null;
+    if (result && result.passed === true) stale.push(brief(entry));
+    else if (result && result.allowedBy) used.push(brief(entry));
+    else unexercised.push(brief(entry));
+    if (entry.reviewBy && !isExpired(entry, now)) {
+      const until = new Date(entry.reviewBy).getTime();
+      if (Number.isFinite(until)) {
+        const left = (until - now.getTime()) / 86400000;
+        if (left >= 0 && left <= days) expiring.push(brief(entry));
+      }
+    }
+  }
+  return {
+    total: list.length,
+    used: used.length,
+    stale: stale.length,
+    unexercised: unexercised.length,
+    expiring: expiring.length,
+    staleEntries: stale,
+    usedEntries: used,
+    unexercisedEntries: unexercised,
+    expiringEntries: expiring,
+  };
+}

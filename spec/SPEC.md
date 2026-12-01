@@ -1873,6 +1873,11 @@ measuredBy}`: `measuredBy` обязателен и обязан указыват
    Без strict — подавляет, но отчёт помечает `ПРОСРОЧЕН`, а `summary.allowlistExpired` считает такие записи.
 4. Отчёт: `report.allowlist { source, files, entries, problems }`; у задания — `allowed[]`
    (`id`, `reason`, `reviewBy`, `owner`, `expired`); в `summary` — `allowed` и `allowlistExpired`.
+5. Разбор долга (0225): `report.allowlist.entriesDetail { used, stale, unexercised, expiring, staleEntries, … }`
+   и те же числа в `summary` приёмки. `stale` — запись отобранного задания, чей критерий ПРОШЁЛ: долг
+   закрыт, запись больше ничего не подавляет (удаляется при renew). `unexercised` — задание не отобрано
+   или критерий не запускался: судить нельзя. `expiring` — `reviewBy` ближе 7 дней (`--expiring-days`):
+   предупреждение, а не отказ; просроченная запись по-прежнему провал.
 
 ### 6.3. Пред-приёмочный регресс (2.8.0)
 

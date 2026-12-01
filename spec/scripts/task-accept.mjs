@@ -565,6 +565,13 @@ try {
     } else if (regressGate.summary && regressGate.summary.allowed > 0) {
       console.log('task-accept: regress: известные провалы по allowlist — ' + regressGate.summary.allowed);
     }
+    if (regressGate.summary && regressGate.summary.stale > 0) {
+      console.log('task-accept: regress: мёртвых записей allowlist — ' + regressGate.summary.stale
+        + ' (долг закрыт, запись требует удаления)');
+    }
+    if (regressGate.summary && regressGate.summary.expiring > 0) {
+      console.log('task-accept: regress: записей allowlist с reviewBy в пределах 7 дней — ' + regressGate.summary.expiring);
+    }
   }
 
   const bypasses = { ...(verify.bypasses || {}), ...(red && red.bypasses ? red.bypasses : {}) };

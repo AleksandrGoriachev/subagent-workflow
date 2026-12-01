@@ -27,7 +27,7 @@ import {
 import { loadAcceptors, verifyRecord } from './sign.mjs';
 import {
   classifyAcceptance, loadBaseline, baselineEntry, isExpired, baselineCandidates, shouldFail,
-  parseAllowlist, allowlistCandidates, applyAllowlistToResults, ALLOWLIST_PROJECT_PATH,
+  parseAllowlist, allowlistCandidates, applyAllowlistToResults, analyzeAllowlist, ALLOWLIST_PROJECT_PATH,
 } from './lib/regress.mjs';
 
 const argv = parseArgv(process.argv.slice(2));
@@ -359,6 +359,20 @@ report.allowlist = {
   problems: allowlistState.problems,
 };
 
+/*
+ * 0225: разбор долга — какие записи ещё что-то разрешают (used), какие уже мертвы
+ * (stale: критерий прошёл), какие не проверялись (unexercised) и какие истекают.
+ */
+const allowlistEntriesAll = [];
+if (allowlistState.global) allowlistEntriesAll.push(...allowlistState.global.entries);
+for (const item of legacyAllowlists.values()) {
+  if (item && Array.isArray(item.entries)) allowlistEntriesAll.push(...item.entries);
+}
+report.allowlist.entriesDetail = analyzeAllowlist(allowlistEntriesAll, report.tasks, {
+  now: new Date(),
+  expiringDays: Number(argv['expiring-days'] || 7),
+});
+
 /* Baseline: осознанный долг, зафиксированный в репозитории. */
 const baselinePath = argv.baseline ? path.resolve(repo, String(argv.baseline)) : null;
 const baseline = baselinePath && exists(baselinePath)
@@ -392,6 +406,8 @@ report.summary = {
   ...(allowedCount > 0 ? { allowed: allowedCount } : {}),
   ...(report.notRun.length > 0 ? { notRun: report.notRun.length } : {}),
   ...(allowedExpired > 0 ? { allowlistExpired: allowedExpired } : {}),
+  ...(report.allowlist.entriesDetail.stale > 0 ? { stale: report.allowlist.entriesDetail.stale } : {}),
+  ...(report.allowlist.entriesDetail.expiring > 0 ? { expiring: report.allowlist.entriesDetail.expiring } : {}),
   ...(timeouts > 0 ? { timeout: timeouts } : {}),
 };
 

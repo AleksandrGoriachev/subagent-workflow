@@ -79,6 +79,9 @@ export function summarizeRegressReport(report, { policy, changed, budgetMs }) {
       });
     }
   }
+  const allowDetail = report && report.allowlist && report.allowlist.entriesDetail
+    ? report.allowlist.entriesDetail
+    : null;
   const allowed = tasks.reduce((sum, item) => {
     const ids = Array.isArray(item.allowedIds) ? item.allowedIds.length : 0;
     const list = Array.isArray(item.allowed) ? item.allowed.length : 0;
@@ -100,6 +103,8 @@ export function summarizeRegressReport(report, { policy, changed, budgetMs }) {
       allowed,
       notRun: notRunTasks.length,
       allowlistExpired,
+      ...(allowDetail && allowDetail.stale > 0 ? { stale: allowDetail.stale } : {}),
+      ...(allowDetail && allowDetail.expiring > 0 ? { expiring: allowDetail.expiring } : {}),
       budgetMs,
       warned: policy === 'warn' && (failedTasks.length > 0 || notRunTasks.length > 0),
     },
@@ -166,6 +171,12 @@ export function formatRegressFailure(gate) {
    * «X не отобрана» (structure искал, почему нет 0433, хотя она прошла).
    */
   const s = gate && gate.summary ? gate.summary : null;
+  if (s && s.stale > 0) {
+    lines.push('  долг allowlist: мёртвых записей ' + s.stale + ' (критерий уже проходит — запись требует удаления)');
+  }
+  if (s && s.expiring > 0) {
+    lines.push('  долг allowlist: истекают ' + s.expiring + ' (reviewBy в пределах 7 дней)');
+  }
   if (s) {
     lines.push('  отобрано заданий: ' + s.tasks + ', провалились: ' + s.failedTasks
       + (s.notRun > 0 ? ', не прогнаны: ' + s.notRun : '')
