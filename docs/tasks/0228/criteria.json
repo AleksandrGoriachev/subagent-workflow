@@ -1,0 +1,58 @@
+{
+  "task": "0228",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "COMMIT-HOOK"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "хук, hooksPath и поведение",
+      "command": "node spec/checks/commit-hook.mjs",
+      "cwd": ".",
+      "covers": [
+        ".githooks/pre-commit",
+        ".gitattributes",
+        "tools/commit.ps1",
+        "spec/SPEC.md",
+        "spec/checks/commit-hook.mjs"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "COMMIT-HOOK OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
