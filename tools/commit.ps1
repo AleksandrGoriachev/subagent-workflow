@@ -24,6 +24,14 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
 
+# 0228: хук покрытия подключается здесь, иначе прямой коммит в этом репозитории
+# проходит молча. Хук обходится --no-verify, поэтому он закрывает путь по
+# умолчанию, а не заменяет процессный гейт.
+if ((Get-Command git -ErrorAction SilentlyContinue) -and (Test-Path (Join-Path $repo '.githooks\pre-commit'))) {
+  $hooksPath = (git config --get core.hooksPath) 2>$null
+  if ($hooksPath -ne '.githooks') { git config core.hooksPath .githooks | Out-Null }
+}
+
 # 0082: удаление тега — тем же входом, что и создание. Сторож процесса запрещает
 # прямой git push в инструменте, поэтому уборка тега (в том числе в origin) живёт здесь.
 if ($DeleteTag -ne '') {
