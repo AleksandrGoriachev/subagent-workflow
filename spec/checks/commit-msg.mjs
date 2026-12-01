@@ -53,13 +53,12 @@ try {
   fs.writeFileSync(msgYes, 'probe [workflow-bypass: фикстура проверки хука]\n');
   fs.writeFileSync(probe, 'probe\n');
   run('git', ['add', '-f', 'hook-probe.txt'], PKG);
-  const sh = process.platform === 'win32' ? 'sh' : './.githooks/commit-msg';
-  const deny = process.platform === 'win32'
-    ? run('sh', ['.githooks/commit-msg', '.tmp/msg-no.txt'], PKG)
-    : run(sh, [], PKG);
+  /* Хук запускается через git hook run: прямого sh в PATH этой машины нет, а git
+   * исполняет хук своим sh и передаёт аргументы так же, как при коммите. */
+  const deny = run('git', ['hook', 'run', 'commit-msg', '--', '.tmp/msg-no.txt'], PKG);
   if (deny.code === 0) fail('c2: без метки — отказ', 'exit=0');
   else pass('c2: непокрытый путь без метки — отказ');
-  const allow = process.platform === 'win32' ? run('sh', ['.githooks/commit-msg', '.tmp/msg-yes.txt'], PKG) : run(sh, [], PKG);
+  const allow = run('git', ['hook', 'run', 'commit-msg', '--', '.tmp/msg-yes.txt'], PKG);
   if (allow.code !== 0) fail('c2: с меткой — допуск', allow.out.trim().slice(-300));
   else pass('c2: с меткой обхода — допуск');
 } finally {
