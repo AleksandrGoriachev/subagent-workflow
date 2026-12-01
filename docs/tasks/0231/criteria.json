@@ -22,7 +22,6 @@
       "cwd": ".",
       "covers": [
         ".githooks/commit-msg",
-        ".githooks/pre-commit",
         "tools/commit.ps1",
         "spec/SPEC.md",
         "spec/checks/commit-msg.mjs"
