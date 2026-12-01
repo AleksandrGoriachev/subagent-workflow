@@ -55,11 +55,11 @@ try {
   run('git', ['add', '-f', 'hook-probe.txt'], PKG);
   const sh = process.platform === 'win32' ? 'sh' : './.githooks/commit-msg';
   const deny = process.platform === 'win32'
-    ? run('sh', ['.githooks/commit-msg', msgNo], PKG)
+    ? run('sh', ['.githooks/commit-msg', '.tmp/msg-no.txt'], PKG)
     : run(sh, [], PKG);
   if (deny.code === 0) fail('c2: без метки — отказ', 'exit=0');
   else pass('c2: непокрытый путь без метки — отказ');
-  const allow = process.platform === 'win32' ? run('sh', ['.githooks/commit-msg', msgYes], PKG) : run(sh, [], PKG);
+  const allow = process.platform === 'win32' ? run('sh', ['.githooks/commit-msg', '.tmp/msg-yes.txt'], PKG) : run(sh, [], PKG);
   if (allow.code !== 0) fail('c2: с меткой — допуск', allow.out.trim().slice(-300));
   else pass('c2: с меткой обхода — допуск');
 } finally {
@@ -80,7 +80,9 @@ try {
   fs.cpSync(path.join(PKG, 'spec', 'scripts', 'lib'), path.join(sandbox, 'spec', 'scripts', 'lib'), { recursive: true });
   fs.cpSync(path.join(PKG, '.githooks'), path.join(sandbox, '.githooks'), { recursive: true });
   fs.writeFileSync(path.join(sandbox, 'probe.txt'), 'probe\n');
-  run('git', ['add', '-A'], sandbox);
+  /* Стейдим только пробник: lib/** и config — рабочая обвязка стенда, а не изменение.
+   * Иначе метка обхода наталкивается на защищённые пути и коммит с меткой отвергается. */
+  run('git', ['add', 'probe.txt'], sandbox);
   run('git', ['config', 'core.hooksPath', '.githooks'], sandbox);
   const blocked = run('git', ['commit', '-q', '-m', 'probe: direct commit'], sandbox);
   if (blocked.code === 0) fail('c3: прямой коммит без метки отклоняется', 'коммит создан');
