@@ -1,0 +1,168 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0233",
+  "title": "Скан секретов: только добавленные строки (переиздание 0232)",
+  "risk": "medium",
+  "taskFileSha256": "00cecb662432f2231c8388e170801422931740f03beb5eeb8fdc89a25f56ee36",
+  "criteriaSha256": "9bc4d9f0a056b6d10a31de1d3902af513ef6ad63d36715331463ebed5d01f721",
+  "criteriaJsonSha256": "b50a617553fda17789ca54f02b3ee443c4bd4a626e1c72a51f616572c5adbb11",
+  "contractCommit": "c6ee96c61dea6ca2fe652777eeac8aae6899e32f",
+  "baseCommit": "c6ee96c61dea6ca2fe652777eeac8aae6899e32f",
+  "candidateCommit": "381a0e67f0ea3c30d6acba77a9f2b30542959a57",
+  "tree": "866fac6f4720ec286017704f41df64b3d87deecb",
+  "worktreeDigest": "d95b82bed40d83af4dd786852607b260682b1e3d06412d21b7fbdb5d6a82401f",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "model": "deepseek-v4.1-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "9d86ca4a002a91ee83a82cce94ef3f95",
+    "runKind": "accept",
+    "startedAt": "2026-12-02T11:08:28.644Z",
+    "finishedAt": "2026-12-02T11:08:33.992Z",
+    "durationMs": 5351,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "04031056799634109fb3938c4f639d704fdbb455a4fa03393e8b8d3e5c9f8157",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "c6ee96c61dea6ca2fe652777eeac8aae6899e32f",
+    "contractCommit": "c6ee96c61dea6ca2fe652777eeac8aae6899e32f",
+    "criteriaJsonSha256": "b50a617553fda17789ca54f02b3ee443c4bd4a626e1c72a51f616572c5adbb11",
+    "failed": 1,
+    "failedIds": [
+      "C1"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1"
+      ],
+      "mustPass": [
+        "C2"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 9,
+          "total": 19,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 4215,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/checks/regress-allowlist.mjs",
+      "exitCode": 0,
+      "durationMs": 1103,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-a7d2443c-1a53-4609-b428-5f42b8551f93",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-12-02T10:57:08.541Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-02T11:08:34.170Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "c6ee96c61dea6ca2fe652777eeac8aae6899e32f",
+    "taskFileSha256": "00cecb662432f2231c8388e170801422931740f03beb5eeb8fdc89a25f56ee36",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 2,
+    "digest": "74d83667bd869a012453b0c9e54545ae4bb281af25379a684f36f6c424abe0c1",
+    "assumed": [],
+    "confirmed": 2
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0233: скан секретов только по добавленным строкам",
+  "deviation": "корень пакета вне разрешённых корней спавна узла judge (root-not-allowed); приёмка отдельной сессией смены",
+  "worktree": {
+    "headBefore": "c6ee96c61dea6ca2fe652777eeac8aae6899e32f",
+    "head": "c6ee96c61dea6ca2fe652777eeac8aae6899e32f",
+    "trackedChanges": 4,
+    "extras": [],
+    "stashes": [
+      "stash@{0} On main: 0234 impl park again",
+      "stash@{1} On main: 0231 impl park"
+    ]
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "bS4W/vFoThB6RvC+75Z7DTj7rFWhP8Omyc/T6vYtkftUeA8Wh4jD6hMe0YJGSc2In0sHS1lNJYDFRgl7faP3Cg=="
+}
