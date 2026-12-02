@@ -1,0 +1,58 @@
+{
+  "task": "0234",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "COMMIT-WRAPPER"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "POSIX-обёртка и выбор платформы",
+      "command": "node spec/checks/commit-wrapper.mjs",
+      "cwd": ".",
+      "covers": [
+        "tools/commit.sh",
+        "spec/tools/commit.sh",
+        "tools/release.mjs",
+        "spec/checks/commit-wrapper.mjs",
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "COMMIT-WRAPPER OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}

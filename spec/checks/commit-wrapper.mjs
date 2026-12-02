@@ -41,23 +41,42 @@ try {
   run('git', ['add', '-A'], repo);
   run('git', ['commit', '-q', '-m', 'init [workflow-bypass: фикстура проверки]'], repo);
 
-  const wrapper = path.join(repo, 'docs', 'subagent-workflow', 'tools', 'commit.ps1');
-  if (!fs.existsSync(wrapper)) fail('c1: обёртка появляется после init', 'нет docs/subagent-workflow/tools/commit.ps1');
+  /*
+   * 0234: обёртка выбирается по платформе — .ps1 на Windows, .sh на POSIX.
+   * Проверяется та, что работает здесь: на WSL pwsh нет, и требовать .ps1
+   * значило бы сделать проверку непроходимой на Linux.
+   */
+  const posix = process.platform !== 'win32';
+  const wrapperName = posix ? 'commit.sh' : 'commit.ps1';
+  const runWrapper = (message, timeout) => (posix
+    ? run('sh', [wrapper, message], repo, process.env, timeout)
+    : run('pwsh', ['-NoProfile', '-File', wrapper, message], repo, process.env, timeout));
+  const wrapper = path.join(repo, 'docs', 'subagent-workflow', 'tools', wrapperName);
+  if (!fs.existsSync(wrapper)) fail('c1: обёртка появляется после init', 'нет docs/subagent-workflow/tools/' + wrapperName);
   else {
-    pass('c1: обёртка появляется после init');
+    pass('c1: обёртка появляется после init (' + wrapperName + ')');
     fs.writeFileSync(path.join(repo, 'note.txt'), 'x\n');
     run('git', ['add', 'note.txt'], repo);
-    const ok = run('pwsh', ['-NoProfile', '-File', wrapper, 'проверка: коммит через обёртку [workflow-bypass: фикстура проверки]'], repo, process.env, 300000);
+    const ok = runWrapper('проверка: коммит через обёртку [workflow-bypass: фикстура проверки]', 300000);
     if (ok.code !== 0) fail('c1: обёртка коммитит с меткой обхода', 'exit=' + ok.code + ' ' + ok.out.trim().slice(-400));
     else {
       const head = run('git', ['log', '-1', '--pretty=%s'], repo);
       if (!/обёртку/u.test(head.out)) fail('c1: коммит создан обёрткой', head.out.trim());
       else pass('c1: обёртка коммитит с меткой обхода');
     }
-    const empty = run('pwsh', ['-NoProfile', '-File', wrapper, 'x'], repo, process.env, 120000);
+    const empty = runWrapper('x', 120000);
     if (empty.code !== 2) fail('c1: пустой индекс — код 2', 'exit=' + empty.code + ' ' + empty.out.trim().slice(-200));
     else pass('c1: пустой индекс — отказ кодом 2');
   }
+  /*
+   * 0234: выпуск обязан выбирать обёртку по платформе. Иначе release.mjs зовёт
+   * pwsh на Linux и падает на первом же шаге — уже после зелёной приёмки.
+   */
+  const release = fs.readFileSync(path.join(PKG, 'tools', 'release.mjs'), 'utf8');
+  const picksByPlatform = /process\.platform === 'win32'/u.test(release)
+    && /commit\.ps1/u.test(release) && /commit\.sh/u.test(release);
+  if (!picksByPlatform) fail('c2: release.mjs выбирает обёртку по платформе', 'нет ветки win32/posix с обеими обёртками');
+  else pass('c2: release.mjs выбирает обёртку по платформе');
 } catch (error) {
   fail('фикстура', error && error.message ? error.message : String(error));
 } finally {
