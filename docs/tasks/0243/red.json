@@ -1,0 +1,196 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.12",
+  "task": "0243",
+  "createdAt": "2026-12-02T20:59:38.390Z",
+  "base": "HEAD",
+  "baseSha": "3663fa2701b3db0de0350c92c95e1ebe4477458e",
+  "headSha": "3663fa2701b3db0de0350c92c95e1ebe4477458e",
+  "contractCommit": "3663fa2701b3db0de0350c92c95e1ebe4477458e",
+  "criteriaSha256": "ac82da91c33d03cbf56636ad7c0624c328a6b8393c945183d899566e45f5c3dc",
+  "criteriaJsonSha256": "bf52e745908f12906ad5d2b5cd4e0432f255b9c8714407c2ede48be9f2627ed5",
+  "dirtyPaths": [
+    "docs/tasks/0243/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const p=require('./package.json');const pl=require('./plugin/package.json');import('./plugin/lib/compat.js').then(m=>{process.stdout.write([v,p.version,pl.version,p.dshPanelVersion,m.PLUGIN_VERSION].join('|'))})\"",
+      "exitCode": 0,
+      "durationMs": 59,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "stdout не содержит: 2.8.13|2.8.13|0.9.41|0.9.41|0.9.41"
+      ],
+      "stdoutSha256": "a90dfae6446d0cceabc2c5a0b396dbe48cfae1d5350b820c2d154cc61bea93df",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "2.8.12|2.8.12|0.9.41|0.9.41|0.9.41",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 97,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "stdout не содержит: VERSION OK: 2.8.13"
+      ],
+      "stdoutSha256": "8437a741e59380ae1c2b9c9eba643cd4fc97192c09367232b2267c7d76204779",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  VERSION                       — 2.8.12\nPASS  package.json                  — 2.8.12\nPASS  README.md                     — # subagent-workflow 2.8.12 — полный пакет делегирования и приёмки\nPASS  spec/SPEC.md                  — Версия: 2.8.12. Дата: 2026-12-02.\nPASS  spec/scripts/lib/common.mjs   — subagent-workflow/2.8.12\nPASS  CHANGELOG.md                  — ## 2.8.12 — 2026-12-02 (панель 0.9.41)\nPASS  spec/SPEC.md (раздел)         — есть абзац «Версия 2.8.12:»\nPASS  plugin/package.json           — 0.9.41\nплагин — 0.9.41\n\nVERSION OK: 2.8.12\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node tools/release.mjs preflight 2.8.13",
+      "exitCode": 1,
+      "durationMs": 8166,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не содержит: preflight: OK"
+      ],
+      "stdoutSha256": "1bd483094e724afd5a029878940767da7293c4688cfb7f51a0cb678e78af00f2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "RELEASE ERROR VERSION не равен 2.8.13 (в файле 2.8.12)\nRELEASE ERROR package.json: 2.8.12 != 2.8.13\nRELEASE ERROR нет ассета subagent-workflow-2.8.13.tar.gz\nRELEASE ERROR нет ассета subagent-workflow-2.8.13.tar.gz.sha256\nRELEASE ERROR нет ассета subagent-workflow-2.8.13.zip\nRELEASE ERROR нет ассета subagent-workflow-2.8.13.zip.sha256\nRELEASE ERROR нет ассета dsh-workflow-console.tgz\nRELEASE ERROR нет ассета dsh-workflow-console.tgz.sha256\nRELEASE ERROR нет ассета dsh-workflow-console-0.9.41.tgz\nRELEASE ERROR нет ассета dsh-workflow-console-0.9.41.tgz.sha256\npreflight: не пройден\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node tools/check-tests.mjs",
+      "exitCode": 0,
+      "durationMs": 2755,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "f9ed88d6f155c3cc5749580dc99dc651befc83d5bb8f66d2d79b344c6ed726be",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nPASS  secrets: контекстная строка диффа не сканируется\nPASS  secrets: добавленная строка диффа сканируется\nPASS  secrets: удалённая строка диффа не сканируется\nPASS  secrets: заголовок +++ не считается добавленной строкой\nPASS  secrets: i18n-ключ не считается секретом\nPASS  secrets: добавленный секрет ловится\nPASS  regress: задача из baseline с регрессом всё равно валит прогон\nPASS  regress: погашенный долг валит только при --strict и просрочке\nPASS  regress: нарушение не гасится baseline\nPASS  regress: --write-baseline берёт только законный долг\nPASS  regress: нарушения попадают в baseline только с --include-violations\nPASS  запись medium с отдельной сессией принимается\nPASS  подмена поля ломает подпись\nPASS  запись v3 принимается как legacy\nPASS  самоприёмка (сессия = issuedBy) отклоняется\nPASS  medium без аттестованной сессии отклоняется\nPASS  declared-актор не проходит для medium\nPASS  high-risk с ключом агента отклоняется\nPASS  high-risk с человеческим ключом принимается\nPASS  low с declared-актором принимается\nPASS  актор harness: env / separate-session\nPASS  актор runner: env / separate-session\nPASS  актор ci: declared / declared\nPASS  актор manual: declared / declared\nPASS  пустое окружение: none/declared, сессии и источника нет\nPASS  legacy-конфиг: primary → harness, fallback → manual\nPASS  legacy-конфиг не меняет поведения: env/separate-session и declared\nPASS  конфиг без legacy-полей не падает: дефолты подставлены\nPASS  неизвестный вид источника: ошибка конфига, а не сессия\nPASS  модель берётся из modelSources, без них — unknown\nPASS  запись с источником runner и separate-session принимается\nPASS  источник ci с уровнем separate-session отклоняется\nPASS  запись v5 с assumed-решением принимается, но releaseReady=false\nPASS  releaseReady=true при assumed-решениях отклоняется\nPASS  спрятанный assumed ловится по контракту\nPASS  красный прогон от другого контракта отклоняется\nPASS  запись со ссылкой на отсутствующий attack.json отклоняется\nPASS  metadata-коммит с правкой кода отклоняется\nPASS  acceptance внутри кандидата отклоняется\nPASS  U1: решение ссылается на измеритель — связь есть\nPASS  U2: решение ссылается на носитель — связь есть\nPASS  U3: решение вне цепи эффекта — ошибка с именем решения и цепи\nPASS  U4: наружу выходит только несвязанное решение\nPASS  U5: внутреннее решение вне цепи — не нарушение\nPASS  U6: доказательство спецификацией — не применимо\nPASS  U7: manual-критерий — человеческое доказательство, не применимо\nPASS  U8a: mechanical user-visible без эффекта — required ловит, consistency молчит\nPASS  U8b: mechanical user-visible вне цепи — consistency не применяется\nPASS  U9: решений нет — правило молчит, checked=false\nPASS  U10: решение входит во вторую цепь — pass\nPASS  U11: мусор в decisions не роняет проверку\nPASS  U12: невалидный эффект не даёт каскада consistency\nPASS  R1: согласованная запись принимается\nPASS  R2: ok=false при согласованном контракте — расхождение записи\nPASS  R4: links не совпадают с контрактом\nPASS  R5: запись без блока (до 2.4.0) не ломается\nPASS  R6: запись без блока и без флага не ломается\nPASS  R3a: policy.decisions=fail валит несогласованную запись\nPASS  R3b: policy.decisions=warn — предупреждение, запись принимается\nPASS  TOOL совпадает с VERSION\nPASS  doctor: без задач risk: high про ключ human-* молчит\nPASS  doctor: задача risk: high включает предупреждение о human-*\nPASS  W5: обращений в чужие воркспейсы без разрешения нет\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тени названы или разобраны\n      отклонение 0152: пер\n…[truncated 563 chars]",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node tools/release.mjs preflight 2.8.999",
+      "exitCode": 1,
+      "durationMs": 5997,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "c1b9a62953a76c72741ba18c05a303a7da683ca228ba3fad7fcde88802e1350d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "RELEASE ERROR VERSION не равен 2.8.999 (в файле 2.8.12)\nRELEASE ERROR package.json: 2.8.12 != 2.8.999\nRELEASE ERROR нет ассета subagent-workflow-2.8.999.tar.gz\nRELEASE ERROR нет ассета subagent-workflow-2.8.999.tar.gz.sha256\nRELEASE ERROR нет ассета subagent-workflow-2.8.999.zip\nRELEASE ERROR нет ассета subagent-workflow-2.8.999.zip.sha256\nRELEASE ERROR нет ассета dsh-workflow-console.tgz\nRELEASE ERROR нет ассета dsh-workflow-console.tgz.sha256\nRELEASE ERROR нет ассета dsh-workflow-console-0.9.41.tgz\nRELEASE ERROR нет ассета dsh-workflow-console-0.9.41.tgz.sha256\npreflight: не пройден\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6",
+      "command": "node -e \"const c=require('./release.config.json');process.stdout.write([c.version,c.task].join('|'))\"",
+      "exitCode": 0,
+      "durationMs": 51,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "stdout не содержит: 2.8.13|docs/tasks/0243"
+      ],
+      "stdoutSha256": "72329b0072ff2316cd41a55d685b064636754fdd8c2fdfa131b10eaa2ca2ae38",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "2.8.12|docs/tasks/0238",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C7",
+      "command": "node spec/checks/shell-write-gate.mjs --selftest",
+      "exitCode": 0,
+      "durationMs": 63,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "43af53faef8f61595d4535d78d020c681c09ec9b3a212614a96d1fddde6d1128",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS хороший пробник: 0 расхождений\nPASS дырявый пробник: поймано 53 из 50\n\nSHELL-WRITE-GATE SELFTEST OK\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 7,
+  "failed": 4,
+  "failedIds": [
+    "C1",
+    "C2",
+    "C3",
+    "C6"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1",
+      "C2",
+      "C3",
+      "C6"
+    ],
+    "mustPass": [
+      "C4",
+      "C5",
+      "C7"
+    ],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C2",
+        "ok": true,
+        "distance": 0,
+        "total": 10,
+        "window": 25
+      },
+      {
+        "id": "C3",
+        "ok": true,
+        "distance": 0,
+        "total": 11,
+        "window": 25
+      },
+      {
+        "id": "C6",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log",
+  "redTree": {
+    "mode": "contract-worktree",
+    "commit": "3663fa2701b3db0de0350c92c95e1ebe4477458e",
+    "worktree": "/tmp/wf-red-contract-871363-1796245160780"
+  }
+}
