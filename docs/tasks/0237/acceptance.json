@@ -1,0 +1,174 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0237",
+  "title": "Пути удаления/переименования в diffPaths и отсутствие файла в computeWorktreeDigest",
+  "risk": "medium",
+  "taskFileSha256": "306b4f7d6e4bc4de4cec30c343fae2f93326c133250d9f6d4457c0d587b3ff4e",
+  "criteriaSha256": "7b705f6c5925bee690a10976b3b8cc66b8d24ff2404db3da96193d874506bf9f",
+  "criteriaJsonSha256": "9bd5d0ec2d241429abfbe94a1f4ce3654750d8ae01d724f53583604cffae6f16",
+  "contractCommit": "0c8fefce67bdded47b4fd9e6ff8be7d1677a54e6",
+  "baseCommit": "0c8fefce67bdded47b4fd9e6ff8be7d1677a54e6",
+  "candidateCommit": "5908bd45782d2772cf143e9a4680354605cb0b15",
+  "tree": "267bf0f0cd60cc917418bbcf007ccb15df5a7b1d",
+  "worktreeDigest": "de391c98c12d9207d2b4f91214aa74c5b573985ae672163610b3875e5fb332db",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "model": "deepseek-v4.1-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "f4f3b80ccf86d199e54042ec89235d3c",
+    "runKind": "accept",
+    "startedAt": "2026-12-02T12:15:18.926Z",
+    "finishedAt": "2026-12-02T12:15:23.050Z",
+    "durationMs": 4125,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "16e2b8592350f6236ab5509e2f35a55e07e4665072333f52d0b32d575f555937",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "0c8fefce67bdded47b4fd9e6ff8be7d1677a54e6",
+    "contractCommit": "0c8fefce67bdded47b4fd9e6ff8be7d1677a54e6",
+    "criteriaJsonSha256": "9bd5d0ec2d241429abfbe94a1f4ce3654750d8ae01d724f53583604cffae6f16",
+    "failed": 1,
+    "failedIds": [
+      "C1"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1"
+      ],
+      "mustPass": [
+        "C2"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 4,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/deleted-paths.mjs",
+      "exitCode": 0,
+      "durationMs": 162,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 3230,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-12-02T12:15:13.024Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-02T12:15:23.191Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "0c8fefce67bdded47b4fd9e6ff8be7d1677a54e6",
+    "taskFileSha256": "306b4f7d6e4bc4de4cec30c343fae2f93326c133250d9f6d4457c0d587b3ff4e",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "0c8fefce67bdded47b4fd9e6ff8be7d1677a54e6",
+    "to": "419f6e45d8a911641540504b24a6d12795137fc7",
+    "foreignCommits": 0,
+    "paths": [
+      "docs/tasks/0237/criteria.lock"
+    ]
+  },
+  "decisions": {
+    "count": 2,
+    "digest": "8ddf4618258389f1c64472b63aa2252bb5d712ebb8a694071c94415fbfe40a91",
+    "assumed": [],
+    "confirmed": 2
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0237: удалённые/переименованные пути в diffPaths и отсутствие файла в digest (structure--34 п.3, п.4)",
+  "deviation": "корень пакета вне разрешённых корней спавна узла judge (root-not-allowed); приёмка отдельной сессией смены",
+  "worktree": {
+    "headBefore": "419f6e45d8a911641540504b24a6d12795137fc7",
+    "head": "419f6e45d8a911641540504b24a6d12795137fc7",
+    "trackedChanges": 2,
+    "extras": [],
+    "stashes": [
+      "stash@{0} On main: 0231 impl park"
+    ]
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "+FqIfqRfLyzqk4Y5dLWif1PD8T4iPZL9lfCq4NCWQA4RN2kf7k5ha1k53u7W6INIR8jKqlOyr2TiAbYVZ0+yDg=="
+}
