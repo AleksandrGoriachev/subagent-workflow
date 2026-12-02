@@ -1,0 +1,57 @@
+{
+  "task": "0237",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "DELETED-PATHS"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "Удалённые и переименованные пути",
+      "command": "node spec/checks/deleted-paths.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/lib/common/git-status.mjs",
+        "spec/scripts/lib/common/lock.mjs",
+        "spec/checks/deleted-paths.mjs",
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "fast",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "DELETED-PATHS OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
