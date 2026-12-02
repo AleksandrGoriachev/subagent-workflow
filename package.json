@@ -1,6 +1,6 @@
 {
   "name": "subagent-workflow",
-  "version": "2.8.14",
+  "version": "2.8.15",
   "dshPanelVersion": "0.9.41",
   "private": true,
   "license": "MIT",
