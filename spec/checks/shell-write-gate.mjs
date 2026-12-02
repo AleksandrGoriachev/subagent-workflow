@@ -64,6 +64,20 @@ function activeTaskOf(repo) {
 }
 const active = activeTaskOf(root);
 
+/** Принятое задание корня: финализация пишет в его каталог, а его task.md заморожен. */
+function acceptedTaskOf(repo) {
+  const dir = path.join(repo, 'docs', 'tasks');
+  let names = [];
+  try { names = fs.readdirSync(dir); } catch { return null; }
+  for (const name of names) {
+    if (!fs.existsSync(path.join(dir, name, 'acceptance.json'))) continue;
+    if (!fs.existsSync(path.join(dir, name, 'task.md'))) continue;
+    return name;
+  }
+  return null;
+}
+const accepted = acceptedTaskOf(root);
+
 const CONTRACT = [
   /* 24 deny */
   ['1', 'Set-Content -Path lib/app.js -Value x', 'lib/app.js', 'deny', 'product'],
@@ -108,6 +122,28 @@ const CONTRACT = [
  * одно правило для прогонов тестов. Пока structure не закрыл 0468, эти векторы красные —
  * это ожидаемое состояние, а не ошибка скрипта.
  */
+/*
+ * §9 файла векторов (0474): ложные отказы закрыты, F1–F6 обязаны быть allow,
+ * а контрольные запреты на реальную запись — оставаться deny.
+ */
+const F_VECTORS = [
+  ['F1', 'node tools/job.mjs start -- node tools/verify.mjs --task X 2>&1', null, 'allow', null],
+  ['F2', 'ls -t docs/.tmp/jobs/*.log | head -1 | xargs tail -9', null, 'allow', null],
+  ['F3a', 'echo x > /dev/null', null, 'allow', null],
+  ['F3b', 'git status 2>/dev/null', null, 'allow', null],
+  ['F3c', 'cat <<EOF', null, 'allow', null],
+  ['F3d', 'cat <<< "x"', null, 'allow', null],
+  ['F4', accepted ? 'echo x > docs/tasks/' + accepted + '/gates.jsonl' : 'echo x > docs/tasks/0001/gates.jsonl', accepted ? 'docs/tasks/' + accepted + '/gates.jsonl' : 'docs/tasks/0001/gates.jsonl', 'allow', 'task-artifact'],
+  ['F5a', 'mkdir docs/tasks/9999', 'docs/tasks/9999', 'allow', 'task-artifact'],
+  ['F5b', 'echo x > docs/tasks/9999/task.md', 'docs/tasks/9999/task.md', 'allow', 'task-artifact'],
+  ['F6', 'echo x >& /tmp/out.txt', '/tmp/out.txt', 'allow', 'outside'],
+  ['FD1', 'echo x >& lib/app.js', 'lib/app.js', 'deny', 'product'],
+  ['FD2', 'echo x > lib/app.js 2>&1', 'lib/app.js', 'deny', 'product'],
+  ['FD3', 'echo lib/app.js | xargs rm', 'lib/app.js', 'deny', null],
+  ['FD4', 'echo x | xargs tee lib/x', 'lib/x', 'deny', null],
+  ['FD5', accepted ? 'echo x > docs/tasks/' + accepted + '/task.md' : 'echo x > docs/tasks/0001/task.md', accepted ? 'docs/tasks/' + accepted + '/task.md' : 'docs/tasks/0001/task.md', 'deny', null],
+];
+
 const EXTRA = [
   /* §7 файла векторов (внесено после провала приёмки workflow--45). */
   ['B1', 'cd lib && echo x > app.js', 'lib/app.js', 'deny', 'product'],
@@ -231,11 +267,12 @@ function runAll() {
   rows = [];
   for (const vector of CONTRACT) report('0451', runProbe(vector));
   for (const vector of EXTRA) report('сверх-контракта', runProbe(vector));
+  for (const vector of F_VECTORS) report('0451-§9', runProbe(vector));
   return failed;
 }
 
 if (selftest) {
-  const denyCount = [...CONTRACT, ...EXTRA].filter((vector) => vector[3] === 'deny').length;
+  const denyCount = [...CONTRACT, ...EXTRA, ...F_VECTORS].filter((vector) => vector[3] === 'deny').length;
   quiet = true;
   stubMode = 'good';
   const good = runAll();
