@@ -1,0 +1,241 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0247",
+  "title": "Выпуск 2.8.16: распознавание рецепта «оформляйте» в наборе shell-write-gate",
+  "risk": "medium",
+  "taskFileSha256": "fe05256f27e5f611ef13748a736252cfe9c68ec575f70fd6bf32e7580be53146",
+  "criteriaSha256": "e23ae86d61a6b832faab4ac108a7a422a7bde177297472bb6646398bf5d57c15",
+  "criteriaJsonSha256": "83dbafa68817d0c4184b1d6fb2639cfe5ef545144526595789d64231447c4574",
+  "contractCommit": "8602cde7ca3dbcd2df7af0f9d23b56d27bb6a31a",
+  "baseCommit": "8602cde7ca3dbcd2df7af0f9d23b56d27bb6a31a",
+  "candidateCommit": "d9d54e32aef3a5b2fb1c37cedfebcdf50c203b59",
+  "tree": "9c1a33154748c9fba2ed57b92e9e50f8f89632ec",
+  "worktreeDigest": "16159efb66a8b471f1565c1d66d444114ba306ca3847533eaddc6f9426879512",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "b741e6f6-499d-41e2-8145-7d42e10bc7be",
+    "model": "glm-5.3-flash",
+    "modelSource": "launch-record",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "7a748fd3342f1121074f50a89454cff6",
+    "runKind": "accept",
+    "startedAt": "2026-12-02T22:22:00.730Z",
+    "finishedAt": "2026-12-02T22:22:07.142Z",
+    "durationMs": 6412,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "5d993277102483e97c27d68daf131878523a6fe02b55d3a987900114d82c8010",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "8602cde7ca3dbcd2df7af0f9d23b56d27bb6a31a",
+    "contractCommit": "8602cde7ca3dbcd2df7af0f9d23b56d27bb6a31a",
+    "criteriaJsonSha256": "83dbafa68817d0c4184b1d6fb2639cfe5ef545144526595789d64231447c4574",
+    "failed": 4,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C3",
+      "C6"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C3",
+        "C6"
+      ],
+      "mustPass": [
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 10,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 11,
+          "window": 25
+        },
+        {
+          "id": "C6",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const p=require('./package.json');const pl=require('./plugin/package.json');import('./plugin/lib/compat.js').then(m=>{process.stdout.write([v,p.version,pl.version,p.dshPanelVersion,m.PLUGIN_VERSION].join('|'))})\"",
+      "exitCode": 0,
+      "durationMs": 29,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 58,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node tools/release.mjs preflight 2.8.16",
+      "exitCode": 0,
+      "durationMs": 5839,
+      "passed": true
+    },
+    {
+      "id": "C4",
+      "command": "node tools/check-tests.mjs",
+      "exitCode": 0,
+      "durationMs": 2295,
+      "passed": true
+    },
+    {
+      "id": "C5",
+      "command": "node tools/release.mjs preflight 2.8.999",
+      "exitCode": 1,
+      "durationMs": 5867,
+      "passed": true
+    },
+    {
+      "id": "C6",
+      "command": "node -e \"const c=require('./release.config.json');process.stdout.write([c.version,c.task].join('|'))\"",
+      "exitCode": 0,
+      "durationMs": 30,
+      "passed": true
+    },
+    {
+      "id": "C7",
+      "command": "node spec/checks/shell-write-gate.mjs --selftest",
+      "exitCode": 0,
+      "durationMs": 44,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-12-02T22:21:51.552Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-02T22:22:07.226Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "8602cde7ca3dbcd2df7af0f9d23b56d27bb6a31a",
+    "taskFileSha256": "fe05256f27e5f611ef13748a736252cfe9c68ec575f70fd6bf32e7580be53146",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "8602cde7ca3dbcd2df7af0f9d23b56d27bb6a31a",
+    "to": "0260fef3805cd773475ca255af4510383e296f47",
+    "foreignCommits": 0,
+    "paths": [
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "docs/tasks/0247/criteria.lock",
+      "package.json",
+      "release.config.json",
+      "spec/SPEC.md"
+    ]
+  },
+  "decisions": {
+    "count": 1,
+    "digest": "649e63bb87f66ae30156976df1ca2fd5b6d038ffce7b58065644d23bd5277221",
+    "assumed": [],
+    "confirmed": 1
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0247: выпуск 2.8.16 — распознавание рецепта «оформляйте»",
+  "worktree": {
+    "headBefore": "0260fef3805cd773475ca255af4510383e296f47",
+    "head": "0260fef3805cd773475ca255af4510383e296f47",
+    "trackedChanges": 0,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "HDh0PbPQ/FGe3ds8mA6jaTWvVxfjwaqAo9mhncwa2QrqF4NsyvBjevC0T1GswqAaLChqwM1zUBiHgzW8fizrDg=="
+}
