@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "task": "0240",
+  "status": "superseded",
+  "reason": "корень пакета вне разрешённых корней спавна узла judge (root-not-allowed): свидетельство запуска приёмщика не находится, приёмка с acceptorNode невозможна; переиздано без acceptorNode",
+  "by": "session-lead",
+  "at": "2026-12-02T20:55:22.689Z",
+  "successor": "0241",
+  "evidence": []
+}
