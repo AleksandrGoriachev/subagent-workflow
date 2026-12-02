@@ -17,7 +17,7 @@ export { runSync, isMainModule, spawnSyncPipeFree, runCommand, criteriaConcurren
 export { git, headCommit, filesAtCommit, filesAtCommitDetailed, findRepoRoot, repoRoot } from './common/git-base.mjs';
 export { checkContractCommitted, sameLockContract } from './common/contract-git.mjs';
 export { globToRegExp, matchesAny, patternsIntersect, walkFiles, listRepoFiles, ENGINE_DIR_PATTERNS, protectedManifest } from './common/glob.mjs';
-export { parsePorcelainStatus, extrasAtRisk, stashSnapshot, worktreeSnapshot, finalizationLines, dirtyPaths, ownChanges, diffPaths, headDrift, readDiffText } from './common/git-status.mjs';
+export { parsePorcelainStatus, extrasAtRisk, stashSnapshot, worktreeSnapshot, finalizationLines, dirtyPaths, ownChanges, diffPaths, headDrift, readDiffText, readNewText, addedLinesOf } from './common/git-status.mjs';
 export { parseTaskMeta, attributionGap, metaAttributionGap, nodeConsistency, extractCriteriaBlock, parseCriteria, taskFiles, readTask } from './common/task-contract.mjs';
 export { GATE_JOURNAL, gateJournalFile, gateAt, gateCriteriaOf, gateRecord, chainTip, verifyChain, appendGateRecord, formatGateRow, formatGateSummary, isManual } from './common/journal.mjs';
 export { relockAllowed, contractSnapshot, hashProtectedFiles, computeLock, hasAcceptedRecord, hungMessage, acceptanceRepeatGuard, acceptanceNotes, verifyLock, lockOrderHint, assertInsideRepo, stableResults, computeWorktreeDigest } from './common/lock.mjs';

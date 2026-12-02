@@ -325,3 +325,29 @@ export function readDiffText(repo, base) {
   return parts.join('\n');
 }
 
+
+/** 0233: только добавленные строки диффа (контекст и удалённые — не свои). */
+export function addedLinesOf(diffText) {
+  const out = [];
+  for (const line of String(diffText || '').split(/\r?\n/)) {
+    if (line.startsWith('+') && !line.startsWith('+++ ')) out.push(line.slice(1));
+  }
+  return out;
+}
+
+/** 0233: полный текст неотслеживаемых файлов — они целиком новые. */
+export function readUntrackedText(repo) {
+  const parts = [];
+  const untracked = new Set((git(repo, ['ls-files', '--others', '--exclude-standard', '-z']).stdout || '').split('\0').filter(Boolean).map(toPosix));
+  for (const rel of dirtyPaths(repo)) {
+    if (!untracked.has(rel) || rel.startsWith('docs/tasks/')) continue;
+    const abs = path.join(repo, fromPosix(rel));
+    if (exists(abs) && fs.statSync(abs).isFile()) { try { parts.push(readText(abs)); } catch { /* binary */ } }
+  }
+  return parts.join('\n');
+}
+
+/** 0233: текст для скана секретов — добавленные строки + новые файлы целиком. */
+export function readNewText(repo, base) {
+  return addedLinesOf(readDiffText(repo, base)).join('\n') + '\n' + readUntrackedText(repo);
+}

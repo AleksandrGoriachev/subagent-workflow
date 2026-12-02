@@ -27,6 +27,8 @@ export function scanSecrets(text) {
         const value = (m[1] || m[0] || '').trim();
         if (/^(<.*>|\$\{.*\}|example|your|xxx+|changeme|redacted|\*+)$/i.test(value)) continue;
         if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) continue;
+        /* 0233: i18n-ключ (err.weak_password) — не секрет, а ложное срабатывание. */
+        if (/^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/i.test(value)) continue;
         hits.push({ name, line: i + 1, excerpt: lines[i].trim().slice(0, 160) });
         if (hits.length >= 20) return hits;
       }

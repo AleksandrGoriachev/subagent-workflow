@@ -4,7 +4,7 @@ import { validateReviewReceipt } from './lib/review-receipt.mjs';
 import {
   parseArgv, readTask, verifyLock, repoRoot, git, diffPaths, matchesAny, relPosix,
   runCommand, runCriteria, evaluateExpectation, isManual, stableResults, writeJson, writeText,
-  formatGateRow, formatGateSummary, computeWorktreeDigest, readDiffText, scanSecrets, exists, readJson,
+  formatGateRow, formatGateSummary, computeWorktreeDigest, readDiffText, readNewText, scanSecrets, exists, readJson,
   checkContractCommitted, computeCoverage, loadConfig, evaluateEffects,
   gateRecord, gateCriteriaOf, gateJournalFile, appendGateRecord, lockOrderHint, reportFatal,
   headCommit,
@@ -242,8 +242,9 @@ try {
   const outside = changed.filter((p) => !matchesAny(p, allowedDiff));
   const contractAfter = localMode ? { errors: [] } : checkContractCommitted(repo, taskDir, meta);
   /* 0120 (2.6.103): скан секретов — тоже только по своим незакоммиченным изменениям; без VCS нечего сканировать. */
-  const diffText = localMode ? '' : readDiffText(repo, 'HEAD');
-  const secrets = localMode ? [] : scanSecrets(diffText);
+  /* 0233: скан читает только добавленные строки и текст неотслеживаемых файлов. */
+  const newText = localMode ? '' : readNewText(repo, 'HEAD');
+  const secrets = localMode ? [] : scanSecrets(newText);
   const violations = [];
   for (const p of outside) violations.push('файл вне allowedPaths: ' + p);
   for (const e of contractAfter.errors) violations.push('контракт: ' + e);

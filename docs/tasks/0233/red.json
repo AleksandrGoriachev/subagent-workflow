@@ -1,0 +1,86 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.10",
+  "task": "0233",
+  "createdAt": "2026-12-01T14:44:27.883Z",
+  "base": "HEAD",
+  "baseSha": "c6ee96c61dea6ca2fe652777eeac8aae6899e32f",
+  "headSha": "c6ee96c61dea6ca2fe652777eeac8aae6899e32f",
+  "contractCommit": "c6ee96c61dea6ca2fe652777eeac8aae6899e32f",
+  "criteriaSha256": "9bc4d9f0a056b6d10a31de1d3902af513ef6ad63d36715331463ebed5d01f721",
+  "criteriaJsonSha256": "b50a617553fda17789ca54f02b3ee443c4bd4a626e1c72a51f616572c5adbb11",
+  "dirtyPaths": [
+    "docs/tasks/0233/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 1,
+      "durationMs": 5003,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не содержит: SELFTEST OK"
+      ],
+      "stdoutSha256": "87baace3d47b86299838e2f5a65dd140dd5b0dd0887ea1d4848f5dd246b85efc",
+      "stderrSha256": "9790bb29519c769a0727da7fa60002457d4cb2c9c0630f812119b1e6cedb62a4",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nFAIL  secrets: контекстная строка диффа не сканируется\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тени названы или разобраны\n      отклонение 0152: первый verify упал на C3: ассетов 2.6.113 ещё не было в дереве выпуска; после сборки ассетов повторный verify зелёный — исправлено предусловие прогона, доказательство не переписано\n      отклонение 0181: первый verify 0181 упал на C4: после раскладки common.mjs TOOL стал subagent-workflow/0.0.0 (engine-version искал VERSION на уровень выше); дефект исправлен, повторный verify зелёный — журнал append-only, поэтому оба доказательства остались\nPASS  NO-TRUNCATION: SPEC.md и CHANGELOG.md не потеряли строк\nPASS  ANCHORS: якоря утверждены и не протухли\n\nSELFTEST FAILED: 2\n",
+      "stderrPreview": "SELFTEST ERROR: TypeError: addedLinesOf is not a function\n    at file:///C:/Users/Goryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/spec/selftest.mjs:101:59\n"
+    },
+    {
+      "id": "C2",
+      "command": "node spec/checks/regress-allowlist.mjs",
+      "exitCode": 0,
+      "durationMs": 6188,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "6cd64a9ae14097245fb577adcc15a0a84777efbf15897e10fdcdc5ddf842c8c9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "regress-allowlist: OK c1–c10\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 2,
+  "failed": 1,
+  "failedIds": [
+    "C1"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 9,
+        "total": 19,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}
