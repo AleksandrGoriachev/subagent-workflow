@@ -131,7 +131,18 @@ export async function release(version, options = {}) {
      */
     if (options.commit !== false) {
       run('git', ['add', '-A']);
-      run('pwsh', ['-NoProfile', '-File', 'tools/commit.ps1', options.message || ('release: ' + version), '-Tag', 'v' + version, '-Push']);
+      /*
+       * 0234: обёртка выбирается по платформе. На Windows — PowerShell-пара,
+       * на POSIX (WSL/Linux/macOS) — tools/commit.sh: pwsh там нет, а прямой
+       * git commit политика отклоняет, и выпуск встаёт на первом шаге.
+       */
+      const releaseMessage = options.message || ('release: ' + version);
+      const tagName = 'v' + version;
+      if (process.platform === 'win32') {
+        run('pwsh', ['-NoProfile', '-File', 'tools/commit.ps1', releaseMessage, '-Tag', tagName, '-Push']);
+      } else {
+        run('sh', ['tools/commit.sh', releaseMessage, '--tag', tagName, '--push']);
+      }
       steps.push('commit+tag v' + version);
     }
     run('git', ['archive', '--format=tar.gz', '--prefix=subagent-workflow-' + version + '/', '-o',
