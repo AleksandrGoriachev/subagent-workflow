@@ -1,0 +1,5 @@
+#!/bin/sh
+# 0228: покрытие проверяется и при прямом коммите, а не только через commit.ps1.
+# Сообщение берём из COMMIT_EDITMSG: иначе метка [workflow-bypass: ...] не видна и
+# штатная финализация задания (metadata, факты) отвергалась бы хуком.
+node spec/scripts/task-guard.mjs --repo . --staged --message "$(cat .git/COMMIT_EDITMSG 2>/dev/null)"
