@@ -1,12 +1,12 @@
 {
   "project": "subagent-workflow",
-  "version": "2.8.15",
+  "version": "2.8.16",
   "panelVersion": "0.9.41",
-  "releaseName": "2.8.15 — набор приёмки гейта записи: §9 (F1–F6)",
+  "releaseName": "2.8.16 — распознавание рецепта «оформляйте» в наборе приёмки",
   "packageRoot": "subagent-workflow-v2",
-  "task": "docs/tasks/0246",
-  "releaseCommand": "node tools/release.mjs release 2.8.15",
-  "preflightCommand": "node tools/release.mjs preflight 2.8.15",
+  "task": "docs/tasks/0247",
+  "releaseCommand": "node tools/release.mjs release 2.8.16",
+  "preflightCommand": "node tools/release.mjs preflight 2.8.16",
   "versionCheckCommand": "node tools/check-version.mjs",
   "versionFiles": [
     "VERSION",
@@ -41,7 +41,7 @@
   ],
   "failurePolicy": "stop-and-rollback-draft",
   "acceptance": {
-    "task": "docs/tasks/0246",
+    "task": "docs/tasks/0247",
     "rule": "приёмка следует за candidate-коммитом выпуска: вердикт подписывает отдельная сессия приёмщика"
   }
 }
