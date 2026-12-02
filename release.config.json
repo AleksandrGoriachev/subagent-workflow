@@ -1,12 +1,12 @@
 {
   "project": "subagent-workflow",
-  "version": "2.8.10",
+  "version": "2.8.11",
   "panelVersion": "0.9.41",
-  "releaseName": "2.8.10 — разбор долга allowlist",
+  "releaseName": "2.8.11 — скан секретов по добавленным строкам и POSIX-обёртка коммита",
   "packageRoot": "subagent-workflow-v2",
-  "task": "docs/tasks/0227",
-  "releaseCommand": "node tools/release.mjs release 2.8.10",
-  "preflightCommand": "node tools/release.mjs preflight 2.8.10",
+  "task": "docs/tasks/0236",
+  "releaseCommand": "node tools/release.mjs release 2.8.11",
+  "preflightCommand": "node tools/release.mjs preflight 2.8.11",
   "versionCheckCommand": "node tools/check-version.mjs",
   "versionFiles": [
     "VERSION",
@@ -41,7 +41,7 @@
   ],
   "failurePolicy": "stop-and-rollback-draft",
   "acceptance": {
-    "task": "docs/tasks/0227",
+    "task": "docs/tasks/0236",
     "rule": "приёмка следует за candidate-коммитом выпуска: вердикт подписывает отдельная сессия приёмщика"
   }
 }
