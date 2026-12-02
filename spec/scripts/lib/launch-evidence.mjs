@@ -30,9 +30,29 @@ export function launchesFile(root, store = storeRoot()) {
   return path.join(store, 'runs', hash, 'launches.jsonl');
 }
 
+/**
+ * 0244: запуск узла записывается под корнем, который разрешён для спавна, а
+ * корень ЗАДАНИЯ может быть его подкаталогом (пакет `subagent-workflow-v2`
+ * внутри воркспейса). Поэтому журнал ищется под корнем задания, а если его нет —
+ * по родительским каталогам: первая запись, где совпали childId и узел, и есть
+ * свидетельство. Глубже 10 уровней не идём, выше файловой системы — тоже.
+ */
+export function launchesFileCandidates(root, store = storeRoot()) {
+  const files = [];
+  let dir = path.resolve(String(root));
+  for (let depth = 0; depth < 10; depth += 1) {
+    files.push(launchesFile(dir, store));
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  return files;
+}
+
 /** Все записи журнала (старт и settled одного запуска остаются раздельными). */
 export function readLaunches(root, store = storeRoot()) {
-  const file = launchesFile(root, store);
+  const candidates = launchesFileCandidates(root, store);
+  const file = candidates.find((candidate) => fs.existsSync(candidate)) || candidates[0];
   let text = '';
   try {
     text = fs.readFileSync(file, 'utf8');
