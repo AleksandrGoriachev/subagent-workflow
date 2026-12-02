@@ -1,0 +1,178 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0241",
+  "title": "Покрытие при прямом коммите проверяет commit-msg, а не pre-commit",
+  "risk": "medium",
+  "taskFileSha256": "cb99a858da4f02cc932457eaa3ce3123f00438a6be52b0609889713cb2243d32",
+  "criteriaSha256": "1a17b5371ca5a8f19a21e356f76416af57a29becca347d44e095914efd7f69cc",
+  "criteriaJsonSha256": "1b05b7cc9f788219884ff3c365e725986e2187f18cfbcc15e48d6d410aad0811",
+  "contractCommit": "ce0dd238aa7cb2ce86f708a206dfc71636aac70c",
+  "baseCommit": "ce0dd238aa7cb2ce86f708a206dfc71636aac70c",
+  "candidateCommit": "0023dbcb513fd092bbf2652cab59e6d0be9dcf51",
+  "tree": "5276d110ef4e37ca788d3c3dcf99fabb01239458",
+  "worktreeDigest": "13f61c348f8fd82ee0f875b4835bbe0f7418e38719fb106e247a7d5b60a0b238",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "model": "deepseek-v4.1-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "72fb2398fc200e0568de47983d1a7461",
+    "runKind": "accept",
+    "startedAt": "2026-12-02T20:56:21.103Z",
+    "finishedAt": "2026-12-02T20:56:26.303Z",
+    "durationMs": 5201,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "e0c6e9d7cd30e4f42b84f0fc0c6200f651831b0d1da22b36a05fb44a187bf523",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "ce0dd238aa7cb2ce86f708a206dfc71636aac70c",
+    "contractCommit": "ce0dd238aa7cb2ce86f708a206dfc71636aac70c",
+    "criteriaJsonSha256": "1b05b7cc9f788219884ff3c365e725986e2187f18cfbcc15e48d6d410aad0811",
+    "failed": 1,
+    "failedIds": [
+      "C1"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1"
+      ],
+      "mustPass": [
+        "C2"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 13,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/commit-msg.mjs",
+      "exitCode": 0,
+      "durationMs": 707,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 3817,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-12-02T20:56:14.756Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-02T20:56:26.497Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "ce0dd238aa7cb2ce86f708a206dfc71636aac70c",
+    "taskFileSha256": "cb99a858da4f02cc932457eaa3ce3123f00438a6be52b0609889713cb2243d32",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "ce0dd238aa7cb2ce86f708a206dfc71636aac70c",
+    "to": "f37df6606ce6a58c003d1dd9b4c4b83a628e31bc",
+    "foreignCommits": 0,
+    "paths": [
+      ".githooks/commit-msg",
+      ".githooks/pre-commit",
+      "docs/tasks/0241/criteria.lock",
+      "spec/SPEC.md"
+    ]
+  },
+  "decisions": {
+    "count": 2,
+    "digest": "741e3ac21e97e267e78efca50b8418f9957424c4205c612c1955538bad92d1e8",
+    "assumed": [],
+    "confirmed": 2
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0241: покрытие проверяет commit-msg, pre-commit удалён (переиздание 0231/0240)",
+  "deviation": "корень пакета вне разрешённых корней спавна узла judge (root-not-allowed): свидетельство запуска по childId не находится; приёмка отдельной сессией смены",
+  "worktree": {
+    "headBefore": "f37df6606ce6a58c003d1dd9b4c4b83a628e31bc",
+    "head": "f37df6606ce6a58c003d1dd9b4c4b83a628e31bc",
+    "trackedChanges": 0,
+    "extras": [],
+    "stashes": [
+      "stash@{0} On main: 0239 shell-write-gate park",
+      "stash@{1} On main: 0231 impl park"
+    ]
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "HoaCkJuYMr5b2WCtRbHdKU2bWox3uDtkKQikp2LOoBNkixIDJHC96CV+ZrZYkTTU3fLkdxFqwGMaBxla6oTWBw=="
+}
