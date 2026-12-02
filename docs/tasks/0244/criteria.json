@@ -1,0 +1,56 @@
+{
+  "task": "0244",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "ACCEPTOR-ROOT-FALLBACK"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "Свидетельство запуска через родительский корень",
+      "command": "node spec/checks/acceptor-root-fallback.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/lib/launch-evidence.mjs",
+        "spec/checks/acceptor-root-fallback.mjs",
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 300000,
+      "tags": [
+        "fast",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "ACCEPTOR-ROOT-FALLBACK OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
