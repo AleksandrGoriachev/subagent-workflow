@@ -239,7 +239,7 @@ function check(result) {
      * бесполезен тому, кто его получил.
      */
     const reason = String(answer.reason || '');
-    const hasRecipe = /добавьте|уберите|перенесите|оформите|исправьте|перепишите|снимите|дождитесь|перепроверьте|только через|выполняет владелец|принадлежит владельцу/u.test(reason);
+    const hasRecipe = /добавьте|уберите|перенесите|оформите|оформляйте|исправьте|перепишите|снимите|дождитесь|перепроверьте|только через|выполняет владелец|принадлежит владельцу/u.test(reason);
     if (!hasRecipe) problems.push('reason не говорит, что сделать');
     if (reason.length < 40) problems.push('reason слишком короткая, чтобы объяснить отказ');
   } else if (answer.kind === 'allow' && result.wantClass && answer.pathClass !== result.wantClass) {
