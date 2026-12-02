@@ -1,0 +1,174 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0244",
+  "title": "Поиск свидетельства запуска приёмщика по родительским корням",
+  "risk": "medium",
+  "taskFileSha256": "ed8764539dc0b8273b7131ae02d1c705b32394d3c967f047ae9b1c2fcfa03cf1",
+  "criteriaSha256": "bb5d99e5bfcd2ec7a57706cc8a810b9390af1266bc52ffe2a163a4bd7630e043",
+  "criteriaJsonSha256": "5780e849cadc3641e6283985596bf0b45b503d446c5a45be4aa0067f35cbd92c",
+  "contractCommit": "a244473c64d395871790a96e5163fa8609618c7a",
+  "baseCommit": "a244473c64d395871790a96e5163fa8609618c7a",
+  "candidateCommit": "5a3b3f46224e04bf8406942bd9c821d34a70e13d",
+  "tree": "5bdcb1063bcfb9e2a129b3128da1d997e5d8cda8",
+  "worktreeDigest": "e3211b7e2e49cea4764261ab1d0505c57450dbb2b0139fc5abf775bc95b8d5b1",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "2c3e0a07-3bd1-4f0e-86b2-590ecb0e554b",
+    "model": "glm-5.3-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "cd9da4019d2f4e05aaecfd81cc2219c0",
+    "runKind": "accept",
+    "startedAt": "2026-12-02T21:04:07.909Z",
+    "finishedAt": "2026-12-02T21:04:11.784Z",
+    "durationMs": 3876,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "6fcd46d6b4a51ded628ca31d12d957a7d82d9fa278935de12ce5445c0435c547",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "a244473c64d395871790a96e5163fa8609618c7a",
+    "contractCommit": "a244473c64d395871790a96e5163fa8609618c7a",
+    "criteriaJsonSha256": "5780e849cadc3641e6283985596bf0b45b503d446c5a45be4aa0067f35cbd92c",
+    "failed": 1,
+    "failedIds": [
+      "C1"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1"
+      ],
+      "mustPass": [
+        "C2"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 4,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/acceptor-root-fallback.mjs",
+      "exitCode": 0,
+      "durationMs": 48,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 3125,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-12-02T21:03:55.155Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-02T21:04:11.906Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "a244473c64d395871790a96e5163fa8609618c7a",
+    "taskFileSha256": "ed8764539dc0b8273b7131ae02d1c705b32394d3c967f047ae9b1c2fcfa03cf1",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "a244473c64d395871790a96e5163fa8609618c7a",
+    "to": "9d061875e6cb3a6a4231b3eb90d390c6d1c021c7",
+    "foreignCommits": 0,
+    "paths": [
+      "docs/tasks/0244/criteria.lock",
+      "spec/scripts/lib/launch-evidence.mjs"
+    ]
+  },
+  "decisions": {
+    "count": 1,
+    "digest": "4a5ec6e1016d538fc88a1d4fc45e4cbeae319ebd5fc7d958dc8c98996a456199",
+    "assumed": [],
+    "confirmed": 1
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0244: fallback свидетельства запуска по родительским корням",
+  "worktree": {
+    "headBefore": "9d061875e6cb3a6a4231b3eb90d390c6d1c021c7",
+    "head": "9d061875e6cb3a6a4231b3eb90d390c6d1c021c7",
+    "trackedChanges": 0,
+    "extras": [],
+    "stashes": [
+      "stash@{0} On main: 0231 impl park"
+    ]
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "xZwkzV6RBRxrsUhMuDT1bXRRydqRJM7CGLlAcl/gUt6PX5CwdTWZztBBFcfBwVOf4VlM3VQRSmwP3z2UPatbCg=="
+}
