@@ -1,12 +1,12 @@
 {
   "project": "subagent-workflow",
-  "version": "2.8.13",
+  "version": "2.8.14",
   "panelVersion": "0.9.41",
-  "releaseName": "2.8.13 — хук commit-msg и набор приёмки гейта записи",
+  "releaseName": "2.8.14 — свидетельство запуска приёмщика через родительские корни",
   "packageRoot": "subagent-workflow-v2",
-  "task": "docs/tasks/0243",
-  "releaseCommand": "node tools/release.mjs release 2.8.13",
-  "preflightCommand": "node tools/release.mjs preflight 2.8.13",
+  "task": "docs/tasks/0245",
+  "releaseCommand": "node tools/release.mjs release 2.8.14",
+  "preflightCommand": "node tools/release.mjs preflight 2.8.14",
   "versionCheckCommand": "node tools/check-version.mjs",
   "versionFiles": [
     "VERSION",
@@ -41,7 +41,7 @@
   ],
   "failurePolicy": "stop-and-rollback-draft",
   "acceptance": {
-    "task": "docs/tasks/0243",
+    "task": "docs/tasks/0245",
     "rule": "приёмка следует за candidate-коммитом выпуска: вердикт подписывает отдельная сессия приёмщика"
   }
 }
