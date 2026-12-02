@@ -1,0 +1,174 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0235",
+  "title": "POSIX-обёртка коммита tools/commit.sh и выбор обёртки по платформе",
+  "risk": "medium",
+  "taskFileSha256": "86767798be57c0c29da806fff0a763a8ac5c13c9d1a3caf30eb7bfcbce611055",
+  "criteriaSha256": "3460e66c780572fc2573946764db4452d5ca30189d38ad92efb31d0ddd7ffcd9",
+  "criteriaJsonSha256": "ed4906410d046a607450d5cacda74be7b05aedc4f84e2a2c812d2050d16c1c95",
+  "contractCommit": "479be4ec4cbcf81408ab5b4e5b9254cdd1fbc359",
+  "baseCommit": "479be4ec4cbcf81408ab5b4e5b9254cdd1fbc359",
+  "candidateCommit": "196de01a2e8941dc6a08762f6475692d911272bd",
+  "tree": "f5849f1a1e99f05adb10971071671dfb5e66c091",
+  "worktreeDigest": "3cebeaf7e440946990944cc46ebc206a23cf4bba643367e0b748392490525d69",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "model": "deepseek-v4.1-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "cff02c3889e29ac346fc6a9eaedadf4c",
+    "runKind": "accept",
+    "startedAt": "2026-12-02T11:18:38.380Z",
+    "finishedAt": "2026-12-02T11:18:43.667Z",
+    "durationMs": 5288,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "05b312425105a3badb6356d0428e0888dd108cfe806542cb4d53c81b23f30586",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "479be4ec4cbcf81408ab5b4e5b9254cdd1fbc359",
+    "contractCommit": "479be4ec4cbcf81408ab5b4e5b9254cdd1fbc359",
+    "criteriaJsonSha256": "ed4906410d046a607450d5cacda74be7b05aedc4f84e2a2c812d2050d16c1c95",
+    "failed": 1,
+    "failedIds": [
+      "C1"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1"
+      ],
+      "mustPass": [
+        "C2"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 3,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/commit-wrapper.mjs",
+      "exitCode": 0,
+      "durationMs": 1227,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 4177,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-12-02T11:17:51.897Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-02T11:18:43.830Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "479be4ec4cbcf81408ab5b4e5b9254cdd1fbc359",
+    "taskFileSha256": "86767798be57c0c29da806fff0a763a8ac5c13c9d1a3caf30eb7bfcbce611055",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "479be4ec4cbcf81408ab5b4e5b9254cdd1fbc359",
+    "to": "49dc238c3c7c4cbe7172b833ecd2e5dc1ef3868a",
+    "foreignCommits": 0,
+    "paths": [
+      "docs/tasks/0235/criteria.lock"
+    ]
+  },
+  "decisions": {
+    "count": 2,
+    "digest": "1a6328553be717bb8fa20101eea58a6cfdec55da0aa61785b232e9289440624b",
+    "assumed": [],
+    "confirmed": 2
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0235: POSIX-обёртка коммита и выбор обёртки по платформе (переиздание 0234)",
+  "deviation": "корень пакета вне разрешённых корней спавна узла judge (root-not-allowed); приёмка отдельной сессией смены",
+  "worktree": {
+    "headBefore": "49dc238c3c7c4cbe7172b833ecd2e5dc1ef3868a",
+    "head": "49dc238c3c7c4cbe7172b833ecd2e5dc1ef3868a",
+    "trackedChanges": 2,
+    "extras": [],
+    "stashes": [
+      "stash@{0} On main: 0231 impl park"
+    ]
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "Hf8yZTPaqfM5Yr0+rz6bz61d1SN6r+TvVRUki8oicCltyO86wG7mzmX5ilMwgYJNlKiYBPgS1RZ9UJLBLyOwAQ=="
+}
