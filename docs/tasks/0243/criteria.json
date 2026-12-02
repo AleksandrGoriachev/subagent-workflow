@@ -11,7 +11,8 @@
     ],
     "mustPass": [
       "C4",
-      "C5"
+      "C5",
+      "C7"
     ],
     "reasonWindow": 25,
     "reasons": {
