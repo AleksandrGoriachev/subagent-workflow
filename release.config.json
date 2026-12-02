@@ -1,12 +1,12 @@
 {
   "project": "subagent-workflow",
-  "version": "2.8.12",
+  "version": "2.8.13",
   "panelVersion": "0.9.41",
-  "releaseName": "2.8.12 — удалённые и переименованные пути в движке",
+  "releaseName": "2.8.13 — хук commit-msg и набор приёмки гейта записи",
   "packageRoot": "subagent-workflow-v2",
-  "task": "docs/tasks/0238",
-  "releaseCommand": "node tools/release.mjs release 2.8.12",
-  "preflightCommand": "node tools/release.mjs preflight 2.8.12",
+  "task": "docs/tasks/0243",
+  "releaseCommand": "node tools/release.mjs release 2.8.13",
+  "preflightCommand": "node tools/release.mjs preflight 2.8.13",
   "versionCheckCommand": "node tools/check-version.mjs",
   "versionFiles": [
     "VERSION",
@@ -41,7 +41,7 @@
   ],
   "failurePolicy": "stop-and-rollback-draft",
   "acceptance": {
-    "task": "docs/tasks/0238",
+    "task": "docs/tasks/0243",
     "rule": "приёмка следует за candidate-коммитом выпуска: вердикт подписывает отдельная сессия приёмщика"
   }
 }
