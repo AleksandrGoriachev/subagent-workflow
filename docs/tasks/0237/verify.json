@@ -1,0 +1,138 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": "f4f3b80ccf86d199e54042ec89235d3c",
+  "runKind": "accept",
+  "task": "0237",
+  "createdAt": "2026-12-02T12:15:23.034Z",
+  "headSha": "0c8fefce67bdded47b4fd9e6ff8be7d1677a54e6",
+  "vcs": "git",
+  "contractCommit": "0c8fefce67bdded47b4fd9e6ff8be7d1677a54e6",
+  "criteriaSha256": "7b705f6c5925bee690a10976b3b8cc66b8d24ff2404db3da96193d874506bf9f",
+  "criteriaJsonSha256": "9bd5d0ec2d241429abfbe94a1f4ce3654750d8ae01d724f53583604cffae6f16",
+  "taskFileSha256": "306b4f7d6e4bc4de4cec30c343fae2f93326c133250d9f6d4457c0d587b3ff4e",
+  "changedPaths": [
+    "docs/tasks/0237/executor-run.json",
+    "docs/tasks/0237/gates.jsonl",
+    "docs/tasks/0237/gates.jsonl.tip",
+    "docs/tasks/0237/red.json",
+    "docs/tasks/0237/verify.executor.json",
+    "docs/tasks/0237/verify.json",
+    "spec/scripts/lib/common/git-status.mjs",
+    "spec/scripts/lib/common/lock.mjs"
+  ],
+  "coverage": {
+    "declared": 5,
+    "covered": [
+      {
+        "path": "spec/scripts/lib/common/git-status.mjs",
+        "criterion": "C1"
+      },
+      {
+        "path": "spec/scripts/lib/common/lock.mjs",
+        "criterion": "C1"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/deleted-paths.mjs",
+      "exitCode": 0,
+      "durationMs": 162,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "d64e308527c5cbe128126d5f6e095a3ae96da2ce3ea2d1fbc4aea9e45c1087f7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS c1: переименование видно старым и новым путём\nPASS c2: удаление без стейджа попадает в пути задания\nPASS c3: digest меняется, когда отслеживаемый файл удалён\nPASS c4: digest стабилен на неизменном дереве\n\nDELETED-PATHS OK\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 3230,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "f9ed88d6f155c3cc5749580dc99dc651befc83d5bb8f66d2d79b344c6ed726be",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nPASS  secrets: контекстная строка диффа не сканируется\nPASS  secrets: добавленная строка диффа сканируется\nPASS  secrets: удалённая строка диффа не сканируется\nPASS  secrets: заголовок +++ не считается добавленной строкой\nPASS  secrets: i18n-ключ не считается секретом\nPASS  secrets: добавленный секрет ловится\nPASS  regress: задача из baseline с регрессом всё равно валит прогон\nPASS  regress: погашенный долг валит только при --strict и просрочке\nPASS  regress: нарушение не гасится baseline\nPASS  regress: --write-baseline берёт только законный долг\nPASS  regress: нарушения попадают в baseline только с --include-violations\nPASS  запись medium с отдельной сессией принимается\nPASS  подмена поля ломает подпись\nPASS  запись v3 принимается как legacy\nPASS  самоприёмка (сессия = issuedBy) отклоняется\nPASS  medium без аттестованной сессии отклоняется\nPASS  declared-актор не проходит для medium\nPASS  high-risk с ключом агента отклоняется\nPASS  high-risk с человеческим ключом принимается\nPASS  low с declared-актором принимается\nPASS  актор harness: env / separate-session\nPASS  актор runner: env / separate-session\nPASS  актор ci: declared / declared\nPASS  актор manual: declared / declared\nPASS  пустое окружение: none/declared, сессии и источника нет\nPASS  legacy-конфиг: primary → harness, fallback → manual\nPASS  legacy-конфиг не меняет поведения: env/separate-session и declared\nPASS  конфиг без legacy-полей не падает: дефолты подставлены\nPASS  неизвестный вид источника: ошибка конфига, а не сессия\nPASS  модель берётся из modelSources, без них — unknown\nPASS  запись с источником runner и separate-session принимается\nPASS  источник ci с уровнем separate-session отклоняется\nPASS  запись v5 с assumed-решением принимается, но releaseReady=false\nPASS  releaseReady=true при assumed-решениях отклоняется\nPASS  спрятанный assumed ловится по контракту\nPASS  красный прогон от другого контракта отклоняется\nPASS  запись со ссылкой на отсутствующий attack.json отклоняется\nPASS  metadata-коммит с правкой кода отклоняется\nPASS  acceptance внутри кандидата отклоняется\nPASS  U1: решение ссылается на измеритель — связь есть\nPASS  U2: решение ссылается на носитель — связь есть\nPASS  U3: решение вне цепи эффекта — ошибка с именем решения и цепи\nPASS  U4: наружу выходит только несвязанное решение\nPASS  U5: внутреннее решение вне цепи — не нарушение\nPASS  U6: доказательство спецификацией — не применимо\nPASS  U7: manual-критерий — человеческое доказательство, не применимо\nPASS  U8a: mechanical user-visible без эффекта — required ловит, consistency молчит\nPASS  U8b: mechanical user-visible вне цепи — consistency не применяется\nPASS  U9: решений нет — правило молчит, checked=false\nPASS  U10: решение входит во вторую цепь — pass\nPASS  U11: мусор в decisions не роняет проверку\nPASS  U12: невалидный эффект не даёт каскада consistency\nPASS  R1: согласованная запись принимается\nPASS  R2: ok=false при согласованном контракте — расхождение записи\nPASS  R4: links не совпадают с контрактом\nPASS  R5: запись без блока (до 2.4.0) не ломается\nPASS  R6: запись без блока и без флага не ломается\nPASS  R3a: policy.decisions=fail валит несогласованную запись\nPASS  R3b: policy.decisions=warn — предупреждение, запись принимается\nPASS  TOOL совпадает с VERSION\nPASS  doctor: без задач risk: high про ключ human-* молчит\nPASS  doctor: задача risk: high включает предупреждение о human-*\nPASS  W5: обращений в чужие воркспейсы без разрешения нет\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тени названы или разобраны\n      отклонение 0152: пер\n…[truncated 563 chars]",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 2,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "0c8fefce67bdded47b4fd9e6ff8be7d1677a54e6",
+    "contractCommit": "0c8fefce67bdded47b4fd9e6ff8be7d1677a54e6",
+    "criteriaJsonSha256": "9bd5d0ec2d241429abfbe94a1f4ce3654750d8ae01d724f53583604cffae6f16",
+    "failed": 1,
+    "failedIds": [
+      "C1"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1"
+      ],
+      "mustPass": [
+        "C2"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 4,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "419f6e45d8a911641540504b24a6d12795137fc7",
+  "headDrift": {
+    "from": "0c8fefce67bdded47b4fd9e6ff8be7d1677a54e6",
+    "to": "419f6e45d8a911641540504b24a6d12795137fc7",
+    "foreignCommits": 0,
+    "paths": [
+      "docs/tasks/0237/criteria.lock"
+    ]
+  },
+  "worktreeDigest": "de391c98c12d9207d2b4f91214aa74c5b573985ae672163610b3875e5fb332db",
+  "log": "verify.log"
+}

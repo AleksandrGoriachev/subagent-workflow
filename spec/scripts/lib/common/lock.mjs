@@ -447,7 +447,17 @@ export function computeWorktreeDigest(repo, taskDir, meta) {
     ...(Array.isArray(meta.hashExclude) ? meta.hashExclude : []),
   ];
   const files = listRepoFiles(repo, { includeUntracked: true, exclude });
-  const input = files.map((f) => f + String.fromCharCode(0) + sha256File(path.join(repo, fromPosix(f)))).join(String.fromCharCode(10));
+  /*
+   * 0237: отслеживаемый, но удалённый в рабочем дереве путь — состояние дерева, а
+   * не ошибка чтения. Без проверки существования `sha256File` падал ENOENT и валил
+   * verify задания, которое удаляет файлы (structure 0461/0463), — приходилось
+   * стейджить удаление обходом. Отсутствующий путь идёт в digest маркером, как уже
+   * сделано в hashProtectedFiles.
+   */
+  const input = files.map((f) => {
+    const abs = path.join(repo, fromPosix(f));
+    return f + String.fromCharCode(0) + (exists(abs) ? sha256File(abs) : 'missing');
+  }).join(String.fromCharCode(10));
   return sha256(input);
 }
 

@@ -223,7 +223,14 @@ export function ownChanges(paths, taskRel, patterns = []) {
 
 export function diffPaths(repo, base) {
   const set = new Set();
-  const r = git(repo, ['diff', '--name-only', '-z', base, '--']);
+  /*
+   * 0237: `--no-renames` обязателен. С детектированием переименований git печатает
+   * для пары D/A только НОВЫЙ путь, и исчезающий путь выпадал из множества путей
+   * задания: кандидат приёмки собирался без удаления, и задача, которая удаляет
+   * или переименовывает файл, теряла это изменение в штатном пути (живой случай —
+   * structure 0461/0463). Без детектирования видны оба конца переименования.
+   */
+  const r = git(repo, ['diff', '--name-only', '--no-renames', '-z', base, '--']);
   if (r.exitCode === 0) for (const p of r.stdout.split('\0')) if (p) set.add(toPosix(p));
   const untracked = git(repo, ['ls-files', '--others', '--exclude-standard', '-z']);
   if (untracked.exitCode === 0) for (const p of untracked.stdout.split('\0')) if (p) set.add(toPosix(p));
