@@ -1,0 +1,56 @@
+{
+  "task": "0241",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [
+      "C2"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "COMMIT-MSG"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "Покрытие проверяет commit-msg",
+      "command": "node spec/checks/commit-msg.mjs",
+      "cwd": ".",
+      "covers": [
+        ".githooks/commit-msg",
+        ".githooks/pre-commit",
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "COMMIT-MSG OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
