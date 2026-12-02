@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-02T11:08:34.320Z",
+  "task": "0233",
+  "status": "not-checked",
+  "problems": [
+    "ключ подписи фактов не найден: /home/agoryachev/.wf-keys/subagent-workflow-v2/agent-facts.key.pem"
+  ]
+}
