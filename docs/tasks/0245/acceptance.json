@@ -1,0 +1,243 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0245",
+  "title": "Выпуск 2.8.14: свидетельство запуска приёмщика через родительские корни",
+  "risk": "medium",
+  "taskFileSha256": "aa19ca24cd55085d6f6531b39fa2c4cf81f493fdbc3dc5d3307c66dc9b64c5df",
+  "criteriaSha256": "55eadec4a4d28426abb66935326b39c9475a35b60382282a976a2a10605d0ad7",
+  "criteriaJsonSha256": "8c2719e6690da808529c17febbc6d22112513c2094ea8f6fde6b453fe7f92b58",
+  "contractCommit": "18a33a4769d64ae191b9628ae5c36a4f0aa1bab8",
+  "baseCommit": "18a33a4769d64ae191b9628ae5c36a4f0aa1bab8",
+  "candidateCommit": "8c37f81773083d18039b41e7fd82b375287bd54e",
+  "tree": "64ad8abd788966aaeb13a4e45b386a9b1a604f99",
+  "worktreeDigest": "a67002b58d27758ff1653ea5cf36fff51beeef43f645b8d09be0a2fbab706c6a",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "ffd54abf-bd34-4065-aee7-576a8f20e12d",
+    "model": "glm-5.3-flash",
+    "modelSource": "launch-record",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "3abe358c1eee913902801f3d87658a98",
+    "runKind": "accept",
+    "startedAt": "2026-12-02T21:06:27.929Z",
+    "finishedAt": "2026-12-02T21:06:34.818Z",
+    "durationMs": 6889,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "c54bc65aa267f9ed1d28782a308498fcadc06761fa6ea4b5b2f24236e68fbd6d",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "18a33a4769d64ae191b9628ae5c36a4f0aa1bab8",
+    "contractCommit": "18a33a4769d64ae191b9628ae5c36a4f0aa1bab8",
+    "criteriaJsonSha256": "8c2719e6690da808529c17febbc6d22112513c2094ea8f6fde6b453fe7f92b58",
+    "failed": 4,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C3",
+      "C6"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C3",
+        "C6"
+      ],
+      "mustPass": [
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 10,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 11,
+          "window": 25
+        },
+        {
+          "id": "C6",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const p=require('./package.json');const pl=require('./plugin/package.json');import('./plugin/lib/compat.js').then(m=>{process.stdout.write([v,p.version,pl.version,p.dshPanelVersion,m.PLUGIN_VERSION].join('|'))})\"",
+      "exitCode": 0,
+      "durationMs": 63,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 130,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node tools/release.mjs preflight 2.8.14",
+      "exitCode": 0,
+      "durationMs": 5991,
+      "passed": true
+    },
+    {
+      "id": "C4",
+      "command": "node tools/check-tests.mjs",
+      "exitCode": 0,
+      "durationMs": 3145,
+      "passed": true
+    },
+    {
+      "id": "C5",
+      "command": "node tools/release.mjs preflight 2.8.999",
+      "exitCode": 1,
+      "durationMs": 6016,
+      "passed": true
+    },
+    {
+      "id": "C6",
+      "command": "node -e \"const c=require('./release.config.json');process.stdout.write([c.version,c.task].join('|'))\"",
+      "exitCode": 0,
+      "durationMs": 65,
+      "passed": true
+    },
+    {
+      "id": "C7",
+      "command": "node spec/checks/shell-write-gate.mjs --selftest",
+      "exitCode": 0,
+      "durationMs": 91,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-12-02T21:06:16.732Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-02T21:06:34.964Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "18a33a4769d64ae191b9628ae5c36a4f0aa1bab8",
+    "taskFileSha256": "aa19ca24cd55085d6f6531b39fa2c4cf81f493fdbc3dc5d3307c66dc9b64c5df",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "18a33a4769d64ae191b9628ae5c36a4f0aa1bab8",
+    "to": "185928b43b5ea6008f54b16124fbbde39b22b23e",
+    "foreignCommits": 0,
+    "paths": [
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "docs/tasks/0245/criteria.lock",
+      "package.json",
+      "release.config.json",
+      "spec/SPEC.md"
+    ]
+  },
+  "decisions": {
+    "count": 1,
+    "digest": "bbf614b566ce8ad2c82ad22f91f4ec8c77d6758209c046072960d96a1fc84876",
+    "assumed": [],
+    "confirmed": 1
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0245: выпуск 2.8.14 — свидетельство запуска приёмщика через родительские корни (0244)",
+  "worktree": {
+    "headBefore": "185928b43b5ea6008f54b16124fbbde39b22b23e",
+    "head": "185928b43b5ea6008f54b16124fbbde39b22b23e",
+    "trackedChanges": 0,
+    "extras": [],
+    "stashes": [
+      "stash@{0} On main: 0231 impl park"
+    ]
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "I9/alsKK19wgZ0S4HuBgLDljvxsOGIu6sO4EbFNkKHZA4Mv1aEVepFLWO4CBA+PafJQc+YkGpM+9q5MDMyUkCw=="
+}
