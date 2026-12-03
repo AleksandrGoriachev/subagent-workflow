@@ -1,0 +1,92 @@
+{
+  "task": "0249",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C4"
+    ],
+    "mustPass": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C4": "SHADOW"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "noRed зачтен как достижение гейта red",
+      "command": "node spec/checks/red-evidence.mjs c3",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/facts-convert.mjs",
+        "spec/checks/red-evidence.mjs"
+      ],
+      "timeoutMs": 300000,
+      "tags": [
+        "fast"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "RED-EVIDENCE OK c3"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "негатив: неправомерный noRed не зачтен",
+      "command": "node spec/checks/red-evidence.mjs c4",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/facts-convert.mjs",
+        "spec/checks/red-evidence.mjs"
+      ],
+      "timeoutMs": 300000,
+      "tags": [
+        "fast",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "RED-EVIDENCE OK c4"
+      }
+    },
+    {
+      "id": "C3",
+      "title": "прежние случаи доказательства красного",
+      "command": "node spec/checks/red-evidence.mjs c1",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/facts-convert.mjs"
+      ],
+      "timeoutMs": 300000,
+      "tags": [
+        "fast"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "RED-EVIDENCE OK c1"
+      }
+    },
+    {
+      "id": "C4",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}

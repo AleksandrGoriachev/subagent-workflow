@@ -235,7 +235,32 @@ export function convertTask(taskDir, options = {}) {
       const exitSummary = String(row.exitSummary || '');
       const failed = /failed=([0-9]+)\//u.exec(exitSummary);
       const gate = String(row.kind || 'gate');
-      const achieved = verdict === 'red-proven' || verdict === 'passed' || (verdict === '' && failed !== null && Number(failed[1]) === 0);
+      /*
+       * 0249: осознанный отказ от красного (noRed, risk=low) — тоже достижение
+       * гейта red. Без этого журнал с verdict=red-noRed давал exit=1, и тень
+       * движка расходилась с приёмкой на задачах, где чинится сама проверка
+       * (0248: 7/8, C5 «гейты без успешного доказательства: red»).
+       * Зачитываем только подтверждённый отказ: risk=low, redKind=noRed,
+       * непустая причина и непроваленный redExpectation.
+       */
+      let noRedProven = false;
+      if (verdict === 'red-noRed') {
+        try {
+          const redDoc = readJson(path.join(dir, 'red.json')) || {};
+          const metaDoc = fs.existsSync(path.join(dir, 'task.md'))
+            ? parseTaskMeta(fs.readFileSync(path.join(dir, 'task.md'), 'utf8')) || {}
+            : {};
+          const reason = redDoc.noRed && typeof redDoc.noRed.reason === 'string' ? redDoc.noRed.reason.trim() : '';
+          noRedProven = redDoc.redProven === true
+            && redDoc.redKind === 'noRed'
+            && reason !== ''
+            && (!redDoc.redExpectation || redDoc.redExpectation.ok !== false)
+            && String(metaDoc.risk || '') === 'low';
+        } catch {
+          noRedProven = false;
+        }
+      }
+      const achieved = verdict === 'red-proven' || verdict === 'passed' || (verdict === 'red-noRed' && noRedProven) || (verdict === '' && failed !== null && Number(failed[1]) === 0);
       const exit = achieved ? 0 : 1;
       const artifactHash = sha256Text(line);
       evidenceHashes.push(artifactHash);
