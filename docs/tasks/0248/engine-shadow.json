@@ -1,10 +1,10 @@
 {
-  "at": "2026-12-03T12:03:10.224Z",
+  "at": "2026-12-03T12:19:40.718Z",
   "task": "0248",
   "run": "0248:1",
-  "engineVerdict": "rejected",
+  "engineVerdict": "accepted",
   "acceptanceStatus": "accepted",
-  "agree": false,
+  "agree": true,
   "report": [
     {
       "id": "C1",
@@ -28,8 +28,8 @@
     },
     {
       "id": "C5",
-      "status": "fail",
-      "detail": "гейты без успешного доказательства: red"
+      "status": "pass",
+      "detail": "все обязательные гейты покрыты: red, verify"
     },
     {
       "id": "C7",
