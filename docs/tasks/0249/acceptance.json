@@ -1,0 +1,188 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0249",
+  "title": "Тень движка зачитывает осознанный отказ от красного (noRed)",
+  "risk": "medium",
+  "taskFileSha256": "d2b9c5da3c0f02fe1fa5a88323c8a6941eef20623b8b12546b38133a1b02f3ec",
+  "criteriaSha256": "a30a53a28be3da7e0dc2666889d5347922be2627aadc91b8de8e455aa58c86a5",
+  "criteriaJsonSha256": "54f5b73bb84791d62fc35a844be6c7559fd24ca422378a0ed0b30cc2bc186cc3",
+  "contractCommit": "79a11d78a0c56e7d429babe8b1fc82e2b22bf5d7",
+  "baseCommit": "79a11d78a0c56e7d429babe8b1fc82e2b22bf5d7",
+  "candidateCommit": "cc8506f21eea8ffe266bad2cc178d9dbc7138894",
+  "tree": "63dd600add8c4dcdb64e8635f881dc40494f999e",
+  "worktreeDigest": "0d8083d9ca3adab925bda35ea26bdf5e008124dba5126b6d33f07d8ad162ba67",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "9b275e16-a54b-4275-ac4f-b0bba952b3b8",
+    "model": "glm-5.3-flash",
+    "modelSource": "launch-record",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "280abf9f61e4e2e95fe99a303a97068b",
+    "runKind": "accept",
+    "startedAt": "2026-12-03T12:20:06.370Z",
+    "finishedAt": "2026-12-03T12:20:10.158Z",
+    "durationMs": 3788,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "0d6a408bf36d3901eea5c5a6c8ba13f230b8f14b5451bbdd2e9827ac060ebefd",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "79a11d78a0c56e7d429babe8b1fc82e2b22bf5d7",
+    "contractCommit": "79a11d78a0c56e7d429babe8b1fc82e2b22bf5d7",
+    "criteriaJsonSha256": "54f5b73bb84791d62fc35a844be6c7559fd24ca422378a0ed0b30cc2bc186cc3",
+    "failed": 1,
+    "failedIds": [
+      "C4"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C4"
+      ],
+      "mustPass": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C4",
+          "ok": true,
+          "distance": 7,
+          "total": 81,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/red-evidence.mjs c3",
+      "exitCode": 0,
+      "durationMs": 142,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/checks/red-evidence.mjs c4",
+      "exitCode": 0,
+      "durationMs": 166,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node spec/checks/red-evidence.mjs c1",
+      "exitCode": 0,
+      "durationMs": 139,
+      "passed": true
+    },
+    {
+      "id": "C4",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 2811,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-12-03T12:19:51.875Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-03T12:20:10.295Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "79a11d78a0c56e7d429babe8b1fc82e2b22bf5d7",
+    "taskFileSha256": "d2b9c5da3c0f02fe1fa5a88323c8a6941eef20623b8b12546b38133a1b02f3ec",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "79a11d78a0c56e7d429babe8b1fc82e2b22bf5d7",
+    "to": "5ad7f6e88d7631d62e9cb63f3eab4c9915715ef4",
+    "foreignCommits": 0,
+    "paths": [
+      "docs/tasks/0248/engine-shadow.json",
+      "docs/tasks/0249/criteria.lock"
+    ]
+  },
+  "decisions": {
+    "count": 1,
+    "digest": "9dfbb3d43debe1cf3ce0d90a3eba3e9953316cb0de0dc7e97ad2c308dd3857bb",
+    "assumed": [],
+    "confirmed": 1
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0249: подтверждённый noRed зачитывается как достижение гейта red",
+  "worktree": {
+    "headBefore": "5ad7f6e88d7631d62e9cb63f3eab4c9915715ef4",
+    "head": "5ad7f6e88d7631d62e9cb63f3eab4c9915715ef4",
+    "trackedChanges": 0,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "YixmCglHdcS9CaAm1joPv8EEeBBUDB2mTerreCKCPsNfXo96SHN1yZfBLge/8QSxyT2injQmuvfzZhDZE2Z2Cw=="
+}
