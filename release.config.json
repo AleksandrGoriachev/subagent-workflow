@@ -1,12 +1,12 @@
 {
   "project": "subagent-workflow",
-  "version": "2.8.17",
+  "version": "2.8.18",
   "panelVersion": "0.9.41",
-  "releaseName": "2.8.17 — подтверждённый noRed зачитывается тенью движка",
+  "releaseName": "2.8.18 — пара с structure 1.0.93: §10 в наборе и мягкий выход приёмки",
   "packageRoot": "subagent-workflow-v2",
-  "task": "docs/tasks/0250",
-  "releaseCommand": "node tools/release.mjs release 2.8.17",
-  "preflightCommand": "node tools/release.mjs preflight 2.8.17",
+  "task": "docs/tasks/0252",
+  "releaseCommand": "node tools/release.mjs release 2.8.18",
+  "preflightCommand": "node tools/release.mjs preflight 2.8.18",
   "versionCheckCommand": "node tools/check-version.mjs",
   "versionFiles": [
     "VERSION",
@@ -41,7 +41,7 @@
   ],
   "failurePolicy": "stop-and-rollback-draft",
   "acceptance": {
-    "task": "docs/tasks/0250",
+    "task": "docs/tasks/0252",
     "rule": "приёмка следует за candidate-коммитом выпуска: вердикт подписывает отдельная сессия приёмщика"
   }
 }
