@@ -1,0 +1,81 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.17",
+  "task": "0251",
+  "createdAt": "2026-12-03T15:30:08.289Z",
+  "base": "HEAD",
+  "baseSha": "847c075679b52784c15be0575c14656fd2b5d61a",
+  "headSha": "847c075679b52784c15be0575c14656fd2b5d61a",
+  "contractCommit": "847c075679b52784c15be0575c14656fd2b5d61a",
+  "criteriaSha256": "4ccf4aa5730066058e8f752a635e92ab5718a3177a425203b6fac0a0895bd072",
+  "criteriaJsonSha256": "38f7c37337c02df6150c759f4ac86717331f22d1df8cd706cff8109e4580de21",
+  "dirtyPaths": [
+    "docs/tasks/0251/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/acceptance-p0.mjs --force-failure",
+      "exitCode": 1,
+      "durationMs": 1199,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "d150594c7af39bc80a3a308d55f0fba1f64000310837ca9c8bf8e87e4c1fb415",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "ACCEPTANCE P0 FAIL: принудительный сбой фикстуры (проверка мягкого выхода): task 0001: контракт\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node spec/checks/acceptance-p0.mjs",
+      "exitCode": 0,
+      "durationMs": 10061,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "62329c2e9f357b0f14a6ae8d62daa2e9c97da4a5c5f3244fc92ba508a43841fc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS A: повторная приёмка подписывается\nPASS A: кандидат не наследует acceptance.json из HEAD\nPASS A: запись принята проверкой\nPASS A: подсказка печатает путь развёрнутой копии\nPASS B: обход без --note отклоняется\nPASS B: критерии не запускались (verify.json не создан)\n\nACCEPTANCE P0 OK\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 2,
+  "failed": 0,
+  "failedIds": [],
+  "allGreen": true,
+  "redProven": true,
+  "redKind": "noRed",
+  "noRed": {
+    "reason": "правка в самой проверке (spec/checks/acceptance-p0.mjs): критерий C1 проверяет новый мягкий выход, и до правки флаг --force-failure просто игнорировался (exit 0) — красный зафиксирован в docs/tasks/0251/red-before.md. Красный «до» тем же критерием не доказывается, потому что исправляемый файл — сам критерий."
+  },
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [],
+    "mustPass": [
+      "C1",
+      "C2"
+    ],
+    "noRed": {
+      "reason": "правка в самой проверке (spec/checks/acceptance-p0.mjs): критерий C1 проверяет новый мягкий выход, и до правки флаг --force-failure просто игнорировался (exit 0) — красный зафиксирован в docs/tasks/0251/red-before.md. Красный «до» тем же критерием не доказывается, потому что исправляемый файл — сам критерий."
+    },
+    "checkDefects": [],
+    "reasonChecks": [],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log",
+  "redTree": {
+    "mode": "contract-worktree",
+    "commit": "847c075679b52784c15be0575c14656fd2b5d61a",
+    "worktree": "/tmp/wf-red-contract-1311123-1796311795883"
+  }
+}
