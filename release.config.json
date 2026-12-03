@@ -1,12 +1,12 @@
 {
   "project": "subagent-workflow",
-  "version": "2.8.16",
+  "version": "2.8.17",
   "panelVersion": "0.9.41",
-  "releaseName": "2.8.16 — распознавание рецепта «оформляйте» в наборе приёмки",
+  "releaseName": "2.8.17 — подтверждённый noRed зачитывается тенью движка",
   "packageRoot": "subagent-workflow-v2",
-  "task": "docs/tasks/0247",
-  "releaseCommand": "node tools/release.mjs release 2.8.16",
-  "preflightCommand": "node tools/release.mjs preflight 2.8.16",
+  "task": "docs/tasks/0250",
+  "releaseCommand": "node tools/release.mjs release 2.8.17",
+  "preflightCommand": "node tools/release.mjs preflight 2.8.17",
   "versionCheckCommand": "node tools/check-version.mjs",
   "versionFiles": [
     "VERSION",
@@ -41,7 +41,7 @@
   ],
   "failurePolicy": "stop-and-rollback-draft",
   "acceptance": {
-    "task": "docs/tasks/0247",
+    "task": "docs/tasks/0250",
     "rule": "приёмка следует за candidate-коммитом выпуска: вердикт подписывает отдельная сессия приёмщика"
   }
 }
