@@ -78,10 +78,25 @@ function addLowTask(repo, id) {
   ] }, null, 2) + '\n');
 }
 
+/*
+ * 0251: мягкий выход. Раньше сбой фикстуры (например, отказ guard на коммите)
+ * выходил uncaught-исключением: стек вместо строки FAIL, и по логу непонятно,
+ * что проверять. Теперь сбой печатает ACCEPTANCE P0 FAIL с причиной и выходит 1.
+ * --force-failure проверяет этот путь: фикстура падает на первом коммите.
+ */
+const FORCE_FAILURE = process.argv.includes('--force-failure');
+
 function commit(repo, message) {
+  if (FORCE_FAILURE) {
+    console.log('ACCEPTANCE P0 FAIL: принудительный сбой фикстуры (проверка мягкого выхода): ' + message);
+    process.exit(1);
+  }
   git(repo, ['add', '-A']);
   const c = git(repo, ['commit', '-q', '-m', message]);
-  if (c.code !== 0) throw new Error('commit: ' + c.out);
+  if (c.code !== 0) {
+    console.log('ACCEPTANCE P0 FAIL: фикстура не закоммичена (' + message + '): ' + String(c.out || '').trim().slice(0, 300));
+    process.exit(1);
+  }
 }
 
 const ACCEPT_ARGS = (keys) => ['--task', 'docs/tasks/0001', '--acceptor', 'judge', '--key', path.join(keys, 'agent-judge.key.pem'), '--key-id', 'agent-judge'];

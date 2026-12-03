@@ -1,0 +1,52 @@
+{
+  "task": "0251",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [],
+    "mustPass": [
+      "C1",
+      "C2"
+    ],
+    "noRed": {
+      "reason": "правка в самой проверке (spec/checks/acceptance-p0.mjs): критерий C1 проверяет новый мягкий выход, и до правки флаг --force-failure просто игнорировался (exit 0) — красный зафиксирован в docs/tasks/0251/red-before.md. Красный «до» тем же критерием не доказывается, потому что исправляемый файл — сам критерий."
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "Сбой фикстуры печатает FAIL, а не стек",
+      "command": "node spec/checks/acceptance-p0.mjs --force-failure",
+      "cwd": ".",
+      "covers": [
+        "spec/checks/acceptance-p0.mjs"
+      ],
+      "timeoutMs": 300000,
+      "tags": [
+        "fast",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 1,
+        "stdoutContains": "ACCEPTANCE P0 FAIL"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "Проверка P0 приёмки зелёная",
+      "command": "node spec/checks/acceptance-p0.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/checks/acceptance-p0.mjs"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "ACCEPTANCE P0 OK"
+      }
+    }
+  ]
+}
