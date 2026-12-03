@@ -1,0 +1,164 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0251",
+  "title": "acceptance-p0: сбой фикстуры печатает FAIL с причиной, а не стек",
+  "risk": "low",
+  "taskFileSha256": "5b54633ed415b75eacf7d75848ca6c38d798abb7ba84c05e08c1e96a32226780",
+  "criteriaSha256": "4ccf4aa5730066058e8f752a635e92ab5718a3177a425203b6fac0a0895bd072",
+  "criteriaJsonSha256": "38f7c37337c02df6150c759f4ac86717331f22d1df8cd706cff8109e4580de21",
+  "contractCommit": "847c075679b52784c15be0575c14656fd2b5d61a",
+  "baseCommit": "847c075679b52784c15be0575c14656fd2b5d61a",
+  "candidateCommit": "8878473100839425dfd173710fab50b3fb986e08",
+  "tree": "fa5317c3818d0cb405d11f3cd3c7614a583d2cf6",
+  "worktreeDigest": "9df6d6e628a6e0340edb265481acc894c10c7f8f8ea904acc99bde00c753fd2c",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "5769986b-ab3f-4a1f-a259-b5c29e1576f6",
+    "model": "glm-5.3-flash",
+    "modelSource": "launch-record",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "2dcc877375318456c58ec6ee2d401042",
+    "runKind": "accept",
+    "startedAt": "2026-12-03T15:30:42.354Z",
+    "finishedAt": "2026-12-03T15:30:50.273Z",
+    "durationMs": 7920,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "b12870bb33ecc27f55e98b1dffff639749992680303eb60667ebec2046805070",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "noRed",
+    "noRed": {
+      "reason": "правка в самой проверке (spec/checks/acceptance-p0.mjs): критерий C1 проверяет новый мягкий выход, и до правки флаг --force-failure просто игнорировался (exit 0) — красный зафиксирован в docs/tasks/0251/red-before.md. Красный «до» тем же критерием не доказывается, потому что исправляемый файл — сам критерий."
+    },
+    "baseSha": "847c075679b52784c15be0575c14656fd2b5d61a",
+    "contractCommit": "847c075679b52784c15be0575c14656fd2b5d61a",
+    "criteriaJsonSha256": "38f7c37337c02df6150c759f4ac86717331f22d1df8cd706cff8109e4580de21",
+    "failed": 0,
+    "failedIds": [],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [],
+      "mustPass": [
+        "C1",
+        "C2"
+      ],
+      "noRed": {
+        "reason": "правка в самой проверке (spec/checks/acceptance-p0.mjs): критерий C1 проверяет новый мягкий выход, и до правки флаг --force-failure просто игнорировался (exit 0) — красный зафиксирован в docs/tasks/0251/red-before.md. Красный «до» тем же критерием не доказывается, потому что исправляемый файл — сам критерий."
+      },
+      "checkDefects": [],
+      "reasonChecks": [],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/acceptance-p0.mjs --force-failure",
+      "exitCode": 1,
+      "durationMs": 391,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/checks/acceptance-p0.mjs",
+      "exitCode": 0,
+      "durationMs": 6368,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-12-03T15:30:22.296Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-03T15:30:50.511Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "847c075679b52784c15be0575c14656fd2b5d61a",
+    "taskFileSha256": "5b54633ed415b75eacf7d75848ca6c38d798abb7ba84c05e08c1e96a32226780",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "847c075679b52784c15be0575c14656fd2b5d61a",
+    "to": "2a9196ac24d3cd54746413c98e55cd9f7a0309d4",
+    "foreignCommits": 0,
+    "paths": [
+      "docs/tasks/0251/criteria.lock"
+    ]
+  },
+  "decisions": {
+    "count": 1,
+    "digest": "328d85f75007010a041ee06feb7d91ecdc02abaa270fab9a7e4e296d7aad074f",
+    "assumed": [],
+    "confirmed": 1
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0251: сбой фикстуры печатает FAIL с причиной, без стека",
+  "worktree": {
+    "headBefore": "2a9196ac24d3cd54746413c98e55cd9f7a0309d4",
+    "head": "2a9196ac24d3cd54746413c98e55cd9f7a0309d4",
+    "trackedChanges": 0,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "q6Ch8ATD1XIIfTHLe7T07WfrV3hue723FSaTXmKiIj4Zr3g2hj41YpxjPABfiM2XFyKh6ongn8TgNp/nR+lgBA=="
+}
