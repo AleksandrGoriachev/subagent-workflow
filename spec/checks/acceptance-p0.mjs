@@ -67,7 +67,7 @@ function addLowTask(repo, id) {
     issuedBy: { kind: 'agent', session: 'issuer-session', model: 'model-x' },
     base: 'HEAD', criteria: 'criteria.json',
     allowedPaths: ['docs/tasks/' + id + '/**'],
-    protectedPaths: ['docs/tasks/' + id + '/task.md', 'docs/tasks/' + id + '/criteria.json'],
+    protectedPaths: ['.gitignore', 'docs/tasks/' + id + '/task.md', 'docs/tasks/' + id + '/criteria.json'],
     redAllowDirty: ['docs/tasks/' + id + '/**'],
     hashExclude: [], decisions: [],
   };

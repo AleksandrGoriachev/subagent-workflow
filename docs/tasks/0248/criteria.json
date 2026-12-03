@@ -1,0 +1,52 @@
+{
+  "task": "0248",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [],
+    "mustPass": [
+      "C1",
+      "C2"
+    ],
+    "noRed": {
+      "reason": "правка в самой проверке (spec/checks/acceptance-p0.mjs): критерий C1 и есть исправляемая проверка, поэтому красный «до» тем же критерием не доказывается. Падение до правки зафиксировано в docs/tasks/0248/red-before.log (exit 1, uncaught: commit: task-guard: коммит отклонён — не покрыт: .gitignore). Независимая часть — C2 (selftest пакета)."
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "Проверка P0 приёмки зелёная",
+      "command": "node spec/checks/acceptance-p0.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/checks/acceptance-p0.mjs"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow",
+        "negative"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "ACCEPTANCE P0 OK"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "selftest пакета",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/SPEC.md"
+      ],
+      "timeoutMs": 900000,
+      "tags": [
+        "slow"
+      ],
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      }
+    }
+  ]
+}
