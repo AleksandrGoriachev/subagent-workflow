@@ -1,0 +1,241 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0250",
+  "title": "Выпуск 2.8.17: подтверждённый noRed зачитывается тенью движка",
+  "risk": "medium",
+  "taskFileSha256": "fc04b002e8cd502732e4d7aad8233e6e7eefcebb3fbe75062e88dc430222ac4b",
+  "criteriaSha256": "66d3c6014b86edd7013d365cd94334638858f9e586ec6bbfa4a42a6628390227",
+  "criteriaJsonSha256": "0055bda1e78b0c8d73227233eb0ba432bfc8d3816db0df515db12f3bfb6e0d7d",
+  "contractCommit": "949dc1c275e1edb139e390760f8dcb0762f9cbae",
+  "baseCommit": "949dc1c275e1edb139e390760f8dcb0762f9cbae",
+  "candidateCommit": "a3f1e8206faad18ab53a864ac867f909521a5c60",
+  "tree": "775ecbf9d2613c412a850c3f606743964b3127c8",
+  "worktreeDigest": "4d30a3f93a3736fb3092b77505d54146c08ffe9abefac2397be8aa7b6b63c094",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "eee0da40-ec6a-40b6-9e8e-dcabe029b54e",
+    "model": "glm-5.3-flash",
+    "modelSource": "launch-record",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "e19c4fc18f6a946e0ab46d90524f62b5",
+    "runKind": "accept",
+    "startedAt": "2026-12-03T12:21:38.819Z",
+    "finishedAt": "2026-12-03T12:21:42.505Z",
+    "durationMs": 3686,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "965c7bd350b3811c7102ebf26b8395529eaaa45b5879144931627fb526391d62",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "949dc1c275e1edb139e390760f8dcb0762f9cbae",
+    "contractCommit": "949dc1c275e1edb139e390760f8dcb0762f9cbae",
+    "criteriaJsonSha256": "0055bda1e78b0c8d73227233eb0ba432bfc8d3816db0df515db12f3bfb6e0d7d",
+    "failed": 4,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C3",
+      "C6"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C3",
+        "C6"
+      ],
+      "mustPass": [
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 10,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 11,
+          "window": 25
+        },
+        {
+          "id": "C6",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const p=require('./package.json');const pl=require('./plugin/package.json');import('./plugin/lib/compat.js').then(m=>{process.stdout.write([v,p.version,pl.version,p.dshPanelVersion,m.PLUGIN_VERSION].join('|'))})\"",
+      "exitCode": 0,
+      "durationMs": 35,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 84,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node tools/release.mjs preflight 2.8.17",
+      "exitCode": 0,
+      "durationMs": 1108,
+      "passed": true
+    },
+    {
+      "id": "C4",
+      "command": "node tools/check-tests.mjs",
+      "exitCode": 0,
+      "durationMs": 3005,
+      "passed": true
+    },
+    {
+      "id": "C5",
+      "command": "node tools/release.mjs preflight 2.8.999",
+      "exitCode": 1,
+      "durationMs": 1097,
+      "passed": true
+    },
+    {
+      "id": "C6",
+      "command": "node -e \"const c=require('./release.config.json');process.stdout.write([c.version,c.task].join('|'))\"",
+      "exitCode": 0,
+      "durationMs": 54,
+      "passed": true
+    },
+    {
+      "id": "C7",
+      "command": "node spec/checks/shell-write-gate.mjs --selftest",
+      "exitCode": 0,
+      "durationMs": 69,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-12-03T12:21:29.981Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-03T12:21:42.631Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "949dc1c275e1edb139e390760f8dcb0762f9cbae",
+    "taskFileSha256": "fc04b002e8cd502732e4d7aad8233e6e7eefcebb3fbe75062e88dc430222ac4b",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "949dc1c275e1edb139e390760f8dcb0762f9cbae",
+    "to": "b6c9166d8b6831e22b91adee75e6639271fb509a",
+    "foreignCommits": 0,
+    "paths": [
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "docs/tasks/0250/criteria.lock",
+      "package.json",
+      "release.config.json",
+      "spec/SPEC.md"
+    ]
+  },
+  "decisions": {
+    "count": 1,
+    "digest": "c04791f6772a09bf271f17162383c9e640d60ba3ecdfa558e61f513b688706be",
+    "assumed": [],
+    "confirmed": 1
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0250: выпуск 2.8.17 — подтверждённый noRed зачитывается тенью",
+  "worktree": {
+    "headBefore": "b6c9166d8b6831e22b91adee75e6639271fb509a",
+    "head": "b6c9166d8b6831e22b91adee75e6639271fb509a",
+    "trackedChanges": 0,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "9R3OHtCX5DUEG3TmaEJdTm044z4AvsCcZpEvAwJhbYwjM6yTqXchrDjOA2knfV6ns12rkEwt4xMykZ6L1HscAA=="
+}
