@@ -1,0 +1,164 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0248",
+  "title": "Проверка P0 приёмки: фикстура покрывает .gitignore от init",
+  "risk": "low",
+  "taskFileSha256": "ae5777e848b7992b495f93efa7bd7313205c3bb0d136893d664ecbf6fdebe164",
+  "criteriaSha256": "b3c90698135eb2665408285245f71182237bf3e52e35fd45efe8ef8ee2e59b0d",
+  "criteriaJsonSha256": "edb8c34547cf610ac6cc76bb1a5d3130e21b78ba00e5d47766183528bb594045",
+  "contractCommit": "5747986dd1a8b6dc1b2974d698c54b0097ddda94",
+  "baseCommit": "5747986dd1a8b6dc1b2974d698c54b0097ddda94",
+  "candidateCommit": "88a29877bbf8d5e6fb1afca4b523ec4027543159",
+  "tree": "a379784d92cc97fc3e3a52c831dd385ed6966a41",
+  "worktreeDigest": "bcb5d069d76e90c51c0d66dd6cf91908379b2d205f8507c5fd239f06b912adb8",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-lead",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "fb9fe277-318e-4348-8638-0b70b6a0e244",
+    "model": "glm-5.3-flash",
+    "modelSource": "launch-record",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "0498b8725d0e9b76ef4d91d6209e4e3b",
+    "runKind": "accept",
+    "startedAt": "2026-12-03T12:03:05.984Z",
+    "finishedAt": "2026-12-03T12:03:10.038Z",
+    "durationMs": 4055,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "b8da0bdb13e42cde9eb0f250047de163a12a8f7daf4c16b0c37aa2bd600869fe",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "noRed",
+    "noRed": {
+      "reason": "правка в самой проверке (spec/checks/acceptance-p0.mjs): критерий C1 и есть исправляемая проверка, поэтому красный «до» тем же критерием не доказывается. Падение до правки зафиксировано в docs/tasks/0248/red-before.log (exit 1, uncaught: commit: task-guard: коммит отклонён — не покрыт: .gitignore). Независимая часть — C2 (selftest пакета)."
+    },
+    "baseSha": "5747986dd1a8b6dc1b2974d698c54b0097ddda94",
+    "contractCommit": "5747986dd1a8b6dc1b2974d698c54b0097ddda94",
+    "criteriaJsonSha256": "edb8c34547cf610ac6cc76bb1a5d3130e21b78ba00e5d47766183528bb594045",
+    "failed": 0,
+    "failedIds": [],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [],
+      "mustPass": [
+        "C1",
+        "C2"
+      ],
+      "noRed": {
+        "reason": "правка в самой проверке (spec/checks/acceptance-p0.mjs): критерий C1 и есть исправляемая проверка, поэтому красный «до» тем же критерием не доказывается. Падение до правки зафиксировано в docs/tasks/0248/red-before.log (exit 1, uncaught: commit: task-guard: коммит отклонён — не покрыт: .gitignore). Независимая часть — C2 (selftest пакета)."
+      },
+      "checkDefects": [],
+      "reasonChecks": [],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/acceptance-p0.mjs",
+      "exitCode": 0,
+      "durationMs": 2664,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 3393,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:coordinator",
+    "at": "2026-12-03T12:02:58.165Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-03T12:03:10.138Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "5747986dd1a8b6dc1b2974d698c54b0097ddda94",
+    "taskFileSha256": "ae5777e848b7992b495f93efa7bd7313205c3bb0d136893d664ecbf6fdebe164",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "5747986dd1a8b6dc1b2974d698c54b0097ddda94",
+    "to": "2545cef576294b079a48efe83acc069f9fbdd3f2",
+    "foreignCommits": 0,
+    "paths": [
+      "docs/tasks/0248/criteria.lock"
+    ]
+  },
+  "decisions": {
+    "count": 1,
+    "digest": "cfc7fae9f6c0d29d7e3755f623608d9c6841b5588eaaf795ef3966c9c6ef46ab",
+    "assumed": [],
+    "confirmed": 1
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "0248: фикстура acceptance-p0 покрывает .gitignore от init",
+  "worktree": {
+    "headBefore": "2545cef576294b079a48efe83acc069f9fbdd3f2",
+    "head": "2545cef576294b079a48efe83acc069f9fbdd3f2",
+    "trackedChanges": 0,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "cjSdbEDqNOVajzjBHP0UUcsXgTOtJaR0tIRh6YQbPYCkzBTziNrGqDYcNdiU7pf9GXLgAAdgW0ImChulbBWrCQ=="
+}
