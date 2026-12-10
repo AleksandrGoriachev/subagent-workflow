@@ -1,0 +1,52 @@
+{
+  "task": "0256",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1",
+      "C2"
+    ],
+    "mustPass": [],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "version mismatch",
+      "C2": "нет раздела 2.8.19"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "VERSION и package.json — 2.8.19",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const p=JSON.parse(fs.readFileSync('package.json','utf8')).version;if(v!=='2.8.19'||p!=='2.8.19'){console.error('version mismatch',v,p);process.exit(1)}\"",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "CHANGELOG содержит раздел 2.8.19",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');if(!/^## 2\\.8\\.19/m.test(t)){console.error('нет раздела 2.8.19');process.exit(1)}\"",
+      "cwd": ".",
+      "covers": [
+        "CHANGELOG.md"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "fast"
+      ]
+    }
+  ]
+}
