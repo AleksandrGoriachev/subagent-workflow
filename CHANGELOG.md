@@ -1,5 +1,17 @@
 # Изменения
 
+## 2.8.19 — 2026-12-10 — фикс гейта дрейфа и теста журнала (0255)
+
+- **`headDrift` не прощает загрязнение без `meta.id` (0255).** `ownFinalizationCommits` при пустом
+  `taskId` возвращал `{ own: [], foreign: [] }`, и чужая правка каталога задания (`docs/tasks/NNNN/…`)
+  проходила как `ok: true`; теперь без `id` все коммиты после контракта считаются чужими — безопасный
+  отказ, а не молчаливое прощение.
+- **Тест журнала не лезет в `/docs` (0255).** `plugin/test/journal-integrity.test.mjs` c4 строил
+  «репозиторий» как `dirname(dirname(dirname(file)))` от временного журнала → `/docs/tasks/0001` и
+  `EACCES` на не-root; теперь каталог `mkdtemp` (`dirname(file)`), как и задумано.
+- **Проверка.** `node --test plugin/test/head-drift.test.mjs plugin/test/journal-integrity.test.mjs` —
+  12/12; полный `node tools/test.mjs` (57 файлов) — exit 0; приёмка 0255 — независимая сессия судьи.
+
 ## 2.8.18 — 2026-12-03 (панель 0.9.41) — пара с structure 1.0.93
 
 - **§10 набора приёмки (запрос structure, 0480).** Добавлены M6 (`cd lib && node -e
