@@ -61,7 +61,7 @@ test('c4: журнал без prev — история', () => {
   const result = verifyChain(file);
   assert.equal(result.ok, true);
   assert.equal(result.legacy, true);
-  const dir = path.dirname(path.dirname(path.dirname(file)));
+  const dir = path.dirname(file);
   fs.mkdirSync(path.join(dir, 'docs', 'tasks', '0001'), { recursive: true });
   fs.copyFileSync(file, path.join(dir, 'docs', 'tasks', '0001', 'gates.jsonl'));
   const repo = checkJournals(dir);

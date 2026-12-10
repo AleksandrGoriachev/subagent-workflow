@@ -254,7 +254,17 @@ export function diffPaths(repo, base) {
  */
 function ownFinalizationCommits(repo, contractCommit, head, taskId) {
   const id = String(taskId || '');
-  if (id === '') return { own: [], foreign: [] };
+  /*
+   * Если id не передан, отличить свои финализационные коммиты от чужих нельзя.
+   * Безопасный выбор — считать все коммиты после контракта чужими: тогда
+   * посторонняя правка каталога задания блокируется, а не прощается молча
+   * (обратное поведение — «список пуст, значит всё своё» — скрывало загрязнение).
+   */
+  if (id === '') {
+    const all = git(repo, ['rev-list', '--reverse', contractCommit + '..' + head]);
+    const shas = all.exitCode === 0 ? String(all.stdout || '').split(/\r?\n/u).filter(Boolean) : [];
+    return { own: [], foreign: shas };
+  }
   const prefix = 'task ' + id + ':';
   const own = [];
   const foreign = [];

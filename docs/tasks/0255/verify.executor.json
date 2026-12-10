@@ -1,0 +1,136 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": null,
+  "runKind": "self",
+  "task": "0255",
+  "createdAt": "2026-12-10T10:02:47.243Z",
+  "headSha": "39cd704e36e080e74f8dd918c731af5abd7d9d2b",
+  "vcs": "git",
+  "contractCommit": "39cd704e36e080e74f8dd918c731af5abd7d9d2b",
+  "criteriaSha256": "480e36d5b6507c2ef5348faba27a73bca50e5bdd6a01481df24d30164f223c08",
+  "criteriaJsonSha256": "0043faeba5ca4474591dce79c8cd84312dd63b0c59313324ddd8108acaff6c7a",
+  "taskFileSha256": "0f8aba645f4125b7152a346537f668ceb27837722a930d6944b81584130b13c8",
+  "changedPaths": [
+    "docs/tasks/0255/criteria.lock",
+    "docs/tasks/0255/gates.jsonl",
+    "docs/tasks/0255/gates.jsonl.tip",
+    "docs/tasks/0255/red.json",
+    "plugin/test/journal-integrity.test.mjs",
+    "spec/scripts/lib/common/git-status.mjs"
+  ],
+  "coverage": {
+    "declared": 2,
+    "covered": [
+      {
+        "path": "plugin/test/journal-integrity.test.mjs",
+        "criterion": "C2"
+      },
+      {
+        "path": "spec/scripts/lib/common/git-status.mjs",
+        "criterion": "C1"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node --test plugin/test/head-drift.test.mjs",
+      "exitCode": 0,
+      "durationMs": 592,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "ef5b356a4e59bb35c4d0fbf1030f1191087b4d8001daacf472156bf88716eaee",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "✔ headDrift: без сдвига — drift=false (223.085987ms)\n✔ headDrift: чужой коммит вне путей задания — допускается (63.17245ms)\n✔ headDrift: чужой коммит задел allowedPaths — допускается (код не коммитит исполнитель) (65.778692ms)\n✔ headDrift: чужой коммит задел каталог задания — отказ (61.404573ms)\n✔ headDrift: contractCommit не предок HEAD — отказ (32.824205ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 544.88955\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node --test plugin/test/journal-integrity.test.mjs",
+      "exitCode": 0,
+      "durationMs": 164,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "126d5c621aef397edadbdef89a5c8289174e09d914b128809ba7df85a9cdc5e7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "✔ c1: новые записи образуют цепочку (6.166733ms)\n✔ c2: удаление строки ломает цепочку (3.214059ms)\n✔ c3: правка вердикта ломает цепочку (1.099343ms)\n✔ c4: журнал без prev — история (1.941725ms)\n✔ c5: метка обхода не действует на защищённые пути (2.572558ms)\n✔ c6: метка обхода на документации допустима (0.22061ms)\n✔ c7: guard отвергает метку обхода на защищённых путях (0.789154ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 119.099163\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 2,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "39cd704e36e080e74f8dd918c731af5abd7d9d2b",
+    "contractCommit": "39cd704e36e080e74f8dd918c731af5abd7d9d2b",
+    "criteriaJsonSha256": "0043faeba5ca4474591dce79c8cd84312dd63b0c59313324ddd8108acaff6c7a",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C2"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2"
+      ],
+      "mustPass": [],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 15,
+          "total": 50,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 3,
+          "total": 32,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "39cd704e36e080e74f8dd918c731af5abd7d9d2b",
+  "headDrift": null,
+  "worktreeDigest": "652af8d566b5d913f71c6b3170cc619ae08a020d18841773e5a391b275fa39ce",
+  "log": "verify.log"
+}
