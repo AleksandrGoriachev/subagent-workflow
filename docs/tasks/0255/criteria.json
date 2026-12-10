@@ -1,0 +1,52 @@
+{
+  "task": "0255",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1",
+      "C2"
+    ],
+    "mustPass": [],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "AssertionError",
+      "C2": "EACCES"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "headDrift: без meta.id чужие коммиты считаются чужими (загрязнение каталога задания блокируется)",
+      "command": "node --test plugin/test/head-drift.test.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/lib/common/git-status.mjs"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "fast",
+        "negative"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "journal-integrity: c4 не пишет в /docs (каталог mkdtemp)",
+      "command": "node --test plugin/test/journal-integrity.test.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/test/journal-integrity.test.mjs"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "fast"
+      ]
+    }
+  ]
+}
