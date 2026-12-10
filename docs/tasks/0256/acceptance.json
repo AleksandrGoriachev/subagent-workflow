@@ -1,0 +1,171 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0256",
+  "title": "версии и текст выпуска 2.8.19",
+  "risk": "low",
+  "taskFileSha256": "699ca7753de96880fa77a34155a69ec5f672ee1b1e5ab54c0dcab8a25f24de8a",
+  "criteriaSha256": "489064a6fe73c9e93f5a01cf95c330280269c725248828a55f9f88bf7e8c7803",
+  "criteriaJsonSha256": "78860c91f214b345c1fdbe343017eecf7d21436553861661c76a0743223fc983",
+  "contractCommit": "a6abc3d5f8f9c3ee7ca8c66d038bbc528578c9cc",
+  "baseCommit": "a6abc3d5f8f9c3ee7ca8c66d038bbc528578c9cc",
+  "candidateCommit": "f926aca78b52d927aee7b4faaeaa2cff20a53252",
+  "tree": "8b591eb2d7b81208c765404980d3f1f1776e845a",
+  "worktreeDigest": "aa86a67a76890abdda94dfa35c36c4461666accf525e1874ec5822a7c64a0bc9",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "model": "deepseek-v4.1-flash"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "ab85f016-a4b0-4537-a3e5-a0d376e48349",
+    "model": "glm-5.3-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "subagent:judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "1cd09cc39ecc204823efebc89471b985",
+    "runKind": "accept",
+    "startedAt": "2026-12-10T11:13:23.063Z",
+    "finishedAt": "2026-12-10T11:13:23.695Z",
+    "durationMs": 632,
+    "host": "PC3348",
+    "node": "v24.22.0",
+    "verifySha256": "3eaefa903b0ef73054f9f0dfa16d77f5bd83a3cee355a0c82c2d6778f2581a3c",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "a6abc3d5f8f9c3ee7ca8c66d038bbc528578c9cc",
+    "contractCommit": "a6abc3d5f8f9c3ee7ca8c66d038bbc528578c9cc",
+    "criteriaJsonSha256": "78860c91f214b345c1fdbe343017eecf7d21436553861661c76a0743223fc983",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C2"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2"
+      ],
+      "mustPass": [],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const p=JSON.parse(fs.readFileSync('package.json','utf8')).version;if(v!=='2.8.19'||p!=='2.8.19'){console.error('version mismatch',v,p);process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 32,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');if(!/^## 2\\.8\\.19/m.test(t)){console.error('нет раздела 2.8.19');process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 41,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "session-72321a65-425b-4d4d-852c-9b1f34472f24",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:executor",
+    "at": "2026-12-10T11:13:11.888Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-10T11:13:23.838Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "a6abc3d5f8f9c3ee7ca8c66d038bbc528578c9cc",
+    "taskFileSha256": "699ca7753de96880fa77a34155a69ec5f672ee1b1e5ab54c0dcab8a25f24de8a",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 0,
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "assumed": [],
+    "confirmed": 0
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "worktree": {
+    "headBefore": "a6abc3d5f8f9c3ee7ca8c66d038bbc528578c9cc",
+    "head": "a6abc3d5f8f9c3ee7ca8c66d038bbc528578c9cc",
+    "trackedChanges": 3,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "6Ht0E5KwU2ZwXSjU/gRlhXja/8lCUyYoHYnvED2Ri1hkHU6AhoLu0Ltl3iucSOPl0GEV4mMk83SYlN4bSo7YDQ=="
+}
