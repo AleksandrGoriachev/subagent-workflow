@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "task": "0258",
+  "status": "superseded",
+  "reason": "дефект проверки C1 (check-run-tmp: os.tmpdir() читался после createRunTmp, сам себе противоречил) — переиздание 0259",
+  "by": "coordinator",
+  "at": "2026-12-17T04:27:17.326Z",
+  "successor": "0259",
+  "evidence": []
+}

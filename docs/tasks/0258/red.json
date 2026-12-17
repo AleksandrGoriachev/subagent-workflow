@@ -1,0 +1,122 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.19",
+  "task": "0258",
+  "createdAt": "2026-12-17T04:26:28.597Z",
+  "base": "HEAD",
+  "baseSha": "9dc8575ea6669a8dd8c241ed59eb5ba9e11c2463",
+  "headSha": "9dc8575ea6669a8dd8c241ed59eb5ba9e11c2463",
+  "contractCommit": "9dc8575ea6669a8dd8c241ed59eb5ba9e11c2463",
+  "criteriaSha256": "588f9a705b3702ae717996301ad4d74537bc39c6dde11c2660e84c35ba747e01",
+  "criteriaJsonSha256": "67a065ddc256d9073816d1b972afe3fa13be5e2c725f31e1b8f6b6d73ed3a5d3",
+  "dirtyPaths": [
+    "docs/tasks/0258/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0258/checks/check-run-tmp.mjs",
+      "exitCode": 1,
+      "durationMs": 27,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /RUN-TMP OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "c727580fdd24e951eb23f3eff158943ed5d3c90478fdbf00560e9f0b6986dd01",
+      "stdoutPreview": "",
+      "stderrPreview": "RUN-TMP НЕ НАЙДЕН: Cannot find module '/home/agoryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/spec/scripts/lib/common/run-tmp.mjs' imported from /home/agoryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/docs/tasks/0258/checks/check-run-tmp.mjs\n"
+    },
+    {
+      "id": "C2",
+      "command": "node docs/tasks/0258/checks/check-runners.mjs",
+      "exitCode": 1,
+      "durationMs": 31,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /RUNNERS OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "8506588ea048b5fa66ea442977af4805b1e68e6c85ce02c72fc26b629ff99cae",
+      "stdoutPreview": "",
+      "stderrPreview": "НЕТ createRunTmp: spec/scripts/task-verify.mjs\nНЕТ createRunTmp: spec/scripts/task-red.mjs\nНЕТ createRunTmp: spec/scripts/task-regress.mjs\n"
+    },
+    {
+      "id": "C3",
+      "command": "node docs/tasks/0258/checks/check-check-tests.mjs",
+      "exitCode": 1,
+      "durationMs": 30,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /CHECK-TESTS OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "831664938fd10cb7f5135dcda14907cf6f8596f5c71b578fd53464bfec5d150f",
+      "stdoutPreview": "",
+      "stderrPreview": "НЕТ createRunTmp: tools/check-tests.mjs\n"
+    }
+  ],
+  "executed": 3,
+  "failed": 3,
+  "failedIds": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "mustPass": [],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C2",
+        "ok": true,
+        "distance": 0,
+        "total": 3,
+        "window": 25
+      },
+      {
+        "id": "C3",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}
