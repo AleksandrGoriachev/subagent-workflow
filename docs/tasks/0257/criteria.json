@@ -1,0 +1,74 @@
+{
+  "task": "0257",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "mustPass": [],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "RUN-TMP НЕ НАЙДЕН",
+      "C2": "НЕТ createRunTmp",
+      "C3": "НЕТ createRunTmp"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "Поведение: run-tmp создаёт каталог прогона, TMPDIR/TEMP/TMP детям, cleanup убирает",
+      "command": "node docs/tasks/0257/checks/check-run-tmp.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/lib/common/run-tmp.mjs"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "RUN-TMP OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Проводка: task-verify, task-red, task-regress создают каталог прогона (createRunTmp)",
+      "command": "node docs/tasks/0257/checks/check-runners.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-verify.mjs",
+        "spec/scripts/task-red.mjs",
+        "spec/scripts/task-regress.mjs"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "RUNNERS OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Проводка: tools/check-tests.mjs создаёт каталог прогона (createRunTmp)",
+      "command": "node docs/tasks/0257/checks/check-check-tests.mjs",
+      "cwd": ".",
+      "covers": [
+        "tools/check-tests.mjs"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "CHECK-TESTS OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    }
+  ]
+}
