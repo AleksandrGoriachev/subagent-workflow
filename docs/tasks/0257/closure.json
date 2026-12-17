@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "task": "0257",
+  "status": "superseded",
+  "reason": "контракт после красного изменён (resultShape, негативный тег): нужна новая версия задания 0258",
+  "by": "coordinator",
+  "at": "2026-12-17T04:24:57.226Z",
+  "successor": "0258",
+  "evidence": []
+}
