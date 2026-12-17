@@ -35,6 +35,7 @@
   "hashExclude": [
     "artifacts/**"
   ],
+  "resultShape": { "artifact": "spec/scripts/lib/common/run-tmp.mjs", "format": "js", "criterion": "C1" },
   "decisions": [],
   "securityReview": false,
   "humanSignoff": false,

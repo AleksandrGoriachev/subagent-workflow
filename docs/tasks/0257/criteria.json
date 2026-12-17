@@ -50,7 +50,8 @@
         "stdoutRegex": "RUNNERS OK"
       },
       "tags": [
-        "fast"
+        "fast",
+        "negative"
       ]
     },
     {
