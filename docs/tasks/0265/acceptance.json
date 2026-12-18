@@ -1,0 +1,155 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0265",
+  "title": "Тест compat: engines.dsh 0.3.0",
+  "risk": "low",
+  "taskFileSha256": "c9beb5fd3cba1e5adf38a39341886ef1207c82ae32b79ba3ab408e293f27c43c",
+  "criteriaSha256": "e8193e47598e9d92deac62a9b632a0d3f779b6e7638f9678cea2407422c0d0e7",
+  "criteriaJsonSha256": "25e2eaae4e8a1f851ba0bf6a30c2016dbf7e3b314ddbba383a3e7dd01d65e088",
+  "contractCommit": "7db046f5e804d2d2c6aada3b4c22033af10feb53",
+  "baseCommit": "7db046f5e804d2d2c6aada3b4c22033af10feb53",
+  "candidateCommit": "32d48fd21a23da3f5801ea00885e4f0cd341f80c",
+  "tree": "fc8252c2cef634f0b8901c620da4f3032b2ce139",
+  "worktreeDigest": "7723c9cc2cb2d80b861e8764f66c40f1cb3ae93bf01a14f9c95f793e4b743903",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-95940d1f-f111-4d2c-b129-8d38c21f317d",
+    "model": "unknown"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "087d42fc-db2d-42a1-82de-74bc21747654",
+    "model": "unknown",
+    "modelSource": "unknown",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "5cfe1424d7258cc8f8f7df9f7aa55831",
+    "runKind": "accept",
+    "startedAt": "2026-12-18T14:11:50.717Z",
+    "finishedAt": "2026-12-18T14:11:53.631Z",
+    "durationMs": 2914,
+    "host": "PC3348",
+    "node": "v24.24.0",
+    "verifySha256": "f28889554d9a7c5b757cd46723293416dbbcc34ce395110b8e57258f5a2d5db3",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "7db046f5e804d2d2c6aada3b4c22033af10feb53",
+    "contractCommit": "7db046f5e804d2d2c6aada3b4c22033af10feb53",
+    "criteriaJsonSha256": "25e2eaae4e8a1f851ba0bf6a30c2016dbf7e3b314ddbba383a3e7dd01d65e088",
+    "failed": 1,
+    "failedIds": [
+      "C1"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1"
+      ],
+      "mustPass": [],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0265/checks/check-compat-test.mjs",
+      "exitCode": 0,
+      "durationMs": 174,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "f826c3d8-b13e-4949-8e95-ddb822865199",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:executor",
+    "at": "2026-12-18T14:11:25.979Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-18T14:11:53.762Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "7db046f5e804d2d2c6aada3b4c22033af10feb53",
+    "taskFileSha256": "c9beb5fd3cba1e5adf38a39341886ef1207c82ae32b79ba3ab408e293f27c43c",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 0,
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "assumed": [],
+    "confirmed": 0
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "worktree": {
+    "headBefore": "7db046f5e804d2d2c6aada3b4c22033af10feb53",
+    "head": "7db046f5e804d2d2c6aada3b4c22033af10feb53",
+    "trackedChanges": 1,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "4SzOJWCoGDuvuljcvu9zHGX6zuliL9V7Hgu9axooBw7P1g6vq4uzc3TSWLUIvlhqjz5SZuR2guobhj17n3hFAA=="
+}
