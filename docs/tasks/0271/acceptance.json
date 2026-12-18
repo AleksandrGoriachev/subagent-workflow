@@ -1,0 +1,180 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0271",
+  "title": "Версии и текст выпуска 2.8.25 (панель 0.9.44)",
+  "risk": "low",
+  "taskFileSha256": "76d8b540c2e690de2837155291bf9d295c874f222908cbdac3b31b3c19e29593",
+  "criteriaSha256": "6fd498dc2457f992829dbb90493ee68101c2e5b9826371eb0d1a594ac63f8dbb",
+  "criteriaJsonSha256": "c58e981905d9efc1c7dc5533c614d818727848fb0f3bc02d85ba29559f6b848c",
+  "contractCommit": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+  "baseCommit": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+  "candidateCommit": "a2b54ea25d5315ad88634cffa619811abaffbfe1",
+  "tree": "2552e292f828d3e3cef3475a1949e6707a219805",
+  "worktreeDigest": "6f88605f7192eef11930fd21e15a9a55b73aa34c01d877aaadf1e98509c70b77",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-95940d1f-f111-4d2c-b129-8d38c21f317d",
+    "model": "unknown"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "323c5e17-3605-4788-ae97-1026670f2a8f",
+    "model": "unknown",
+    "modelSource": "unknown",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "8017b59c6ea821af120632558dd80b6e",
+    "runKind": "accept",
+    "startedAt": "2026-12-18T21:10:51.470Z",
+    "finishedAt": "2026-12-18T21:10:52.397Z",
+    "durationMs": 928,
+    "host": "PC3348",
+    "node": "v24.24.0",
+    "verifySha256": "08e5d795359107db7118ce8f9140d8ee606c4f60faa621cd3e60e31de610c9ee",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+    "contractCommit": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+    "criteriaJsonSha256": "c58e981905d9efc1c7dc5533c614d818727848fb0f3bc02d85ba29559f6b848c",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C2"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2"
+      ],
+      "mustPass": [
+        "C3"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const r=JSON.parse(fs.readFileSync('package.json','utf8')).version;const p=JSON.parse(fs.readFileSync('plugin/package.json','utf8')).version;const c=fs.readFileSync('plugin/lib/compat.js','utf8');const m=c.match(/PLUGIN_VERSION = '([^']+)'/);if(v!=='2.8.25'||r!=='2.8.25'||p!=='0.9.44'||!m||m[1]!=='0.9.44'){console.error('version mismatch',v,r,p,m&&m[1]);process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 42,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');const m=t.match(/^## 2\\\\.8\\\\.25[^\\\\n]*/m);if(!m||!m[0].includes('0.9.44')){console.error('нет раздела 2.8.25 или в заголовке нет 0.9.44');process.exit(1)}if(!/0\\.9\\.44/.test(t.slice(m.index,m.index+1500))){console.error('нет 0.9.44 в разделе 2.8.25');process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 51,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node --test plugin/test/compat.test.mjs",
+      "exitCode": 0,
+      "durationMs": 195,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "c9ac482c-ea4a-4c62-b232-08b15f760f01",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:executor",
+    "at": "2026-12-18T21:09:53.582Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-18T21:10:52.582Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+    "taskFileSha256": "76d8b540c2e690de2837155291bf9d295c874f222908cbdac3b31b3c19e29593",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 0,
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "assumed": [],
+    "confirmed": 0
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "worktree": {
+    "headBefore": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+    "head": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+    "trackedChanges": 5,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "OG3mO49AedpZ1bC4g0ckn8i64MoY0aRmJ1BTSwWT8LlH9yryRy4RjkgwyWpuZWPFmgwfrtIm4KsyV/CugNxYAw=="
+}
