@@ -1,0 +1,111 @@
+{
+  "task": "0272",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "mustPass": [
+      "C4",
+      "C5"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "SETTINGS-HEADING FAIL",
+      "C2": "version mismatch",
+      "C3": "нет раздела 2.8.26"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "В группе настроек Workflow нет дублирующего внутреннего заголовка, контролы на месте",
+      "command": "node docs/tasks/0272/checks/check-settings-heading.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/client/99-tail.js",
+        "plugin/lib/client.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "SETTINGS-HEADING OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "VERSION/package.json — 2.8.26, plugin/package.json и PLUGIN_VERSION — 0.9.45",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const r=JSON.parse(fs.readFileSync('package.json','utf8')).version;const p=JSON.parse(fs.readFileSync('plugin/package.json','utf8')).version;const c=fs.readFileSync('plugin/lib/compat.js','utf8');const m=c.match(/PLUGIN_VERSION = '([^']+)'/);if(v!=='2.8.26'||r!=='2.8.26'||p!=='0.9.45'||!m||m[1]!=='0.9.45'){console.error('version mismatch',v,r,p,m&&m[1]);process.exit(1)}\"",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json",
+        "plugin/package.json",
+        "plugin/lib/compat.js"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "CHANGELOG содержит раздел 2.8.26 с панелью 0.9.45",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');const m=t.match(/^## 2\\\\.8\\\\.26[^\\\\n]*/m);if(!m||!m[0].includes('0.9.45')){console.error('нет раздела 2.8.26 или в заголовке нет 0.9.45');process.exit(1)}\"",
+      "cwd": ".",
+      "covers": [
+        "CHANGELOG.md"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Сборка client.js совпадает со склейкой фрагментов",
+      "command": "node plugin/tools/build-client.mjs --check",
+      "cwd": ".",
+      "covers": [
+        "plugin/lib/client.js",
+        "plugin/client/99-tail.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "Тесты настроек и совместимости зелёные",
+      "command": "node --test plugin/test/client.settings.test.mjs plugin/test/compat.test.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/test/client.settings.test.mjs",
+        "plugin/test/compat.test.mjs"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "fast"
+      ]
+    }
+  ]
+}
