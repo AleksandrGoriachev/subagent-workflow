@@ -1,0 +1,111 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": "7fac7692ec5f8936b5128a03241f3ef6",
+  "runKind": "accept",
+  "task": "0263",
+  "createdAt": "2026-12-18T14:01:23.065Z",
+  "headSha": "9d86673852a75c148b194f7d240284ce101b3ab5",
+  "vcs": "git",
+  "contractCommit": "9d86673852a75c148b194f7d240284ce101b3ab5",
+  "criteriaSha256": "76e973b750250d263fd3274ba76a019fa57e521cae1eea3b0c577a29c9b33123",
+  "criteriaJsonSha256": "fc01a90074e4e4f179777392986cd754845ec5fd61e36ee627e210f6f2adc1dd",
+  "taskFileSha256": "1c0f100277611c847c9d0e3eee143a8e1ba00a7194a9ab2fe26cf2bdf9427b12",
+  "changedPaths": [
+    "docs/tasks/0263/criteria.lock",
+    "docs/tasks/0263/executor-run.json",
+    "docs/tasks/0263/gates.jsonl",
+    "docs/tasks/0263/gates.jsonl.tip",
+    "docs/tasks/0263/red.json",
+    "docs/tasks/0263/verify.executor.json",
+    "docs/tasks/0263/verify.json",
+    "plugin/lib/compat.js"
+  ],
+  "coverage": {
+    "declared": 1,
+    "covered": [
+      {
+        "path": "plugin/lib/compat.js",
+        "criterion": "C1"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0263/checks/check-plugin-version.mjs",
+      "exitCode": 0,
+      "durationMs": 25,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "84ca342daf512b8a5c6b63e79980f33770d1f2245893f727a5e823eec9c52b68",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PLUGIN-VERSION OK: 0.9.42\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 1,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "9d86673852a75c148b194f7d240284ce101b3ab5",
+    "contractCommit": "9d86673852a75c148b194f7d240284ce101b3ab5",
+    "criteriaJsonSha256": "fc01a90074e4e4f179777392986cd754845ec5fd61e36ee627e210f6f2adc1dd",
+    "failed": 1,
+    "failedIds": [
+      "C1"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1"
+      ],
+      "mustPass": [],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "9d86673852a75c148b194f7d240284ce101b3ab5",
+  "headDrift": null,
+  "worktreeDigest": "6cccfa7a620efbe07712f52d1c612e6254e66ac7b794a902eb743847321b4be9",
+  "log": "verify.log"
+}

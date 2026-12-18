@@ -1,0 +1,70 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.21",
+  "task": "0263",
+  "createdAt": "2026-12-18T14:00:10.908Z",
+  "base": "HEAD",
+  "baseSha": "9d86673852a75c148b194f7d240284ce101b3ab5",
+  "headSha": "9d86673852a75c148b194f7d240284ce101b3ab5",
+  "contractCommit": "9d86673852a75c148b194f7d240284ce101b3ab5",
+  "criteriaSha256": "76e973b750250d263fd3274ba76a019fa57e521cae1eea3b0c577a29c9b33123",
+  "criteriaJsonSha256": "fc01a90074e4e4f179777392986cd754845ec5fd61e36ee627e210f6f2adc1dd",
+  "dirtyPaths": [
+    "docs/tasks/0263/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0263/checks/check-plugin-version.mjs",
+      "exitCode": 1,
+      "durationMs": 26,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /PLUGIN-VERSION OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "8309aa74151042cea346974195ed9bbdc91590ef06e349a5a7f168eedfe46e79",
+      "stdoutPreview": "",
+      "stderrPreview": "PLUGIN_VERSION не совпадает: compat=\"0.9.41\" package=\"0.9.42\"\n"
+    }
+  ],
+  "executed": 1,
+  "failed": 1,
+  "failedIds": [
+    "C1"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}
