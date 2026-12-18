@@ -1,0 +1,74 @@
+{
+  "task": "0261",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1",
+      "C2"
+    ],
+    "mustPass": [
+      "C3"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "атрибуция не call",
+      "C2": "engines"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "Поведение: exec.parent — объект {token}; корень вложенного вызова атрибутируется по parent.token",
+      "command": "node docs/tasks/0261/checks/check-parent-token.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/lib/wait-guard.js",
+        "plugin/test/wait-guard.test.mjs"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "PARENT-TOKEN OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Манифест: версия 0.9.42 и engines.dsh пускает 0.2.2-rc.5, 0.3.0-rc.3, 0.3.0-rc.4",
+      "command": "node docs/tasks/0261/checks/check-manifest.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/package.json"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "MANIFEST OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Негативный случай: engines.dsh не пускает 0.4.0",
+      "command": "node docs/tasks/0261/checks/check-negative-range.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/package.json"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "NEGATIVE OK"
+      },
+      "tags": [
+        "fast",
+        "negative"
+      ]
+    }
+  ]
+}
