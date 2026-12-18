@@ -15,6 +15,7 @@ import { policyOf, applyLevel } from './lib/policy.mjs';
 import { gateHasAccept } from './lib/accept/candidate.mjs';
 /* 0216: исполнительская запись — доказательство запуска, а не слово контракта. */
 import { executorRunFile, executorRunFromEnv } from './lib/executor-run.mjs';
+import { createRunTmp } from './lib/common/run-tmp.mjs';
 
 const NL = String.fromCharCode(10);
 const argv = parseArgv(process.argv.slice(2));
@@ -28,6 +29,7 @@ const taskDir = path.resolve(argv.task || argv._[0] || '.');
 const repo = path.resolve(argv.repo || repoRoot(taskDir));
 /* Ключ приёмщика не должен попадать в код задачи, который мы запускаем. */
 delete process.env.TASK_ACCEPT_KEY;
+const runTmp = createRunTmp('wf-task-verify-');
 
 function fail(message) { reportFatal('task-verify', message, { json: Boolean(argv.json) }); process.exit(1); }
 
@@ -169,7 +171,7 @@ try {
     process.exit(1);
   }
 
-  const env = { TASK_ID: String(meta.id), TASK_DIR: taskDir, REPO_ROOT: repo, TASK_RUN: 'verify', NO_COLOR: '1' };
+  const env = { ...runTmp.env, TASK_ID: String(meta.id), TASK_DIR: taskDir, REPO_ROOT: repo, TASK_RUN: 'verify', NO_COLOR: '1' };
   const log = [];
   const results = [];
   const logLine = (s) => { log.push(s); };

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { preflightMustPass } from './lib/preflight.mjs';
+import { createRunTmp } from './lib/common/run-tmp.mjs';
 import {
   parseArgv, readTask, verifyLock, repoRoot, git, dirtyPaths, matchesAny, relPosix,
   runCommand, runCriteria, evaluateExpectation, isManual, stableResults, truncate, writeJson, writeText,
@@ -23,6 +24,7 @@ const taskDir = path.resolve(argv.task || argv._[0] || '.');
 const repo = path.resolve(argv.repo || repoRoot(taskDir));
 /* Ключ приёмщика не должен попадать в код задачи, который мы запускаем. */
 delete process.env.TASK_ACCEPT_KEY;
+const runTmp = createRunTmp('wf-task-red-');
 
 function firstLines(text, max = 5) {
   const lines = String(text).replaceAll(String.fromCharCode(13), '').split(NL);
@@ -280,7 +282,7 @@ try {
     process.exit(1);
   }
 
-  const env = { TASK_ID: String(meta.id), TASK_DIR: taskDir, REPO_ROOT: repo, TASK_RUN: 'red', NO_COLOR: '1' };
+  const env = { ...runTmp.env, TASK_ID: String(meta.id), TASK_DIR: taskDir, REPO_ROOT: repo, TASK_RUN: 'red', NO_COLOR: '1' };
   const log = [];
   const results = [];
   const logLine = (s) => { log.push(s); };

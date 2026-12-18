@@ -29,6 +29,7 @@ import {
   classifyAcceptance, loadBaseline, baselineEntry, isExpired, baselineCandidates, shouldFail,
   parseAllowlist, allowlistCandidates, applyAllowlistToResults, analyzeAllowlist, ALLOWLIST_PROJECT_PATH,
 } from './lib/regress.mjs';
+import { createRunTmp } from './lib/common/run-tmp.mjs';
 
 const argv = parseArgv(process.argv.slice(2));
 if (argv.help) {
@@ -46,6 +47,7 @@ if (argv.help) {
 }
 
 const repo = path.resolve(argv.repo || process.cwd());
+const runTmp = createRunTmp('wf-task-regress-');
 const config = loadConfig(repo);
 const tasksRoot = path.resolve(repo, String(config.tasksDir || 'docs/tasks'));
 const timeoutMs = Number(argv.timeout || 300000);
@@ -222,7 +224,7 @@ async function regressTask(taskDir, allowlistForTask) {
   /* Легаси и недоверенные записи не исполняем: команды из них не доказаны ключом. */
   if (base.status === 'legacy' || base.status === 'untrusted' || base.status === 'error') return result;
 
-  const env = { TASK_ID: String(meta.id), TASK_DIR: taskDir, REPO_ROOT: repo, TASK_RUN: 'regress', NO_COLOR: '1' };
+  const env = { ...runTmp.env, TASK_ID: String(meta.id), TASK_DIR: taskDir, REPO_ROOT: repo, TASK_RUN: 'regress', NO_COLOR: '1' };
   const results = [];
 
   for (const cmd of criteria.setup) {

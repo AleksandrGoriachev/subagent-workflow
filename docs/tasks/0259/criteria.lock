@@ -1,0 +1,115 @@
+{
+  "version": 3,
+  "task": "0259",
+  "taskFileSha256": "45bf9be40e7936680ddf308553ce69fddca7c59cf80fcd098b516f2d3c70400c",
+  "criteriaSha256": "588f9a705b3702ae717996301ad4d74537bc39c6dde11c2660e84c35ba747e01",
+  "criteriaJsonSha256": "6cbd11fb7cb78b679db3d6084899921314286581b7cf2d983ebd92082c94622f",
+  "attackSha256": null,
+  "contractCommit": "693871678a8d77cfc44e70cd68621684176255aa",
+  "protected": [
+    {
+      "path": "spec/SPEC.md",
+      "sha256": "5fb289ce7b85ee43231e03297ce1b2e964a2e83ca3929c675480511b64766163"
+    },
+    {
+      "path": "spec/templates/acceptance.schema.json",
+      "sha256": "5abd0874d8a58f79c7905835b63fa293444d3c6880390a207879aefeab30c50d"
+    },
+    {
+      "path": "spec/templates/attack.json",
+      "sha256": "84893f5cec4a0d726d621425f142f46e16a5c9a48c7747c973e27990050e3294"
+    },
+    {
+      "path": "spec/templates/criteria.json",
+      "sha256": "d1be1b3e030de0164185704530436597b66e5717ffc4b01652f01677aa35fa8d"
+    },
+    {
+      "path": "spec/templates/ownership.json",
+      "sha256": "1eace12ee9887c1dd12dbd4230975953a8fa14de7b45a615ec3529e968346f4e"
+    },
+    {
+      "path": "spec/templates/report.md",
+      "sha256": "a23b13b833fe35b381320054a4104eb3fedecbfbcd90b60aea1cbc830475803c"
+    },
+    {
+      "path": "spec/templates/review.json",
+      "sha256": "762d2d35afd6bb3b79198c5afd0193b45a6db109114e9bfcb412f5f28b278624"
+    },
+    {
+      "path": "spec/templates/task.md",
+      "sha256": "a27c2c6f1be2dbb6c3706242bb58100e668cb6fdf91a17e03faf9d33c5013422"
+    }
+  ],
+  "contract": {
+    "allowedPaths": [
+      "spec/scripts/task-verify.mjs",
+      "spec/scripts/task-red.mjs",
+      "spec/scripts/task-regress.mjs",
+      "spec/scripts/lib/common/run-tmp.mjs",
+      "tools/check-tests.mjs",
+      "docs/tasks/0259/**"
+    ],
+    "protectedPaths": [
+      "spec/templates/**",
+      "spec/SPEC.md"
+    ],
+    "redAllowDirty": [
+      "docs/tasks/0259/**"
+    ],
+    "criteria": [
+      {
+        "id": "C1",
+        "command": "node docs/tasks/0259/checks/check-run-tmp.mjs",
+        "cwd": ".",
+        "timeoutMs": 60000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutRegex": "RUN-TMP OK"
+        },
+        "covers": [
+          "spec/scripts/lib/common/run-tmp.mjs"
+        ],
+        "tags": [
+          "fast"
+        ]
+      },
+      {
+        "id": "C2",
+        "command": "node docs/tasks/0259/checks/check-runners.mjs",
+        "cwd": ".",
+        "timeoutMs": 60000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutRegex": "RUNNERS OK"
+        },
+        "covers": [
+          "spec/scripts/task-red.mjs",
+          "spec/scripts/task-regress.mjs",
+          "spec/scripts/task-verify.mjs"
+        ],
+        "tags": [
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C3",
+        "command": "node docs/tasks/0259/checks/check-check-tests.mjs",
+        "cwd": ".",
+        "timeoutMs": 60000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutRegex": "CHECK-TESTS OK"
+        },
+        "covers": [
+          "tools/check-tests.mjs"
+        ],
+        "tags": [
+          "fast"
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-12-17T04:27:45.082Z",
+  "tool": "subagent-workflow/2.8.19"
+}

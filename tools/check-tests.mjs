@@ -19,6 +19,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { createRunTmp } from '../spec/scripts/lib/common/run-tmp.mjs';
+
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function git(repo, args) {
@@ -139,6 +141,8 @@ async function main() {
     console.log(JSON.stringify({ mode: decision.mode, reason: decision.reason, changed: decision.changed, tests, parallel: children.length > 1, children: children.map((child) => child.name) }, null, 2));
     return 0;
   }
+  /* 0731: один каталог прогона на всю проверку — TMPDIR/TEMP/TMP детям и чистка на exit/сигналах. */
+  createRunTmp('wf-check-tests-');
   const run = await runChildren(children);
   let failed = false;
   for (const result of run.results) {
