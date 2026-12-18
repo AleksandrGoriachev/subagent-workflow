@@ -197,7 +197,8 @@ test('манифест сохраняет files, dsh и engines.dsh после 0
    * 0.8.0: LICENSE — обязательный файл пакета. */
   assert.deepEqual(manifest.files, ['lib', 'cordis.patch.yml', 'README.md', 'LICENSE', 'vendor'], 'в tarball должны попасть lib, cordis.patch.yml, README.md, LICENSE и vendor');
   assert.deepEqual(manifest.dsh, { bundle: { patch: './cordis.patch.yml' }, client: { platform: 'web' } });
-  assert.equal(manifest.engines.dsh, '>=0.2.0-0 <0.3.0');
+  /* 0261: совместимость с DSH 0.3.0 — актуальный диапазон engines.dsh. */
+  assert.equal(manifest.engines.dsh, '>=0.2.2-rc.5 <0.4.0');
   assert.equal(manifest.private, true);
   assert.equal(manifest.repository.url, 'https://github.com/AleksandrGoriachev/subagent-workflow');
 });
