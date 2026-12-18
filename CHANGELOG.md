@@ -1,5 +1,26 @@
 # Изменения
 
+## 2.8.25 — 2026-12-19 (панель 0.9.44) — секция Workflow с задачами, поиск/фильтры доски и настройки Workflow (0270)
+
+- **Секция «Workflow» в панели сессии.** Помимо счётчиков показывает задачи в работе
+  (`data-workflow-row="tasks-active"`) и задачи с замечаниями (`data-workflow-row="tasks-attention"`) по
+  данным уже запрошенного `/api/tasks` — до трёх задач в строке в формате `id — стадия`, дальше
+  «и ещё N»; новых сетевых запросов нет. Предпочтение `panelSection` выключает секцию целиком
+  (`null`, в сеть не ходит).
+- **Доска задач: поиск и быстрые фильтры.** Поиск по id/теме (`data-wf-board-search`), фильтры
+  «Все / В работе / Требуют внимания / Принято» (`data-wf-filter`), счётчик «показано N из M» и
+  сообщение «Под фильтр не попала ни одна задача.»; выбранный фильтр запоминается в браузере
+  (`dsh-workflow-console.boardFilter.v1`). Всё клиентское, без новых запросов.
+- **Настройки Workflow в «Общих настройках» DSH.** Группа `settings.general.group` (id `workflow`,
+  label «Workflow») с предпочтениями консоли `startTab`, `showEmpty`, `panelSection`
+  (`dsh-workflow-console.prefs.v1`); группа настраивает стартовую вкладку, показ пустых стадий и
+  секцию в панели сессии. Подсказка: корни и сторож задаются в `cordis.patch.yml` профиля.
+- **Тесты.** `plugin/tools/test.mjs` — 60 файлов (добавлены `client.board-filter.test.mjs` и
+  `client.settings.test.mjs`), `node plugin/tools/build-client.mjs --check` — сборка совпадает;
+  `panel-split` c1–c3, `code-size` c1 (пре-существующий долг `spec/scripts/task-accept.mjs` 931 строка —
+  вне 0.9.44). Панель 0.9.44: `PLUGIN_VERSION = '0.9.44'`, `engines.dsh` не менялся
+  (`>=0.3.0-rc.3 <0.4.0`). Остров активности (`sessionPanelActivities`) в 0.9.44 не входит.
+
 ## 2.8.24 — 2026-12-18 (панель 0.9.43) — секция Workflow в панели сессии и адаптив DSH 0.3.0 (0267)
 
 - **Секция «Workflow» в панели сессии DSH 0.3.0.** Слот `conversation.session.panel.section`

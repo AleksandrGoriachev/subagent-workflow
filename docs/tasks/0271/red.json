@@ -1,0 +1,110 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.24",
+  "task": "0271",
+  "createdAt": "2026-12-18T21:08:42.673Z",
+  "base": "HEAD",
+  "baseSha": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+  "headSha": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+  "contractCommit": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+  "criteriaSha256": "6fd498dc2457f992829dbb90493ee68101c2e5b9826371eb0d1a594ac63f8dbb",
+  "criteriaJsonSha256": "c58e981905d9efc1c7dc5533c614d818727848fb0f3bc02d85ba29559f6b848c",
+  "dirtyPaths": [
+    "docs/tasks/0271/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const r=JSON.parse(fs.readFileSync('package.json','utf8')).version;const p=JSON.parse(fs.readFileSync('plugin/package.json','utf8')).version;const c=fs.readFileSync('plugin/lib/compat.js','utf8');const m=c.match(/PLUGIN_VERSION = '([^']+)'/);if(v!=='2.8.25'||r!=='2.8.25'||p!=='0.9.44'||!m||m[1]!=='0.9.44'){console.error('version mismatch',v,r,p,m&&m[1]);process.exit(1)}\"",
+      "exitCode": 1,
+      "durationMs": 64,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "ac81df463a75d7e87d34af144bc27cb11235d5658f6eadc509e154f8d075890a",
+      "stdoutPreview": "",
+      "stderrPreview": "version mismatch 2.8.24 2.8.24 0.9.43 0.9.43\n"
+    },
+    {
+      "id": "C2",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');const m=t.match(/^## 2\\\\.8\\\\.25[^\\\\n]*/m);if(!m||!m[0].includes('0.9.44')){console.error('нет раздела 2.8.25 или в заголовке нет 0.9.44');process.exit(1)}if(!/0\\.9\\.44/.test(t.slice(m.index,m.index+1500))){console.error('нет 0.9.44 в разделе 2.8.25');process.exit(1)}\"",
+      "exitCode": 1,
+      "durationMs": 57,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "bb4919d3ce6d0dd1fc977e30fd633c652e42674185d0b9378642b9b7c4290d78",
+      "stdoutPreview": "",
+      "stderrPreview": "нет раздела 2.8.25 или в заголовке нет 0.9.44\n"
+    },
+    {
+      "id": "C3",
+      "command": "node --test plugin/test/compat.test.mjs",
+      "exitCode": 0,
+      "durationMs": 205,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "544bbc18d4554415a6fcd2b19168abba3e73b757db800d0eae7fe73739975643",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "✔ parse/compare versions (9.256323ms)\n✔ 2.2.x is compatible (0.848776ms)\n✔ 2.0.x reports limited functionality (0.466251ms)\n✔ 2.1.x reports missing attack and policy (0.186689ms)\n✔ missing workflow directory is an error (0.284283ms)\n✔ missing config is an error but missing VERSION is a warning (0.194347ms)\n✔ 2.4.5 — рабочее состояние: ни баннера, ни «мы это не показываем» (0.248305ms)\n✔ 2.6.0 — рабочее состояние: guard и запись 2.6.0 входят в диапазон, баннера нет (0.213229ms)\n✔ устаревший плагин: совет обновиться есть, баннера «ограничен» нет (0.32116ms)\n✔ устаревшая развёрнутая копия — по-прежнему ограничение с советом обновиться (0.301939ms)\n✔ a 2.2 deployment without the attack gate is limited (0.199175ms)\n✔ unknown version is a warning, not a hard failure (0.134384ms)\n✔ манифест сохраняет files, dsh и engines.dsh после 0.8.0 (1.20793ms)\n✔ PLUGIN_VERSION совпадает с package.json (0.299376ms)\n✔ TOOL собирается из PLUGIN_VERSION и не отстаёт (19.952158ms)\nℹ tests 15\nℹ suites 0\nℹ pass 15\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 145.38755\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 3,
+  "failed": 2,
+  "failedIds": [
+    "C1",
+    "C2"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1",
+      "C2"
+    ],
+    "mustPass": [
+      "C3"
+    ],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C2",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}

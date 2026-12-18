@@ -1,0 +1,163 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": null,
+  "runKind": "self",
+  "task": "0271",
+  "createdAt": "2026-12-18T21:09:53.576Z",
+  "headSha": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+  "vcs": "git",
+  "contractCommit": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+  "criteriaSha256": "6fd498dc2457f992829dbb90493ee68101c2e5b9826371eb0d1a594ac63f8dbb",
+  "criteriaJsonSha256": "c58e981905d9efc1c7dc5533c614d818727848fb0f3bc02d85ba29559f6b848c",
+  "taskFileSha256": "76d8b540c2e690de2837155291bf9d295c874f222908cbdac3b31b3c19e29593",
+  "changedPaths": [
+    "CHANGELOG.md",
+    "VERSION",
+    "docs/tasks/0271/criteria.lock",
+    "docs/tasks/0271/gates.jsonl",
+    "docs/tasks/0271/gates.jsonl.tip",
+    "docs/tasks/0271/red.json",
+    "package.json",
+    "plugin/lib/compat.js",
+    "plugin/package.json"
+  ],
+  "coverage": {
+    "declared": 6,
+    "covered": [
+      {
+        "path": "VERSION",
+        "criterion": "C1"
+      },
+      {
+        "path": "package.json",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/lib/compat.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/package.json",
+        "criterion": "C1"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const r=JSON.parse(fs.readFileSync('package.json','utf8')).version;const p=JSON.parse(fs.readFileSync('plugin/package.json','utf8')).version;const c=fs.readFileSync('plugin/lib/compat.js','utf8');const m=c.match(/PLUGIN_VERSION = '([^']+)'/);if(v!=='2.8.25'||r!=='2.8.25'||p!=='0.9.44'||!m||m[1]!=='0.9.44'){console.error('version mismatch',v,r,p,m&&m[1]);process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 35,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');const m=t.match(/^## 2\\\\.8\\\\.25[^\\\\n]*/m);if(!m||!m[0].includes('0.9.44')){console.error('нет раздела 2.8.25 или в заголовке нет 0.9.44');process.exit(1)}if(!/0\\.9\\.44/.test(t.slice(m.index,m.index+1500))){console.error('нет 0.9.44 в разделе 2.8.25');process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 41,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node --test plugin/test/compat.test.mjs",
+      "exitCode": 0,
+      "durationMs": 144,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "98b29ee240526d200138263c9e48fe212f521774ac602f56bfb7108e3bbaa974",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "✔ parse/compare versions (4.336282ms)\n✔ 2.2.x is compatible (0.931663ms)\n✔ 2.0.x reports limited functionality (0.56432ms)\n✔ 2.1.x reports missing attack and policy (0.178823ms)\n✔ missing workflow directory is an error (0.225755ms)\n✔ missing config is an error but missing VERSION is a warning (0.177286ms)\n✔ 2.4.5 — рабочее состояние: ни баннера, ни «мы это не показываем» (0.196046ms)\n✔ 2.6.0 — рабочее состояние: guard и запись 2.6.0 входят в диапазон, баннера нет (0.180713ms)\n✔ устаревший плагин: совет обновиться есть, баннера «ограничен» нет (0.358179ms)\n✔ устаревшая развёрнутая копия — по-прежнему ограничение с советом обновиться (0.411543ms)\n✔ a 2.2 deployment without the attack gate is limited (0.375426ms)\n✔ unknown version is a warning, not a hard failure (0.153558ms)\n✔ манифест сохраняет files, dsh и engines.dsh после 0.8.0 (1.354232ms)\n✔ PLUGIN_VERSION совпадает с package.json (0.466729ms)\n✔ TOOL собирается из PLUGIN_VERSION и не отстаёт (13.091101ms)\nℹ tests 15\nℹ suites 0\nℹ pass 15\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 94.018546\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 3,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+    "contractCommit": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+    "criteriaJsonSha256": "c58e981905d9efc1c7dc5533c614d818727848fb0f3bc02d85ba29559f6b848c",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C2"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2"
+      ],
+      "mustPass": [
+        "C3"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "fbf8a975946efa5eddb59fea914fbce0bd6c54b0",
+  "headDrift": null,
+  "worktreeDigest": "6f88605f7192eef11930fd21e15a9a55b73aa34c01d877aaadf1e98509c70b77",
+  "log": "verify.log"
+}
