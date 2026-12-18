@@ -227,8 +227,9 @@
           );
         }
 
-        function stageColumn(stage) {
-          const items = board ? board.tasks.filter((task) => task.stage === stage.code) : [];
+        function stageColumn(stage, source) {
+          const items = (Array.isArray(source) ? source : (board ? board.tasks : []))
+            .filter((task) => task.stage === stage.code);
           const empty = items.length === 0;
           return h(
             "div",

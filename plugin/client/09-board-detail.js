@@ -74,9 +74,73 @@
             accepted: tasks.filter((task) => task.artifacts.acceptance).length,
           };
           const attackPolicy = board.config && board.config.policy ? board.config.policy.attack : "off";
-          const visible = STAGES
-            .filter((stage) => stage.code !== "incomplete" || tasks.some((task) => task.stage === "incomplete"))
-            .filter((stage) => showEmpty || tasks.some((task) => task.stage === stage.code));
+          /*
+           * 0270: поиск (id/тема) и быстрые фильтры — клиентские, без сети.
+           * Сводка и «Прошли шаг» считаются по всем задачам, колонки — по
+           * отфильтрованным; пустой результат объясняется отдельным текстом.
+           */
+          const query = taskQuery.trim().toLowerCase();
+          const filtered = tasks.filter((task) => {
+            if (taskFilter === "working" && !WORKING_STAGES.includes(task.stage)) return false;
+            if (taskFilter === "attention" && task.stage !== "remarks") return false;
+            if (taskFilter === "accepted" && task.stage !== "accepted") return false;
+            if (!query) return true;
+            const id = String(task.id === undefined || task.id === null ? "" : task.id).toLowerCase();
+            const title = String(task.title === undefined || task.title === null ? "" : task.title).toLowerCase();
+            return id.includes(query) || title.includes(query);
+          });
+          const emptyRepo = tasks.length === 0;
+          const visible = emptyRepo
+            ? []
+            : STAGES
+              .filter((stage) => stage.code !== "incomplete" || filtered.some((task) => task.stage === "incomplete"))
+              .filter((stage) => showEmpty || filtered.some((task) => task.stage === stage.code));
+          const filterButtons = [
+            ["all", "Все"],
+            ["working", "В работе"],
+            ["attention", "Требуют внимания"],
+            ["accepted", "Принято"],
+          ];
+          const controls = h(
+            "div",
+            {
+              style: narrowView
+                ? Object.assign({}, S.boardControls, { flexWrap: "wrap" })
+                : S.boardControls,
+            },
+            h("input", {
+              type: "text",
+              "data-wf-board-search": "",
+              value: taskQuery,
+              placeholder: "поиск по id или теме",
+              style: Object.assign({}, S.input, { minWidth: "160px", maxWidth: "260px" }),
+              onChange: (event) => setTaskQuery(event.target.value),
+            }),
+            filterButtons.map(([value, label]) => h(
+              "button",
+              {
+                key: value,
+                type: "button",
+                "data-wf-filter": value,
+                style: taskFilter === value
+                  ? Object.assign({}, S.button, { background: T.bg2, borderColor: T.border2, fontWeight: 600 })
+                  : S.button,
+                onClick: () => {
+                  setTaskFilter(value);
+                  writeBoardFilter(value);
+                },
+              },
+              label,
+            )),
+            h(
+              "span",
+              {
+                "data-wf-board-shown": "",
+                style: { fontSize: "11px", color: T.tertiary },
+              },
+              "показано " + filtered.length + " из " + tasks.length,
+            ),
+          );
           return h(
             "div",
             null,
@@ -228,21 +292,28 @@
               h("input", {
                 type: "checkbox",
                 checked: showEmpty,
-                onChange: (event) => setShowEmpty(event.target.checked),
+                onChange: (event) => {
+                  setShowEmpty(event.target.checked);
+                },
               }),
               "Показывать пустые стадии",
             ),
-            visible.length > 0
-              ? h(
-                  "div",
-                  {
-                    style: narrowView ? S.boardNarrow : S.board,
-                    "data-wf-board": "",
-                    "data-wf-narrow": narrowView ? "1" : "0",
-                  },
-                  visible.map(stageColumn),
-                )
-              : h("div", { style: S.empty }, "В этом репозитории нет задач workflow."),
+            controls,
+            emptyRepo
+              ? h("div", { style: S.empty }, "В этом репозитории нет задач workflow.")
+              : filtered.length === 0
+                ? h("div", { style: S.empty }, "Под фильтр не попала ни одна задача.")
+                : visible.length > 0
+                  ? h(
+                      "div",
+                      {
+                        style: narrowView ? S.boardNarrow : S.board,
+                        "data-wf-board": "",
+                        "data-wf-narrow": narrowView ? "1" : "0",
+                      },
+                      visible.map((stage) => stageColumn(stage, filtered)),
+                    )
+                  : h("div", { style: S.empty }, "В этом репозитории нет задач workflow."),
             skipped.length > 0
               ? renderSkipped(skipped)
               : null,

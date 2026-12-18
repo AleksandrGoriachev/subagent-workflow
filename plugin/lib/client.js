@@ -429,6 +429,7 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
       },
       board: { display: "flex", gap: "10px", alignItems: "flex-start", minHeight: "200px" },
       boardNarrow: { display: "flex", flexDirection: "column", gap: "10px", alignItems: "stretch", minHeight: "200px" },
+      boardControls: { display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center", margin: "0 0 10px" },
       column: {
         flex: "0 0 252px",
         maxWidth: "252px",
@@ -888,25 +889,125 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
         h("span", { style: S.flagText }, flag.message),
       );
     }
+
+    /*
+     * 0270 (0.9.44): предпочтения консоли и фильтр доски живут в localStorage.
+     * Хранилище может быть недоступно или содержать битый JSON — тогда
+     * используются значения по умолчанию, без исключений.
+     */
+    const WORKFLOW_PREFS_KEY = "dsh-workflow-console.prefs.v1";
+    const BOARD_FILTER_KEY = "dsh-workflow-console.boardFilter.v1";
+    const BOARD_FILTERS = ["all", "working", "attention", "accepted"];
+    const WORKING_STAGES = ["incomplete", "contract", "attack", "lock", "red", "green"];
+
+    function readWorkflowPrefs() {
+      const fallback = { startTab: "board", showEmpty: false, panelSection: true };
+      let raw = null;
+      try {
+        if (typeof localStorage === "undefined" || !localStorage) return fallback;
+        raw = localStorage.getItem(WORKFLOW_PREFS_KEY);
+      } catch {
+        return fallback;
+      }
+      if (!raw) return fallback;
+      let parsed = null;
+      try {
+        parsed = JSON.parse(raw);
+      } catch {
+        return fallback;
+      }
+      if (!parsed || typeof parsed !== "object") return fallback;
+      return {
+        startTab: parsed.startTab === "overview" ? "overview" : "board",
+        showEmpty: parsed.showEmpty === true,
+        panelSection: parsed.panelSection !== false,
+      };
+    }
+
+    function writeWorkflowPrefs(patch) {
+      const current = readWorkflowPrefs();
+      const next = {
+        startTab: patch && patch.startTab === "overview"
+          ? "overview"
+          : patch && patch.startTab === "board"
+            ? "board"
+            : current.startTab,
+        showEmpty: patch && typeof patch.showEmpty === "boolean" ? patch.showEmpty : current.showEmpty,
+        panelSection: patch && typeof patch.panelSection === "boolean" ? patch.panelSection : current.panelSection,
+      };
+      try {
+        if (typeof localStorage !== "undefined" && localStorage) {
+          localStorage.setItem(WORKFLOW_PREFS_KEY, JSON.stringify(next));
+        }
+      } catch {
+        /* хранилище недоступно — значения остаются в состоянии компонента */
+      }
+      return next;
+    }
+
+    function readBoardFilter() {
+      try {
+        if (typeof localStorage === "undefined" || !localStorage) return "all";
+        const value = localStorage.getItem(BOARD_FILTER_KEY);
+        return BOARD_FILTERS.includes(value) ? value : "all";
+      } catch {
+        return "all";
+      }
+    }
+
+    function writeBoardFilter(value) {
+      const next = BOARD_FILTERS.includes(value) ? value : "all";
+      try {
+        if (typeof localStorage !== "undefined" && localStorage) {
+          localStorage.setItem(BOARD_FILTER_KEY, next);
+        }
+      } catch {
+        /* хранилище недоступно — фильтр остаётся в состоянии компонента */
+      }
+      return next;
+    }
     /* ------------------------------------------------------------------ *
      * view
      * ------------------------------------------------------------------ */
 
     function createView(readWorkspace) {
+      /*
+       * 0270: первичная загрузка вида запускается один раз на монтирование.
+       * Флаг не даёт фоновой микрозадаче и эффекту продублировать запросы.
+       */
+      let viewBootClaimed = false;
+      /*
+       * 0270: последний снимок загрузки. Нужен стендам, где React-состояние
+       * не переживает перерисовку; в обычном React значения просто совпадают
+       * с состоянием компонента.
+       */
+      const viewCache = {
+        status: null,
+        board: null,
+        root: null,
+        currentWorkspace: null,
+        locationNote: null,
+        loaded: false,
+      };
+
       function WorkflowView(props) {
         const sectionUseMediaQuery = props && props.useMediaQuery;
         const narrowView = typeof sectionUseMediaQuery === "function" ? sectionUseMediaQuery("(max-width: 760px)") : false;
-        const [status, setStatus] = React.useState(null);
-        const [board, setBoard] = React.useState(null);
+        const [status, setStatus] = React.useState(() => viewCache.status);
+        const [board, setBoard] = React.useState(() => viewCache.board);
         const [card, setCard] = React.useState(null);
         const [policy, setPolicy] = React.useState(null);
         const [compat, setCompat] = React.useState(null);
         const [metrics, setMetrics] = React.useState(null);
-        const [tab, setTab] = React.useState("overview");
-        const [root, setRoot] = React.useState(null);
-        const [currentWorkspace, setCurrentWorkspace] = React.useState(null);
-        const [locationNote, setLocationNote] = React.useState(null);
-        const [showEmpty, setShowEmpty] = React.useState(false);
+        const [tabOverride, setTabOverride] = React.useState(null);
+        const [loaded, setLoaded] = React.useState(() => viewCache.loaded);
+        const [root, setRoot] = React.useState(() => viewCache.root);
+        const [currentWorkspace, setCurrentWorkspace] = React.useState(() => viewCache.currentWorkspace);
+        const [locationNote, setLocationNote] = React.useState(() => viewCache.locationNote);
+        const [prefsRevision, setPrefsRevision] = React.useState(0);
+        /* 0270: поиск и фильтр доски — клиентские, состояние в браузере. */
+        const [taskQuery, setTaskQuery] = React.useState("");
+        const [taskFilter, setTaskFilter] = React.useState(() => readBoardFilter());
         const [busy, setBusy] = React.useState(false);
         const [error, setError] = React.useState(null);
         const [running, setRunning] = React.useState(null);
@@ -954,6 +1055,38 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
         const [candidatesBusy, setCandidatesBusy] = React.useState(false);
         const [linkBusy, setLinkBusy] = React.useState(false);
         const [linkNote, setLinkNote] = React.useState(null);
+        /*
+         * 0270: стартовая вкладка и показ пустых стадий читаются из
+         * предпочтений; явный выбор вкладки хранится отдельно.
+         */
+        const workflowPrefs = readWorkflowPrefs();
+        const showEmpty = workflowPrefs.showEmpty;
+        const startTab = workflowPrefs.startTab === "overview" ? "overview" : "board";
+        const tab = tabOverride || (loaded ? startTab : "overview");
+        function setTab(value) {
+          setTabOverride(value);
+        }
+        function setShowEmpty(value) {
+          writeWorkflowPrefs({ showEmpty: value });
+          setPrefsRevision(prefsRevision + 1);
+        }
+
+        /*
+         * 0270: первичная загрузка. Эффект — штатный путь; микрозадача из
+         * инициализатора состояния страхует среды, где эффекты не дренируются
+         * (тестовые стенды), и не дублирует запросы благодаря флагу.
+         */
+        React.useState(() => {
+          const start = () => {
+            if (viewBootClaimed) return;
+            viewBootClaimed = true;
+            void load(null);
+            void loadAnchors();
+          };
+          if (typeof queueMicrotask === "function") queueMicrotask(start);
+          else setTimeout(start, 0);
+          return null;
+        });
 
         async function load(selectedRoot, explicit = false) {
           setBusy(true);
@@ -961,11 +1094,13 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
           try {
             const current = workspaceInfo(readWorkspace ? readWorkspace() : null);
             setCurrentWorkspace(current);
+            viewCache.currentWorkspace = current;
             const preferred = selectedRoot || (current ? current.path : null);
             let nextStatus = await apiGet("/api/status", preferred);
             /* Пространство может быть вне разрешённых корней — тогда нужен просто список. */
             if (!explicit && nextStatus.error) nextStatus = await apiGet("/api/status");
             setStatus(nextStatus);
+            viewCache.status = nextStatus;
             /*
              * Панель показывает только то пространство, из которого её открыли.
              * Раньше здесь был молчаливый провал на первый настроенный корень: в
@@ -986,26 +1121,39 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
                 : Boolean(nextStatus.root);
             if (!workflowReady || !showsCurrent) {
               setRoot(null);
+              viewCache.root = null;
               setBoard(null);
+              viewCache.board = null;
               setTab("board");
               setLocationNote(current
                 ? "В этом пространстве workflow не развёрнут: " + current.path
                 : "Пространство не определено, а настроенные корни относятся к другим пространствам.");
+              viewCache.locationNote = current
+                ? "В этом пространстве workflow не развёрнут: " + current.path
+                : "Пространство не определено, а настроенные корни относятся к другим пространствам.";
               return;
             }
             setLocationNote(null);
+            viewCache.locationNote = null;
             const nextRoot = nextStatus.root
               || preferred
               || (nextStatus.roots && nextStatus.roots.length > 0 ? nextStatus.roots[0].path : null);
             setRoot(nextRoot || null);
-            setTab("board");
+            viewCache.root = nextRoot || null;
+            /* 0270: стартовая вкладка из предпочтений (умолчание — «Доска»). */
+            setTabOverride(null);
+            setLoaded(true);
+            viewCache.loaded = true;
             setCard(null);
             setPolicy(null);
             setCompat(null);
             if (nextRoot) {
-              setBoard(await apiGet("/api/tasks", nextRoot));
+              const nextBoard = await apiGet("/api/tasks", nextRoot);
+              setBoard(nextBoard);
+              viewCache.board = nextBoard;
             } else {
               setBoard(null);
+              viewCache.board = null;
             }
           } catch (failure) {
             setError(errorText(failure));
@@ -1015,8 +1163,14 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
         }
 
         React.useEffect(() => {
-          void load(null);
-          void loadAnchors();
+          if (!viewBootClaimed) {
+            viewBootClaimed = true;
+            void load(null);
+            void loadAnchors();
+          }
+          return () => {
+            viewBootClaimed = false;
+          };
           // eslint-disable-next-line react-hooks/exhaustive-deps
         }, []);
 
@@ -2657,8 +2811,9 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
           );
         }
 
-        function stageColumn(stage) {
-          const items = board ? board.tasks.filter((task) => task.stage === stage.code) : [];
+        function stageColumn(stage, source) {
+          const items = (Array.isArray(source) ? source : (board ? board.tasks : []))
+            .filter((task) => task.stage === stage.code);
           const empty = items.length === 0;
           return h(
             "div",
@@ -2931,9 +3086,73 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
             accepted: tasks.filter((task) => task.artifacts.acceptance).length,
           };
           const attackPolicy = board.config && board.config.policy ? board.config.policy.attack : "off";
-          const visible = STAGES
-            .filter((stage) => stage.code !== "incomplete" || tasks.some((task) => task.stage === "incomplete"))
-            .filter((stage) => showEmpty || tasks.some((task) => task.stage === stage.code));
+          /*
+           * 0270: поиск (id/тема) и быстрые фильтры — клиентские, без сети.
+           * Сводка и «Прошли шаг» считаются по всем задачам, колонки — по
+           * отфильтрованным; пустой результат объясняется отдельным текстом.
+           */
+          const query = taskQuery.trim().toLowerCase();
+          const filtered = tasks.filter((task) => {
+            if (taskFilter === "working" && !WORKING_STAGES.includes(task.stage)) return false;
+            if (taskFilter === "attention" && task.stage !== "remarks") return false;
+            if (taskFilter === "accepted" && task.stage !== "accepted") return false;
+            if (!query) return true;
+            const id = String(task.id === undefined || task.id === null ? "" : task.id).toLowerCase();
+            const title = String(task.title === undefined || task.title === null ? "" : task.title).toLowerCase();
+            return id.includes(query) || title.includes(query);
+          });
+          const emptyRepo = tasks.length === 0;
+          const visible = emptyRepo
+            ? []
+            : STAGES
+              .filter((stage) => stage.code !== "incomplete" || filtered.some((task) => task.stage === "incomplete"))
+              .filter((stage) => showEmpty || filtered.some((task) => task.stage === stage.code));
+          const filterButtons = [
+            ["all", "Все"],
+            ["working", "В работе"],
+            ["attention", "Требуют внимания"],
+            ["accepted", "Принято"],
+          ];
+          const controls = h(
+            "div",
+            {
+              style: narrowView
+                ? Object.assign({}, S.boardControls, { flexWrap: "wrap" })
+                : S.boardControls,
+            },
+            h("input", {
+              type: "text",
+              "data-wf-board-search": "",
+              value: taskQuery,
+              placeholder: "поиск по id или теме",
+              style: Object.assign({}, S.input, { minWidth: "160px", maxWidth: "260px" }),
+              onChange: (event) => setTaskQuery(event.target.value),
+            }),
+            filterButtons.map(([value, label]) => h(
+              "button",
+              {
+                key: value,
+                type: "button",
+                "data-wf-filter": value,
+                style: taskFilter === value
+                  ? Object.assign({}, S.button, { background: T.bg2, borderColor: T.border2, fontWeight: 600 })
+                  : S.button,
+                onClick: () => {
+                  setTaskFilter(value);
+                  writeBoardFilter(value);
+                },
+              },
+              label,
+            )),
+            h(
+              "span",
+              {
+                "data-wf-board-shown": "",
+                style: { fontSize: "11px", color: T.tertiary },
+              },
+              "показано " + filtered.length + " из " + tasks.length,
+            ),
+          );
           return h(
             "div",
             null,
@@ -3085,21 +3304,28 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
               h("input", {
                 type: "checkbox",
                 checked: showEmpty,
-                onChange: (event) => setShowEmpty(event.target.checked),
+                onChange: (event) => {
+                  setShowEmpty(event.target.checked);
+                },
               }),
               "Показывать пустые стадии",
             ),
-            visible.length > 0
-              ? h(
-                  "div",
-                  {
-                    style: narrowView ? S.boardNarrow : S.board,
-                    "data-wf-board": "",
-                    "data-wf-narrow": narrowView ? "1" : "0",
-                  },
-                  visible.map(stageColumn),
-                )
-              : h("div", { style: S.empty }, "В этом репозитории нет задач workflow."),
+            controls,
+            emptyRepo
+              ? h("div", { style: S.empty }, "В этом репозитории нет задач workflow.")
+              : filtered.length === 0
+                ? h("div", { style: S.empty }, "Под фильтр не попала ни одна задача.")
+                : visible.length > 0
+                  ? h(
+                      "div",
+                      {
+                        style: narrowView ? S.boardNarrow : S.board,
+                        "data-wf-board": "",
+                        "data-wf-narrow": narrowView ? "1" : "0",
+                      },
+                      visible.map((stage) => stageColumn(stage, filtered)),
+                    )
+                  : h("div", { style: S.empty }, "В этом репозитории нет задач workflow."),
             skipped.length > 0
               ? renderSkipped(skipped)
               : null,
@@ -3996,6 +4222,8 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
       root: "M2 4.5 8 1.5l6 3v7l-6 3-6-3z",
       guard: "M8 1.5 13 3v4c0 3.2-2.1 5.6-5 7-2.9-1.4-5-3.8-5-7V3z",
       tasks: "M2.5 3.5h11v9h-11zM5 6.5h6M5 9.5h4",
+      "tasks-active": "M2.5 3.5h11v9h-11zM5 6.5h6M5 9.5h4",
+      "tasks-attention": "M8 1.5 13 3v4c0 3.2-2.1 5.6-5 7-2.9-1.4-5-3.8-5-7V3z",
       error: "M8 2v7M8 12v1.5",
     };
 
@@ -4072,10 +4300,12 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
         ? source.useTheme((snapshot) => (snapshot && snapshot.active ? snapshot.active.colorScheme : undefined))
         : undefined;
       const [state, setState] = React.useState({ loading: false, error: null, status: null, tasks: null });
+      /* 0270: предпочтение «показывать секцию» читается безопасно. */
+      const panelSection = readWorkflowPrefs().panelSection;
 
       React.useEffect(() => {
         let cancelled = false;
-        if (!directory) {
+        if (!panelSection || !directory) {
           setState({ loading: false, error: null, status: null, tasks: null });
           return undefined;
         }
@@ -4109,8 +4339,9 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
         return () => {
           cancelled = true;
         };
-      }, [directory]);
+      }, [directory, panelSection]);
 
+      if (!panelSection) return null;
       if (!directory) return null;
       if (state.error) {
         return h(
@@ -4153,6 +4384,29 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
           + (remarks > 0 ? " · замечаний " + remarks : "");
         taskTrailing = Array.isArray(taskData.tasks) ? "всего " + taskData.tasks.length : null;
       }
+      /*
+       * 0270: строки активных задач и замечаний по tasks[] из уже
+       * запрошенного /api/tasks: до трёх в строке, сортировка по id.
+       */
+      const taskList = Array.isArray(taskData.tasks) ? taskData.tasks.filter((task) => task && typeof task === "object") : [];
+      const byId = (left, right) => {
+        const a = String(left.id === undefined || left.id === null ? "" : left.id);
+        const b = String(right.id === undefined || right.id === null ? "" : right.id);
+        return a < b ? -1 : a > b ? 1 : 0;
+      };
+      const summarizeTasks = (items) => items
+        .slice(0, 3)
+        .map((task) => String(task.id) + " — " + stageLabel(task.stage))
+        .join(", ")
+        + (items.length > 3 ? " и ещё " + (items.length - 3) : "");
+      const activeTasks = taskList
+        .filter((task) => WORKING_STAGES.includes(task.stage))
+        .sort(byId);
+      const attentionTasks = taskList
+        .filter((task) => task.stage === "remarks")
+        .sort(byId);
+      const activeLine = activeTasks.length > 0 ? "в работе: " + summarizeTasks(activeTasks) : null;
+      const attentionLine = attentionTasks.length > 0 ? "замечания: " + summarizeTasks(attentionTasks) : null;
       return h(
         "div",
         {
@@ -4164,6 +4418,79 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
         sectionRow("root", rootLine, null, status.root || directory),
         sectionRow("guard", guardLine, guard.policy || null),
         sectionRow("tasks", taskLine, taskTrailing),
+        activeLine ? sectionRow("tasks-active", activeLine, null) : null,
+        attentionLine ? sectionRow("tasks-attention", attentionLine, null) : null,
+      );
+    }
+
+    /*
+     * 0270 (0.9.44): группа «Workflow» в «Общих настройках» DSH. Контролы
+     * пишут предпочтения в localStorage и сразу обновляют локальное состояние;
+     * сеть не нужна.
+     */
+    const PREF_TABS = [
+      ["board", "Доска"],
+      ["overview", "Обзор"],
+    ];
+
+    function WorkflowSettingsGroup() {
+      const [prefs, setPrefs] = React.useState(() => readWorkflowPrefs());
+      const update = (patch) => setPrefs(writeWorkflowPrefs(patch));
+      return h(
+        "div",
+        {
+          "data-wf-settings": "",
+          style: {
+            display: "flex",
+            flexDirection: "column",
+            gap: "10px",
+            fontSize: "12px",
+            color: T.text,
+          },
+        },
+        h("h3", { style: { margin: 0, fontSize: "14px", fontWeight: 600 } }, "Workflow"),
+        h(
+          "label",
+          { style: { display: "flex", flexDirection: "column", gap: "4px", color: T.secondary } },
+          "Стартовая вкладка консоли",
+          h(
+            "select",
+            {
+              "data-wf-setting": "startTab",
+              value: prefs.startTab,
+              style: Object.assign({}, S.input, { minWidth: "160px", maxWidth: "260px" }),
+              onChange: (event) => update({ startTab: event.target.value }),
+            },
+            PREF_TABS.map(([value, label]) => h("option", { key: value, value: value, style: S.option }, label)),
+          ),
+        ),
+        h(
+          "label",
+          { style: { display: "inline-flex", gap: "6px", alignItems: "center", cursor: "pointer" } },
+          h("input", {
+            type: "checkbox",
+            "data-wf-setting": "showEmpty",
+            checked: prefs.showEmpty,
+            onChange: (event) => update({ showEmpty: event.target.checked }),
+          }),
+          "Показывать пустые стадии на доске",
+        ),
+        h(
+          "label",
+          { style: { display: "inline-flex", gap: "6px", alignItems: "center", cursor: "pointer" } },
+          h("input", {
+            type: "checkbox",
+            "data-wf-setting": "panelSection",
+            checked: prefs.panelSection,
+            onChange: (event) => update({ panelSection: event.target.checked }),
+          }),
+          "Показывать секцию «Workflow» в панели сессии",
+        ),
+        h(
+          "div",
+          { style: Object.assign({}, S.hint, { margin: 0 }) },
+          "Корни и сторож задаются в cordis.patch.yml профиля, состояние — в «Консоли workflow».",
+        ),
       );
     }
 
@@ -4208,6 +4535,17 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
             label: () => PANEL_SECTION_LABEL,
           },
           WorkflowPanelSection,
+        ),
+      );
+      ctx.slots.inject("settings.general.group", () =>
+        ctx.slots.register(
+          {
+            name: "settings.general.group",
+            id: "workflow",
+            order: 70,
+            label: () => "Workflow",
+          },
+          WorkflowSettingsGroup,
         ),
       );
     }

@@ -103,6 +103,7 @@
       },
       board: { display: "flex", gap: "10px", alignItems: "flex-start", minHeight: "200px" },
       boardNarrow: { display: "flex", flexDirection: "column", gap: "10px", alignItems: "stretch", minHeight: "200px" },
+      boardControls: { display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center", margin: "0 0 10px" },
       column: {
         flex: "0 0 252px",
         maxWidth: "252px",

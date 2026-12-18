@@ -252,3 +252,80 @@
         h("span", { style: S.flagText }, flag.message),
       );
     }
+
+    /*
+     * 0270 (0.9.44): предпочтения консоли и фильтр доски живут в localStorage.
+     * Хранилище может быть недоступно или содержать битый JSON — тогда
+     * используются значения по умолчанию, без исключений.
+     */
+    const WORKFLOW_PREFS_KEY = "dsh-workflow-console.prefs.v1";
+    const BOARD_FILTER_KEY = "dsh-workflow-console.boardFilter.v1";
+    const BOARD_FILTERS = ["all", "working", "attention", "accepted"];
+    const WORKING_STAGES = ["incomplete", "contract", "attack", "lock", "red", "green"];
+
+    function readWorkflowPrefs() {
+      const fallback = { startTab: "board", showEmpty: false, panelSection: true };
+      let raw = null;
+      try {
+        if (typeof localStorage === "undefined" || !localStorage) return fallback;
+        raw = localStorage.getItem(WORKFLOW_PREFS_KEY);
+      } catch {
+        return fallback;
+      }
+      if (!raw) return fallback;
+      let parsed = null;
+      try {
+        parsed = JSON.parse(raw);
+      } catch {
+        return fallback;
+      }
+      if (!parsed || typeof parsed !== "object") return fallback;
+      return {
+        startTab: parsed.startTab === "overview" ? "overview" : "board",
+        showEmpty: parsed.showEmpty === true,
+        panelSection: parsed.panelSection !== false,
+      };
+    }
+
+    function writeWorkflowPrefs(patch) {
+      const current = readWorkflowPrefs();
+      const next = {
+        startTab: patch && patch.startTab === "overview"
+          ? "overview"
+          : patch && patch.startTab === "board"
+            ? "board"
+            : current.startTab,
+        showEmpty: patch && typeof patch.showEmpty === "boolean" ? patch.showEmpty : current.showEmpty,
+        panelSection: patch && typeof patch.panelSection === "boolean" ? patch.panelSection : current.panelSection,
+      };
+      try {
+        if (typeof localStorage !== "undefined" && localStorage) {
+          localStorage.setItem(WORKFLOW_PREFS_KEY, JSON.stringify(next));
+        }
+      } catch {
+        /* хранилище недоступно — значения остаются в состоянии компонента */
+      }
+      return next;
+    }
+
+    function readBoardFilter() {
+      try {
+        if (typeof localStorage === "undefined" || !localStorage) return "all";
+        const value = localStorage.getItem(BOARD_FILTER_KEY);
+        return BOARD_FILTERS.includes(value) ? value : "all";
+      } catch {
+        return "all";
+      }
+    }
+
+    function writeBoardFilter(value) {
+      const next = BOARD_FILTERS.includes(value) ? value : "all";
+      try {
+        if (typeof localStorage !== "undefined" && localStorage) {
+          localStorage.setItem(BOARD_FILTER_KEY, next);
+        }
+      } catch {
+        /* хранилище недоступно — фильтр остаётся в состоянии компонента */
+      }
+      return next;
+    }

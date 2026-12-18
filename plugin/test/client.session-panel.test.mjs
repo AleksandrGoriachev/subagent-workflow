@@ -16,7 +16,7 @@ const TASKS = {
   tasks: [{ id: '1' }, { id: '2' }, { id: '3' }],
 };
 
-function fakePanelFetch() {
+function fakePanelFetch(tasks = TASKS) {
   const calls = [];
   globalThis.fetch = async (url) => {
     const u = new URL(url, 'http://localhost');
@@ -25,11 +25,29 @@ function fakePanelFetch() {
     if (u.pathname === '/workflow/api/status') {
       payload = u.searchParams.has('root') ? STATUS : { roots: STATUS.roots };
     } else if (u.pathname === '/workflow/api/tasks') {
-      payload = TASKS;
+      payload = tasks;
     }
     return { ok: true, status: 200, text: async () => JSON.stringify(payload) };
   };
   return calls;
+}
+
+function withLocalStorage(entries, run) {
+  const had = Object.prototype.hasOwnProperty.call(globalThis, 'localStorage');
+  const previous = globalThis.localStorage;
+  const store = new Map(Object.entries(entries || {}));
+  globalThis.localStorage = {
+    getItem: (key) => (store.has(key) ? store.get(key) : null),
+    setItem: (key, value) => { store.set(key, String(value)); },
+    removeItem: (key) => { store.delete(key); },
+    clear: () => { store.clear(); },
+  };
+  return Promise.resolve()
+    .then(run)
+    .finally(() => {
+      if (had) globalThis.localStorage = previous;
+      else delete globalThis.localStorage;
+    });
 }
 
 function sectionProps(directory, colorScheme = 'dark') {
@@ -110,4 +128,77 @@ test('вне корней панели секция возвращает null и
   assert.ok(!calls.some((c) => c.includes('/api/tasks')), 'нет запроса задач вне корней');
   assert.ok(!calls.some((c) => c.includes('?root=')), 'нет чужих запросов с root: ' + calls.join(','));
   assert.ok(calls.some((c) => c === '/workflow/api/status'), 'список корней прочитан без root');
+});
+
+test('секция Workflow рисует активные задачи и замечания по /api/tasks (0270)', async () => {
+  const { hooks, section } = await sectionRegistration();
+  assert.ok(section);
+  const tasks = {
+    counts: { incomplete: 0, contract: 1, attack: 0, lock: 1, red: 1, green: 1, accepted: 1, remarks: 1 },
+    tasks: [
+      { id: '0001', title: 'Принята', stage: 'accepted' },
+      { id: '0268', title: 'Замечания по обмену', stage: 'remarks' },
+      { id: '0269', title: 'Секция панели', stage: 'red' },
+      { id: '0270', title: 'Контракт задачи', stage: 'contract' },
+      { id: '0271', title: 'Замок задачи', stage: 'lock' },
+      { id: '0272', title: 'Зелёный прогон', stage: 'green' },
+    ],
+  };
+  const calls = fakePanelFetch(tasks);
+  const props = sectionProps(ROOT, 'dark');
+  hooks.render(() => section.component(props));
+  hooks.drain();
+  await delay(30);
+  const tree = hooks.render(() => section.component(props));
+  const rows = elements(tree).filter((e) => e.props && e.props['data-session-panel-row'] !== undefined);
+  const active = rows.find((e) => e.props['data-workflow-row'] === 'tasks-active');
+  const attention = rows.find((e) => e.props['data-workflow-row'] === 'tasks-attention');
+  assert.ok(active, 'нет строки data-workflow-row="tasks-active"');
+  assert.ok(attention, 'нет строки data-workflow-row="tasks-attention"');
+  const activeText = textOf(active);
+  const attentionText = textOf(attention);
+  assert.match(activeText, /в работе: 0269 — Красный прогон, 0270 — Контракт, 0271 — Замок контракта и ещё 1/u, activeText);
+  assert.ok(!activeText.includes('0272'), 'четвёртая активная задача не влезает в строку: ' + activeText);
+  assert.match(attentionText, /замечания: 0268 — Замечания/u, attentionText);
+  const taskCalls = calls.filter((c) => c.startsWith('/workflow/api/tasks'));
+  assert.equal(taskCalls.length, 1, 'запрос задач ровно один: ' + calls.join(','));
+  assert.ok(calls.every((c) => c === '/workflow/api/status' || c.startsWith('/workflow/api/status?root=')
+    || c.startsWith('/workflow/api/tasks?root=')), 'лишние запросы секции: ' + calls.join(','));
+});
+
+test('секция Workflow не рисует строки задач при пустых наборах (0270)', async () => {
+  const { hooks, section } = await sectionRegistration();
+  assert.ok(section);
+  const calls = fakePanelFetch({
+    counts: { incomplete: 0, contract: 0, attack: 0, lock: 0, red: 0, green: 0, accepted: 1, remarks: 0 },
+    tasks: [{ id: '0001', title: 'Принята', stage: 'accepted' }],
+  });
+  const props = sectionProps(ROOT, 'dark');
+  hooks.render(() => section.component(props));
+  hooks.drain();
+  await delay(30);
+  const tree = hooks.render(() => section.component(props));
+  const rows = elements(tree).filter((e) => e.props && e.props['data-session-panel-row'] !== undefined);
+  assert.ok(!rows.some((e) => e.props['data-workflow-row'] === 'tasks-active'), 'лишняя строка активных задач');
+  assert.ok(!rows.some((e) => e.props['data-workflow-row'] === 'tasks-attention'), 'лишняя строка замечаний');
+  assert.equal(calls.filter((c) => c.startsWith('/workflow/api/tasks')).length, 1, 'запрос задач один');
+});
+
+test('секция Workflow скрыта при выключенном panelSection и не ходит в сеть (0270)', async () => {
+  await withLocalStorage(
+    { 'dsh-workflow-console.prefs.v1': JSON.stringify({ startTab: 'board', showEmpty: false, panelSection: false }) },
+    async () => {
+      const { hooks, section } = await sectionRegistration();
+      assert.ok(section);
+      const calls = fakePanelFetch();
+      const props = sectionProps(ROOT, 'dark');
+      hooks.render(() => section.component(props));
+      hooks.drain();
+      await delay(30);
+      const tree = hooks.render(() => section.component(props));
+      assert.equal(tree, null, 'секция возвращает null при panelSection=false');
+      assert.equal(calls.length, 0, 'запросов при panelSection=false нет: ' + calls.join(','));
+    },
+  );
+  assert.equal(globalThis.localStorage, undefined, 'подмена localStorage убрана');
 });

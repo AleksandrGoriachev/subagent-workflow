@@ -20,6 +20,8 @@
       root: "M2 4.5 8 1.5l6 3v7l-6 3-6-3z",
       guard: "M8 1.5 13 3v4c0 3.2-2.1 5.6-5 7-2.9-1.4-5-3.8-5-7V3z",
       tasks: "M2.5 3.5h11v9h-11zM5 6.5h6M5 9.5h4",
+      "tasks-active": "M2.5 3.5h11v9h-11zM5 6.5h6M5 9.5h4",
+      "tasks-attention": "M8 1.5 13 3v4c0 3.2-2.1 5.6-5 7-2.9-1.4-5-3.8-5-7V3z",
       error: "M8 2v7M8 12v1.5",
     };
 
@@ -96,10 +98,12 @@
         ? source.useTheme((snapshot) => (snapshot && snapshot.active ? snapshot.active.colorScheme : undefined))
         : undefined;
       const [state, setState] = React.useState({ loading: false, error: null, status: null, tasks: null });
+      /* 0270: предпочтение «показывать секцию» читается безопасно. */
+      const panelSection = readWorkflowPrefs().panelSection;
 
       React.useEffect(() => {
         let cancelled = false;
-        if (!directory) {
+        if (!panelSection || !directory) {
           setState({ loading: false, error: null, status: null, tasks: null });
           return undefined;
         }
@@ -133,8 +137,9 @@
         return () => {
           cancelled = true;
         };
-      }, [directory]);
+      }, [directory, panelSection]);
 
+      if (!panelSection) return null;
       if (!directory) return null;
       if (state.error) {
         return h(
@@ -177,6 +182,29 @@
           + (remarks > 0 ? " · замечаний " + remarks : "");
         taskTrailing = Array.isArray(taskData.tasks) ? "всего " + taskData.tasks.length : null;
       }
+      /*
+       * 0270: строки активных задач и замечаний по tasks[] из уже
+       * запрошенного /api/tasks: до трёх в строке, сортировка по id.
+       */
+      const taskList = Array.isArray(taskData.tasks) ? taskData.tasks.filter((task) => task && typeof task === "object") : [];
+      const byId = (left, right) => {
+        const a = String(left.id === undefined || left.id === null ? "" : left.id);
+        const b = String(right.id === undefined || right.id === null ? "" : right.id);
+        return a < b ? -1 : a > b ? 1 : 0;
+      };
+      const summarizeTasks = (items) => items
+        .slice(0, 3)
+        .map((task) => String(task.id) + " — " + stageLabel(task.stage))
+        .join(", ")
+        + (items.length > 3 ? " и ещё " + (items.length - 3) : "");
+      const activeTasks = taskList
+        .filter((task) => WORKING_STAGES.includes(task.stage))
+        .sort(byId);
+      const attentionTasks = taskList
+        .filter((task) => task.stage === "remarks")
+        .sort(byId);
+      const activeLine = activeTasks.length > 0 ? "в работе: " + summarizeTasks(activeTasks) : null;
+      const attentionLine = attentionTasks.length > 0 ? "замечания: " + summarizeTasks(attentionTasks) : null;
       return h(
         "div",
         {
@@ -188,6 +216,79 @@
         sectionRow("root", rootLine, null, status.root || directory),
         sectionRow("guard", guardLine, guard.policy || null),
         sectionRow("tasks", taskLine, taskTrailing),
+        activeLine ? sectionRow("tasks-active", activeLine, null) : null,
+        attentionLine ? sectionRow("tasks-attention", attentionLine, null) : null,
+      );
+    }
+
+    /*
+     * 0270 (0.9.44): группа «Workflow» в «Общих настройках» DSH. Контролы
+     * пишут предпочтения в localStorage и сразу обновляют локальное состояние;
+     * сеть не нужна.
+     */
+    const PREF_TABS = [
+      ["board", "Доска"],
+      ["overview", "Обзор"],
+    ];
+
+    function WorkflowSettingsGroup() {
+      const [prefs, setPrefs] = React.useState(() => readWorkflowPrefs());
+      const update = (patch) => setPrefs(writeWorkflowPrefs(patch));
+      return h(
+        "div",
+        {
+          "data-wf-settings": "",
+          style: {
+            display: "flex",
+            flexDirection: "column",
+            gap: "10px",
+            fontSize: "12px",
+            color: T.text,
+          },
+        },
+        h("h3", { style: { margin: 0, fontSize: "14px", fontWeight: 600 } }, "Workflow"),
+        h(
+          "label",
+          { style: { display: "flex", flexDirection: "column", gap: "4px", color: T.secondary } },
+          "Стартовая вкладка консоли",
+          h(
+            "select",
+            {
+              "data-wf-setting": "startTab",
+              value: prefs.startTab,
+              style: Object.assign({}, S.input, { minWidth: "160px", maxWidth: "260px" }),
+              onChange: (event) => update({ startTab: event.target.value }),
+            },
+            PREF_TABS.map(([value, label]) => h("option", { key: value, value: value, style: S.option }, label)),
+          ),
+        ),
+        h(
+          "label",
+          { style: { display: "inline-flex", gap: "6px", alignItems: "center", cursor: "pointer" } },
+          h("input", {
+            type: "checkbox",
+            "data-wf-setting": "showEmpty",
+            checked: prefs.showEmpty,
+            onChange: (event) => update({ showEmpty: event.target.checked }),
+          }),
+          "Показывать пустые стадии на доске",
+        ),
+        h(
+          "label",
+          { style: { display: "inline-flex", gap: "6px", alignItems: "center", cursor: "pointer" } },
+          h("input", {
+            type: "checkbox",
+            "data-wf-setting": "panelSection",
+            checked: prefs.panelSection,
+            onChange: (event) => update({ panelSection: event.target.checked }),
+          }),
+          "Показывать секцию «Workflow» в панели сессии",
+        ),
+        h(
+          "div",
+          { style: Object.assign({}, S.hint, { margin: 0 }) },
+          "Корни и сторож задаются в cordis.patch.yml профиля, состояние — в «Консоли workflow».",
+        ),
       );
     }
 
@@ -232,6 +333,17 @@
             label: () => PANEL_SECTION_LABEL,
           },
           WorkflowPanelSection,
+        ),
+      );
+      ctx.slots.inject("settings.general.group", () =>
+        ctx.slots.register(
+          {
+            name: "settings.general.group",
+            id: "workflow",
+            order: 70,
+            label: () => "Workflow",
+          },
+          WorkflowSettingsGroup,
         ),
       );
     }

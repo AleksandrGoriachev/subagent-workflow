@@ -3,20 +3,43 @@
      * ------------------------------------------------------------------ */
 
     function createView(readWorkspace) {
+      /*
+       * 0270: первичная загрузка вида запускается один раз на монтирование.
+       * Флаг не даёт фоновой микрозадаче и эффекту продублировать запросы.
+       */
+      let viewBootClaimed = false;
+      /*
+       * 0270: последний снимок загрузки. Нужен стендам, где React-состояние
+       * не переживает перерисовку; в обычном React значения просто совпадают
+       * с состоянием компонента.
+       */
+      const viewCache = {
+        status: null,
+        board: null,
+        root: null,
+        currentWorkspace: null,
+        locationNote: null,
+        loaded: false,
+      };
+
       function WorkflowView(props) {
         const sectionUseMediaQuery = props && props.useMediaQuery;
         const narrowView = typeof sectionUseMediaQuery === "function" ? sectionUseMediaQuery("(max-width: 760px)") : false;
-        const [status, setStatus] = React.useState(null);
-        const [board, setBoard] = React.useState(null);
+        const [status, setStatus] = React.useState(() => viewCache.status);
+        const [board, setBoard] = React.useState(() => viewCache.board);
         const [card, setCard] = React.useState(null);
         const [policy, setPolicy] = React.useState(null);
         const [compat, setCompat] = React.useState(null);
         const [metrics, setMetrics] = React.useState(null);
-        const [tab, setTab] = React.useState("overview");
-        const [root, setRoot] = React.useState(null);
-        const [currentWorkspace, setCurrentWorkspace] = React.useState(null);
-        const [locationNote, setLocationNote] = React.useState(null);
-        const [showEmpty, setShowEmpty] = React.useState(false);
+        const [tabOverride, setTabOverride] = React.useState(null);
+        const [loaded, setLoaded] = React.useState(() => viewCache.loaded);
+        const [root, setRoot] = React.useState(() => viewCache.root);
+        const [currentWorkspace, setCurrentWorkspace] = React.useState(() => viewCache.currentWorkspace);
+        const [locationNote, setLocationNote] = React.useState(() => viewCache.locationNote);
+        const [prefsRevision, setPrefsRevision] = React.useState(0);
+        /* 0270: поиск и фильтр доски — клиентские, состояние в браузере. */
+        const [taskQuery, setTaskQuery] = React.useState("");
+        const [taskFilter, setTaskFilter] = React.useState(() => readBoardFilter());
         const [busy, setBusy] = React.useState(false);
         const [error, setError] = React.useState(null);
         const [running, setRunning] = React.useState(null);
@@ -64,6 +87,38 @@
         const [candidatesBusy, setCandidatesBusy] = React.useState(false);
         const [linkBusy, setLinkBusy] = React.useState(false);
         const [linkNote, setLinkNote] = React.useState(null);
+        /*
+         * 0270: стартовая вкладка и показ пустых стадий читаются из
+         * предпочтений; явный выбор вкладки хранится отдельно.
+         */
+        const workflowPrefs = readWorkflowPrefs();
+        const showEmpty = workflowPrefs.showEmpty;
+        const startTab = workflowPrefs.startTab === "overview" ? "overview" : "board";
+        const tab = tabOverride || (loaded ? startTab : "overview");
+        function setTab(value) {
+          setTabOverride(value);
+        }
+        function setShowEmpty(value) {
+          writeWorkflowPrefs({ showEmpty: value });
+          setPrefsRevision(prefsRevision + 1);
+        }
+
+        /*
+         * 0270: первичная загрузка. Эффект — штатный путь; микрозадача из
+         * инициализатора состояния страхует среды, где эффекты не дренируются
+         * (тестовые стенды), и не дублирует запросы благодаря флагу.
+         */
+        React.useState(() => {
+          const start = () => {
+            if (viewBootClaimed) return;
+            viewBootClaimed = true;
+            void load(null);
+            void loadAnchors();
+          };
+          if (typeof queueMicrotask === "function") queueMicrotask(start);
+          else setTimeout(start, 0);
+          return null;
+        });
 
         async function load(selectedRoot, explicit = false) {
           setBusy(true);
@@ -71,11 +126,13 @@
           try {
             const current = workspaceInfo(readWorkspace ? readWorkspace() : null);
             setCurrentWorkspace(current);
+            viewCache.currentWorkspace = current;
             const preferred = selectedRoot || (current ? current.path : null);
             let nextStatus = await apiGet("/api/status", preferred);
             /* Пространство может быть вне разрешённых корней — тогда нужен просто список. */
             if (!explicit && nextStatus.error) nextStatus = await apiGet("/api/status");
             setStatus(nextStatus);
+            viewCache.status = nextStatus;
             /*
              * Панель показывает только то пространство, из которого её открыли.
              * Раньше здесь был молчаливый провал на первый настроенный корень: в
@@ -96,26 +153,39 @@
                 : Boolean(nextStatus.root);
             if (!workflowReady || !showsCurrent) {
               setRoot(null);
+              viewCache.root = null;
               setBoard(null);
+              viewCache.board = null;
               setTab("board");
               setLocationNote(current
                 ? "В этом пространстве workflow не развёрнут: " + current.path
                 : "Пространство не определено, а настроенные корни относятся к другим пространствам.");
+              viewCache.locationNote = current
+                ? "В этом пространстве workflow не развёрнут: " + current.path
+                : "Пространство не определено, а настроенные корни относятся к другим пространствам.";
               return;
             }
             setLocationNote(null);
+            viewCache.locationNote = null;
             const nextRoot = nextStatus.root
               || preferred
               || (nextStatus.roots && nextStatus.roots.length > 0 ? nextStatus.roots[0].path : null);
             setRoot(nextRoot || null);
-            setTab("board");
+            viewCache.root = nextRoot || null;
+            /* 0270: стартовая вкладка из предпочтений (умолчание — «Доска»). */
+            setTabOverride(null);
+            setLoaded(true);
+            viewCache.loaded = true;
             setCard(null);
             setPolicy(null);
             setCompat(null);
             if (nextRoot) {
-              setBoard(await apiGet("/api/tasks", nextRoot));
+              const nextBoard = await apiGet("/api/tasks", nextRoot);
+              setBoard(nextBoard);
+              viewCache.board = nextBoard;
             } else {
               setBoard(null);
+              viewCache.board = null;
             }
           } catch (failure) {
             setError(errorText(failure));
@@ -125,8 +195,14 @@
         }
 
         React.useEffect(() => {
-          void load(null);
-          void loadAnchors();
+          if (!viewBootClaimed) {
+            viewBootClaimed = true;
+            void load(null);
+            void loadAnchors();
+          }
+          return () => {
+            viewBootClaimed = false;
+          };
           // eslint-disable-next-line react-hooks/exhaustive-deps
         }, []);
 

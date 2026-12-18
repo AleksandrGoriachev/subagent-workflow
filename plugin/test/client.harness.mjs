@@ -125,7 +125,9 @@ export function mountAll(plugin, workspaceService = null) {
     slots: {
       inject(name, callback) {
         assert.ok(
-          name === 'conversation.view' || name === 'conversation.session.panel.section',
+          name === 'conversation.view'
+            || name === 'conversation.session.panel.section'
+            || name === 'settings.general.group',
           'unexpected slot: ' + name,
         );
         callback();

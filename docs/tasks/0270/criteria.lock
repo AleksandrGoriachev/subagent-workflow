@@ -1,11 +1,11 @@
 {
   "version": 3,
   "task": "0270",
-  "taskFileSha256": "eab4d86fd9e9264e88a59e192bd4f3d830eff8ce7367ac1fa80174b71fe98216",
-  "criteriaSha256": "f36d6ee56f93ff886373804956347dc9536643e4a99500fb58d5927352364cc1",
-  "criteriaJsonSha256": "f2b16dc95a3a583c07b3667dd4502ffcf3ceb06b74eee95ad2510d7147e2d2cc",
+  "taskFileSha256": "fea1bfbfdd46dc51c944aebb13ac273a6cc3b51a9df6f0a0b2986455a482ca87",
+  "criteriaSha256": "04f004615a69696ce40e626a6c303c0b41dfa257edc20dbe5bb7de1860274357",
+  "criteriaJsonSha256": "2d79032146f5a324403adb8ca74ba53c4637b9555f491ec8f9983171debf28db",
   "attackSha256": null,
-  "contractCommit": "2cb9e09ec011a57b00c18b4a626817274b452be3",
+  "contractCommit": "c0ab276aa87ed3aa42106619cafeb7a7a2f86436",
   "protected": [
     {
       "path": "spec/SPEC.md",
@@ -997,9 +997,26 @@
         "tags": [
           "tests"
         ]
+      },
+      {
+        "id": "C6",
+        "command": "node docs/tasks/0270/checks/check-negative-0270.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutRegex": "NEGATIVE-0270 OK"
+        },
+        "covers": [
+          "plugin/client/99-tail.js",
+          "plugin/lib/client.js"
+        ],
+        "tags": [
+          "negative"
+        ]
       }
     ]
   },
-  "createdAt": "2026-12-18T20:43:22.808Z",
+  "createdAt": "2026-12-18T20:45:27.534Z",
   "tool": "subagent-workflow/2.8.24"
 }

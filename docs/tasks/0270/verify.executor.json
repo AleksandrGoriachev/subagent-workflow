@@ -1,0 +1,250 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": null,
+  "runKind": "self",
+  "task": "0270",
+  "createdAt": "2026-12-18T21:05:27.084Z",
+  "headSha": "c0ab276aa87ed3aa42106619cafeb7a7a2f86436",
+  "vcs": "git",
+  "contractCommit": "c0ab276aa87ed3aa42106619cafeb7a7a2f86436",
+  "criteriaSha256": "04f004615a69696ce40e626a6c303c0b41dfa257edc20dbe5bb7de1860274357",
+  "criteriaJsonSha256": "2d79032146f5a324403adb8ca74ba53c4637b9555f491ec8f9983171debf28db",
+  "taskFileSha256": "fea1bfbfdd46dc51c944aebb13ac273a6cc3b51a9df6f0a0b2986455a482ca87",
+  "changedPaths": [
+    "docs/tasks/0270/criteria.lock",
+    "docs/tasks/0270/gates.jsonl",
+    "docs/tasks/0270/gates.jsonl.tip",
+    "docs/tasks/0270/red.json",
+    "plugin/client/03-styles.js",
+    "plugin/client/04-helpers.js",
+    "plugin/client/05-view.js",
+    "plugin/client/08-board.js",
+    "plugin/client/09-board-detail.js",
+    "plugin/client/99-tail.js",
+    "plugin/lib/client.js",
+    "plugin/test/client.board-filter.test.mjs",
+    "plugin/test/client.harness.mjs",
+    "plugin/test/client.session-panel.test.mjs",
+    "plugin/test/client.settings.test.mjs"
+  ],
+  "coverage": {
+    "declared": 16,
+    "covered": [
+      {
+        "path": "plugin/client/03-styles.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/client/04-helpers.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/client/05-view.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/client/08-board.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/client/09-board-detail.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/client/99-tail.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/lib/client.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/test/client.board-filter.test.mjs",
+        "criterion": "C5"
+      },
+      {
+        "path": "plugin/test/client.harness.mjs",
+        "criterion": "C5"
+      },
+      {
+        "path": "plugin/test/client.session-panel.test.mjs",
+        "criterion": "C5"
+      },
+      {
+        "path": "plugin/test/client.settings.test.mjs",
+        "criterion": "C5"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0270/checks/check-build-0270.mjs",
+      "exitCode": 0,
+      "durationMs": 685,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "9307e92aa1cd983999460a9d1d0e5e980d68fa09d84cb1d6cd7a14f77909c2c7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "BUILD-0270 note: CODE-SIZE FAIL: spec/scripts/task-accept.mjs 931 строк: порог 900 превышен — нужна отдельная задача\nBUILD-0270 OK: сборка совпадает, 13 фрагментов, panel-split c1–c3, code-size c1\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node docs/tasks/0270/checks/check-section-0270.mjs",
+      "exitCode": 0,
+      "durationMs": 145,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "0fce2a9ce7478a74a50fb6cd60beafa54c16efb0126c6f54e237cdb21f9e27c0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "SECTION-ENRICH OK: активные задачи и замечания нарисованы, лишних запросов нет\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node docs/tasks/0270/checks/check-board-0270.mjs",
+      "exitCode": 0,
+      "durationMs": 218,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "f125b0d04957f6dce660ad2a7e70ac2ea2dfcea901a0e8dea8656e9fc6f13854",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "BOARD-0270 OK: поиск, фильтры, счётчик, пустой результат и запоминание фильтра работают\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node docs/tasks/0270/checks/check-settings-0270.mjs",
+      "exitCode": 0,
+      "durationMs": 314,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "831018c12738928dd59b5a28288c5fd2a45f3f5b928280c871930b7623e38c82",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "SETTINGS-0270 OK: группа Workflow и prefs работают, секция/старт/пустые стадии следуют предпочтениям\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 0,
+      "durationMs": 104728,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "3c4b91dd9066736cfe8ed2c955d25456e1b30efd05d2d02bcb6c4806ff6792e6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "plugin test: 60 файл(ов)\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6",
+      "command": "node docs/tasks/0270/checks/check-negative-0270.mjs",
+      "exitCode": 0,
+      "durationMs": 137,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "675744f245a4659f55b5368a3c6e4312025e7b23c64700126956c159614d4bfe",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "NEGATIVE-0270 OK: вне корней секция null, вызовы: /workflow/api/status\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 6,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "c0ab276aa87ed3aa42106619cafeb7a7a2f86436",
+    "contractCommit": "c0ab276aa87ed3aa42106619cafeb7a7a2f86436",
+    "criteriaJsonSha256": "2d79032146f5a324403adb8ca74ba53c4637b9555f491ec8f9983171debf28db",
+    "failed": 3,
+    "failedIds": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "mustPass": [
+        "C1",
+        "C5",
+        "C6"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C4",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "c0ab276aa87ed3aa42106619cafeb7a7a2f86436",
+  "headDrift": null,
+  "worktreeDigest": "0705d474508eebaf94ef2e13e9012498866b00a23561cff8104d26c8b5f1cc10",
+  "log": "verify.log"
+}
