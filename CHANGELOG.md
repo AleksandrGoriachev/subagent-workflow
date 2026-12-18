@@ -1,5 +1,12 @@
 # Изменения
 
+## 2.8.23 — 2026-12-18 (панель 0.9.42) — тест engines.dsh (0265)
+
+- **Тест `plugin/test/compat.test.mjs` ждёт актуальный `engines.dsh`** `>=0.2.2-rc.5 <0.4.0`
+  (0261); было устаревшее `>=0.2.0-0 <0.3.0`. `node --test plugin/test/compat.test.mjs` — 15/15,
+  полный `node plugin/tools/test.mjs` — 364/364.
+- Поставка панели 0.9.42 не менялась (ассет `dsh-workflow-console-0.9.42.tgz` v2.8.22).
+
 ## 2.8.22 — 2026-12-18 (панель 0.9.42) — PLUGIN_VERSION и стенд DSH 0.3.0-rc.3 (0263)
 
 - **Панель 0.9.42 — версия в панели и `/api/status` (0263).** `plugin/lib/compat.js`:
