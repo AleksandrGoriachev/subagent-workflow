@@ -1,5 +1,15 @@
 # Изменения
 
+## 2.8.22 — 2026-12-18 (панель 0.9.42) — PLUGIN_VERSION и стенд DSH 0.3.0-rc.3 (0263)
+
+- **Панель 0.9.42 — версия в панели и `/api/status` (0263).** `plugin/lib/compat.js`:
+  `PLUGIN_VERSION = '0.9.42'` (было `'0.9.41'`), совпадает с `plugin/package.json`; панель и
+  `/api/status` называют v0.9.42. `node --test plugin/test/compat.test.mjs` — 15/15.
+- **Совместимость с DSH 0.3.0 подтверждена на стенде 0.3.0-rc.3:** плагины 0.9.42 + 1.0.133
+  загружаются, `/workflow/api/status` и `/project-graph/api/status` отвечают, «Консоль workflow» и
+  «Structure» рендерятся без ошибок React, `project_graph_spawn` создаёт ребёнка с полным набором
+  инструментов (bash) через явный `agentPreset`, `node-check` 7/7.
+
 ## 2.8.21 — 2026-12-18 (панель 0.9.42) — совместимость с DSH 0.3.0 (0261)
 
 - **Панель 0.9.42 — совместимость с DSH 0.3.0 (0261).** `plugin/package.json`: `engines.dsh`
