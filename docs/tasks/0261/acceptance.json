@@ -1,0 +1,180 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0261",
+  "title": "Панель 0.9.42: engines.dsh под DSH 0.3.0 и parent.token в стороже",
+  "risk": "medium",
+  "taskFileSha256": "97f6ce76002136d0c472c007664a49f591991fef6809b3bb19e245865966c18b",
+  "criteriaSha256": "97e485627679becd972adac92fa3315c53cf1118c782b910de5bf30f777eb85b",
+  "criteriaJsonSha256": "46b9504e291b6e317164e0d5c07924eb7422a624c4110f9191144ed6037573e7",
+  "contractCommit": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+  "baseCommit": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+  "candidateCommit": "eaee61f6f58e4b6ca099b9e60a397e40d3f51a56",
+  "tree": "aebc23861e62b292b922d5b3dfa697cca9e410ff",
+  "worktreeDigest": "8a6287ebbcc1ab3fab571cede26bb799f540374b38f32344081e8c7391258b5e",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-95940d1f-f111-4d2c-b129-8d38c21f317d",
+    "model": "unknown"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "1b94827a-f291-4088-831c-02af5868dd44",
+    "model": "unknown",
+    "modelSource": "unknown",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "bf8587b38cb47a3d5df5cf79e865ed51",
+    "runKind": "accept",
+    "startedAt": "2026-12-18T13:32:36.333Z",
+    "finishedAt": "2026-12-18T13:32:36.994Z",
+    "durationMs": 662,
+    "host": "PC3348",
+    "node": "v24.24.0",
+    "verifySha256": "27d4f6b0ab0c89ec1423d7cd5052cc10c740636b31e5d296188be0743dfdb878",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+    "contractCommit": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+    "criteriaJsonSha256": "46b9504e291b6e317164e0d5c07924eb7422a624c4110f9191144ed6037573e7",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C2"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2"
+      ],
+      "mustPass": [
+        "C3"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0261/checks/check-parent-token.mjs",
+      "exitCode": 0,
+      "durationMs": 62,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node docs/tasks/0261/checks/check-manifest.mjs",
+      "exitCode": 0,
+      "durationMs": 56,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node docs/tasks/0261/checks/check-negative-range.mjs",
+      "exitCode": 0,
+      "durationMs": 56,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "99b011df-8af3-48b8-a85a-426db1acc61a",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:executor",
+    "at": "2026-12-18T13:32:01.135Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-18T13:32:37.192Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+    "taskFileSha256": "97f6ce76002136d0c472c007664a49f591991fef6809b3bb19e245865966c18b",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 0,
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "assumed": [],
+    "confirmed": 0
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "worktree": {
+    "headBefore": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+    "head": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+    "trackedChanges": 3,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "s6DBl+w4dGDbsCGJlYtXSlsP+AZj5Fygs/1gHppf+7M1OIQBel4S0LBd8Zg9A/KQPLEZqJxRFxVdJz/4YgW7Bg=="
+}
