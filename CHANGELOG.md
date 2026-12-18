@@ -1,5 +1,15 @@
 # Изменения
 
+## 2.8.21 — 2026-12-18 (панель 0.9.42) — совместимость с DSH 0.3.0 (0261)
+
+- **Панель 0.9.42 — совместимость с DSH 0.3.0 (0261).** `plugin/package.json`: `engines.dsh`
+  `">=0.2.2-rc.5 <0.4.0"` — DSH 0.3.0 больше не отказывает в установке/старте профиля; диапазон
+  пускает 0.2.2-rc.5 (откат) и 0.3.0-rc.x, 0.4.0 отсечён.
+- **Сторож ожиданий: `parent.token` (DSH 0.3.0).** В `plugin/lib/wait-guard.js` `callIdCwd` берёт id
+  родителя из `exec.parent.token`, когда `exec.parent` — объект (`ToolExecutionInput.parent` в DSH
+  0.3.0); строковый `parent` по-прежнему работает; тест в `plugin/test/wait-guard.test.mjs`.
+- **Проверка.** `node spec/scripts/task-verify.mjs --task docs/tasks/0262` — критерии C1–C2 PASS.
+
 ## 2.8.20 — 2026-12-18 — уборка /tmp и один каталог прогона (0259, hotfix 7fb2a8a)
 
 - **`/tmp` больше не копится после прогонов (0259).** `spec/scripts/task-verify.mjs`, `task-red.mjs`,
