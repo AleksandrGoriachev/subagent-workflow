@@ -1,0 +1,34 @@
+{
+  "task": "0265",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "engines.dsh ожидание"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "compat.test.mjs ожидает engines.dsh >=0.2.2-rc.5 <0.4.0 и зелёный 15/15",
+      "command": "node docs/tasks/0265/checks/check-compat-test.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/test/compat.test.mjs"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "COMPAT-TEST OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    }
+  ]
+}
