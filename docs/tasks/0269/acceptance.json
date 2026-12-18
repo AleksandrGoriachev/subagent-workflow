@@ -1,0 +1,155 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0269",
+  "title": "Реестр отклонений тени: 0267",
+  "risk": "low",
+  "taskFileSha256": "dd5a650c572e60b9ce0bfe860fbb943df9b2d075c1d16af1964391d5406416bf",
+  "criteriaSha256": "d75d68446278dd72cee00675f54e93cdbe50c4425e9fcf08c3a2253f747beb86",
+  "criteriaJsonSha256": "81e4bcb8aa97728988c3fe8ddc3437cc41c2feebcd065fe4181366d967035836",
+  "contractCommit": "e1ded4075a0012fe9372a6bb46cc139c787e5fa6",
+  "baseCommit": "e1ded4075a0012fe9372a6bb46cc139c787e5fa6",
+  "candidateCommit": "cc24fd1026e79744d00abf362b993dacf86907b3",
+  "tree": "876800330bae10e6744fb17ab10c64a24d6dcd47",
+  "worktreeDigest": "cc03ada6b143004c61a622987a9928773e7ea52739f1ced624b061678dcba8be",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-95940d1f-f111-4d2c-b129-8d38c21f317d",
+    "model": "unknown"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "110b33a1-579b-46e3-883d-805d993c9d2b",
+    "model": "glm-5.3-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "5a84ca590314c649e43ebc5798559f9d",
+    "runKind": "accept",
+    "startedAt": "2026-12-18T16:31:43.440Z",
+    "finishedAt": "2026-12-18T16:31:45.890Z",
+    "durationMs": 2451,
+    "host": "PC3348",
+    "node": "v24.24.0",
+    "verifySha256": "e67582a382b42ed30f1a537efdd5207735d50cb2f526f981eb860fb76afcf871",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "e1ded4075a0012fe9372a6bb46cc139c787e5fa6",
+    "contractCommit": "e1ded4075a0012fe9372a6bb46cc139c787e5fa6",
+    "criteriaJsonSha256": "81e4bcb8aa97728988c3fe8ddc3437cc41c2feebcd065fe4181366d967035836",
+    "failed": 1,
+    "failedIds": [
+      "C1"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1"
+      ],
+      "mustPass": [],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0269/checks/check-shadow-registry.mjs",
+      "exitCode": 0,
+      "durationMs": 451,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "a87a44d3-6249-41e7-bb60-5354e08c65e9",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:executor",
+    "at": "2026-12-18T16:31:07.104Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-18T16:31:46.474Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "e1ded4075a0012fe9372a6bb46cc139c787e5fa6",
+    "taskFileSha256": "dd5a650c572e60b9ce0bfe860fbb943df9b2d075c1d16af1964391d5406416bf",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 0,
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "assumed": [],
+    "confirmed": 0
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "worktree": {
+    "headBefore": "e1ded4075a0012fe9372a6bb46cc139c787e5fa6",
+    "head": "e1ded4075a0012fe9372a6bb46cc139c787e5fa6",
+    "trackedChanges": 1,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "xL11GPltdxwEtukFtKyReFximcmhgzYKQvxq/I2x9wjK78rfSDm9+Vi0ZEidWZCe+FoI1db3NYq+QLk/tkHECQ=="
+}
