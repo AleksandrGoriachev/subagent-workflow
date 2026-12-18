@@ -1,0 +1,34 @@
+{
+  "task": "0269",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "SHADOW-REGISTRY FAIL"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "Реестр отклонений тени: 0267 покрыт, сводка тени exit 0 и расхождений 0",
+      "command": "node docs/tasks/0269/checks/check-shadow-registry.mjs",
+      "cwd": ".",
+      "covers": [
+        "docs/shadow-deviations.json"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "SHADOW-REGISTRY OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    }
+  ]
+}
