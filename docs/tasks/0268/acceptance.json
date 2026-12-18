@@ -1,0 +1,171 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0268",
+  "title": "Версии и текст выпуска 2.8.24 (панель 0.9.43)",
+  "risk": "low",
+  "taskFileSha256": "fbb50503af130566aba9c20d7dfe258090dba966035cb85ed7ef5ee938359f3c",
+  "criteriaSha256": "b1dfe925849c7936efc3f40c74136c4912ecbd229faff5f3375055c0e25c8cf3",
+  "criteriaJsonSha256": "2caf9d0825321ec065d74a523620a7d400cb6189dead65ea295e3066af177fc7",
+  "contractCommit": "95035352d072e9efa5c8a2875657b243bc6a76e0",
+  "baseCommit": "95035352d072e9efa5c8a2875657b243bc6a76e0",
+  "candidateCommit": "1fb77dcf04d248d61ba3c532d712a78be2491385",
+  "tree": "e29e0b54910964e4b4cc71c1ac74dcaac4d18473",
+  "worktreeDigest": "99d1e7b182ad2878112c71f763cb9f1a8f742e01e2b5db658e6bf7e38d230fc6",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-95940d1f-f111-4d2c-b129-8d38c21f317d",
+    "model": "unknown"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "a34fe97a-fa5d-45ee-99f5-eaf3b206add3",
+    "model": "unknown",
+    "modelSource": "unknown",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "23f1ed4efc8babac6bd0b0eefd484191",
+    "runKind": "accept",
+    "startedAt": "2026-12-18T16:28:18.912Z",
+    "finishedAt": "2026-12-18T16:28:19.324Z",
+    "durationMs": 412,
+    "host": "PC3348",
+    "node": "v24.24.0",
+    "verifySha256": "fc8551030b43259e755c535a2a126ecb9878b1c9be829ac678f3a75ed13c1d8e",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "95035352d072e9efa5c8a2875657b243bc6a76e0",
+    "contractCommit": "95035352d072e9efa5c8a2875657b243bc6a76e0",
+    "criteriaJsonSha256": "2caf9d0825321ec065d74a523620a7d400cb6189dead65ea295e3066af177fc7",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C2"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2"
+      ],
+      "mustPass": [],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const p=JSON.parse(fs.readFileSync('package.json','utf8')).version;if(v!=='2.8.24'||p!=='2.8.24'){console.error('version mismatch',v,p);process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 26,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');if(!/^## 2\\\\.8\\\\.24/m.test(t)){console.error('нет раздела 2.8.24');process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 26,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "618571d1-b660-4b89-b5b3-0e14b9ed4d64",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:executor",
+    "at": "2026-12-18T16:26:31.842Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-18T16:28:19.423Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "95035352d072e9efa5c8a2875657b243bc6a76e0",
+    "taskFileSha256": "fbb50503af130566aba9c20d7dfe258090dba966035cb85ed7ef5ee938359f3c",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 0,
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "assumed": [],
+    "confirmed": 0
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "worktree": {
+    "headBefore": "95035352d072e9efa5c8a2875657b243bc6a76e0",
+    "head": "95035352d072e9efa5c8a2875657b243bc6a76e0",
+    "trackedChanges": 3,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "p/w6XYqli7mrAZjTeTyrNJUyCfapLDHLU6irRDEnkGNeBrGLd+Zn4xVsBUJTkhtZzJFHHHeTJXZyugKanYdvCQ=="
+}
