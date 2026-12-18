@@ -215,7 +215,16 @@
             { type: "button", style: tab === "metrics" ? S.tabActive : S.tab, onClick: () => void openMetrics() },
             "Метрики",
           );
-          return h("div", { style: S.tabs }, boardTab, overviewTab, anchorsTab, policyTab, compatTab, metricsTab);
+          return h(
+            "div",
+            { style: narrowView ? Object.assign({}, S.tabs, { flexWrap: "wrap" }) : S.tabs },
+            boardTab,
+            overviewTab,
+            anchorsTab,
+            policyTab,
+            compatTab,
+            metricsTab,
+          );
         }
 
         function stageColumn(stage) {
@@ -223,7 +232,14 @@
           const empty = items.length === 0;
           return h(
             "div",
-            { key: stage.code, style: empty ? Object.assign({}, S.column, S.columnDim) : S.column },
+            {
+              key: stage.code,
+              style: narrowView
+                ? S.columnNarrow
+                : empty
+                  ? Object.assign({}, S.column, S.columnDim)
+                  : S.column,
+            },
             h(
               "div",
               { style: S.columnTitle, title: stage.description },
@@ -409,4 +425,3 @@
             renderOverviewTasks(tasks),
           );
         }
-

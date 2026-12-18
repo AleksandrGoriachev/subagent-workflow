@@ -116,23 +116,32 @@ export async function loadBundle(ReactImpl) {
   });
 }
 
-export function mount(plugin, workspaceService = null) {
-  let slot = null;
+export function mountAll(plugin, workspaceService = null) {
+  const slots = [];
   plugin.apply({
     get(name) {
       return name === 'uiWorkspace' ? workspaceService : undefined;
     },
     slots: {
       inject(name, callback) {
-        assert.equal(name, 'conversation.view');
+        assert.ok(
+          name === 'conversation.view' || name === 'conversation.session.panel.section',
+          'unexpected slot: ' + name,
+        );
         callback();
       },
       register(options, component) {
-        slot = { options, component };
+        slots.push({ options, component });
       },
     },
   });
-  return slot;
+  return slots;
+}
+
+export function mount(plugin, workspaceService = null) {
+  const slot = mountAll(plugin, workspaceService)
+    .find((item) => item.options && item.options.name === 'conversation.view');
+  return slot || null;
 }
 
 export function fakeWorkspace(path, title = 'fixture-workspace') {

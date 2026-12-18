@@ -3,7 +3,9 @@
      * ------------------------------------------------------------------ */
 
     function createView(readWorkspace) {
-      function WorkflowView() {
+      function WorkflowView(props) {
+        const sectionUseMediaQuery = props && props.useMediaQuery;
+        const narrowView = typeof sectionUseMediaQuery === "function" ? sectionUseMediaQuery("(max-width: 760px)") : false;
         const [status, setStatus] = React.useState(null);
         const [board, setBoard] = React.useState(null);
         const [card, setCard] = React.useState(null);
@@ -498,4 +500,3 @@
             setLinkBusy(false);
           }
         }
-

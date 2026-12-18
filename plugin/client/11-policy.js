@@ -476,13 +476,13 @@
 
         return h(
           "div",
-          { style: S.root },
+          { style: S.root, "data-wf-view": "workflow", "data-wf-narrow": narrowView ? "1" : "0" },
           h("style", { key: "tooltip-css" }, TOOLTIP_CSS),
           renderHeader(),
           renderTabs(),
           h(
             "div",
-            { style: S.content },
+            { style: narrowView ? Object.assign({}, S.content, { padding: "8px" }) : S.content },
             renderLocation(),
             renderRun(),
             renderDeployNote(),
@@ -508,4 +508,3 @@
       }
       return WorkflowView;
     }
-

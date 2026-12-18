@@ -2,6 +2,10 @@
     const VIEW_ID = "workflow";
     const VIEW_LABEL = "Консоль workflow";
     const ORDER = 40;
+    /* 0267: секция Workflow в панели сессии DSH 0.3.0. */
+    const PANEL_SECTION_ID = "workflow";
+    const PANEL_SECTION_LABEL = "Workflow";
+    const PANEL_SECTION_ORDER = 150;
 
     /*
      * 0.7.0: развёртывание движка. Кнопка ставит вложенную в tarball спеку в
@@ -182,4 +186,3 @@
     };
 
     const RISK_COLOR = { low: T.success, medium: T.warn, high: T.danger };
-

@@ -102,6 +102,7 @@
         whiteSpace: "pre-wrap",
       },
       board: { display: "flex", gap: "10px", alignItems: "flex-start", minHeight: "200px" },
+      boardNarrow: { display: "flex", flexDirection: "column", gap: "10px", alignItems: "stretch", minHeight: "200px" },
       column: {
         flex: "0 0 252px",
         maxWidth: "252px",
@@ -110,6 +111,7 @@
         borderRadius: "8px",
         padding: "8px",
       },
+      columnNarrow: { flex: "1 1 auto", maxWidth: "none", width: "100%", background: T.bg1, border: "1px solid " + T.border1, borderRadius: "8px", padding: "8px" },
       columnTitle: { display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600", marginBottom: "6px" },
       columnDot: { width: "8px", height: "8px", borderRadius: "50%", display: "inline-block" },
       count: { color: T.tertiary, fontWeight: "400", marginLeft: "auto" },
@@ -164,6 +166,7 @@
         wordBreak: "break-all",
       },
       table: { width: "100%", borderCollapse: "collapse", fontSize: "12px" },
+      tableWrap: { overflowX: "auto", maxWidth: "100%" },
       th: {
         textAlign: "left",
         fontWeight: "600",
@@ -305,4 +308,3 @@
         wordBreak: "break-word",
       },
     };
-

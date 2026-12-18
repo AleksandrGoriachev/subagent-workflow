@@ -1,0 +1,190 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.23",
+  "task": "0267",
+  "createdAt": "2026-12-18T16:14:58.408Z",
+  "base": "HEAD",
+  "baseSha": "636ee34290ba1755a65cb09ec5d77582f29c0dbb",
+  "headSha": "636ee34290ba1755a65cb09ec5d77582f29c0dbb",
+  "contractCommit": "636ee34290ba1755a65cb09ec5d77582f29c0dbb",
+  "criteriaSha256": "5d78dba7eebc7fb3dda34a18959919941d7bbccfe57b510cea8699d4105cb0eb",
+  "criteriaJsonSha256": "12cbac2b588de55d7aef9187599994f5cbe15322d2119f5ada166ac21f49372a",
+  "dirtyPaths": [
+    "docs/tasks/0267/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0267/checks/check-manifest.mjs",
+      "exitCode": 1,
+      "durationMs": 142,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /MANIFEST OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "5d00d1bd6cc61daf90f514ca346fd87b0ec24e9d8c0763e70df5d6a719fa5ebb",
+      "stdoutPreview": "",
+      "stderrPreview": "MANIFEST FAIL: plugin/package.json version=0.9.42; engines.dsh=\">=0.2.2-rc.5 <0.4.0\"; PLUGIN_VERSION не 0.9.43; compat.test ожидает не >=0.3.0-rc.3 <0.4.0\n"
+    },
+    {
+      "id": "C2",
+      "command": "node docs/tasks/0267/checks/check-client-build.mjs",
+      "exitCode": 1,
+      "durationMs": 284,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /CLIENT-BUILD OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "1846adbcf4e0f472e7221b8c642a8c8cdef898243ffdb170662eb03f71197a4d",
+      "stdoutPreview": "",
+      "stderrPreview": "CLIENT-BUILD FAIL: в 99-tail нет регистрации conversation.session.panel.section; в 99-tail нет PANEL_SECTION_ID; в собранном client.js нет секции панели сессии; exports.inject без uiResponsive; exports.inject без theme\n"
+    },
+    {
+      "id": "C3",
+      "command": "node docs/tasks/0267/checks/check-section.mjs",
+      "exitCode": 1,
+      "durationMs": 177,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /SECTION OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "64aab130cec2e40a913fdb706d1390703da568ff2e5045158e527e543b09959e",
+      "stdoutPreview": "",
+      "stderrPreview": "SECTION FAIL: секция Workflow не зарегистрирована в conversation.session.panel.section\n"
+    },
+    {
+      "id": "C4",
+      "command": "node docs/tasks/0267/checks/check-negative.mjs",
+      "exitCode": 1,
+      "durationMs": 136,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /NEGATIVE OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "8343edb0baae0cb9c32aba2ee754c56b887431edea09e2d5c6be6468e58b56ba",
+      "stdoutPreview": "",
+      "stderrPreview": "NEGATIVE FAIL: секция Workflow не зарегистрирована\n"
+    },
+    {
+      "id": "C5",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 0,
+      "durationMs": 31713,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "c952cbebb86d1a39c0a1b01a52224e0e5acbd7f2136e70a3c31968cfff33f3d0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "plugin test: 57 файл(ов)\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6",
+      "command": "node docs/tasks/0267/checks/check-responsive.mjs",
+      "exitCode": 1,
+      "durationMs": 179,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /RESPONSIVE OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "2a91f30628385d3bd78001953177ae6557993fea037994e5f76afabb9163b688",
+      "stdoutPreview": "",
+      "stderrPreview": "RESPONSIVE FAIL: корень вида с data-wf-view\n"
+    }
+  ],
+  "executed": 6,
+  "failed": 5,
+  "failedIds": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C6"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C6"
+    ],
+    "mustPass": [
+      "C5"
+    ],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C2",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C3",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C4",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C6",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}

@@ -23,6 +23,10 @@ window.__ModuleLoader__.load({
     const VIEW_ID = "workflow";
     const VIEW_LABEL = "Консоль workflow";
     const ORDER = 40;
+    /* 0267: секция Workflow в панели сессии DSH 0.3.0. */
+    const PANEL_SECTION_ID = "workflow";
+    const PANEL_SECTION_LABEL = "Workflow";
+    const PANEL_SECTION_ORDER = 150;
 
     /*
      * 0.7.0: развёртывание движка. Кнопка ставит вложенную в tarball спеку в
@@ -203,7 +207,6 @@ window.__ModuleLoader__.load({
     };
 
     const RISK_COLOR = { low: T.success, medium: T.warn, high: T.danger };
-
     /* ------------------------------------------------------------------ *
      * подсказки к бейджам (WC-1): нативный title + aria-label, без своих
      * тултипов и зависимостей. Текст — человеческая фраза, не код поля.
@@ -425,6 +428,7 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
         whiteSpace: "pre-wrap",
       },
       board: { display: "flex", gap: "10px", alignItems: "flex-start", minHeight: "200px" },
+      boardNarrow: { display: "flex", flexDirection: "column", gap: "10px", alignItems: "stretch", minHeight: "200px" },
       column: {
         flex: "0 0 252px",
         maxWidth: "252px",
@@ -433,6 +437,7 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
         borderRadius: "8px",
         padding: "8px",
       },
+      columnNarrow: { flex: "1 1 auto", maxWidth: "none", width: "100%", background: T.bg1, border: "1px solid " + T.border1, borderRadius: "8px", padding: "8px" },
       columnTitle: { display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "600", marginBottom: "6px" },
       columnDot: { width: "8px", height: "8px", borderRadius: "50%", display: "inline-block" },
       count: { color: T.tertiary, fontWeight: "400", marginLeft: "auto" },
@@ -487,6 +492,7 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
         wordBreak: "break-all",
       },
       table: { width: "100%", borderCollapse: "collapse", fontSize: "12px" },
+      tableWrap: { overflowX: "auto", maxWidth: "100%" },
       th: {
         textAlign: "left",
         fontWeight: "600",
@@ -628,7 +634,6 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
         wordBreak: "break-word",
       },
     };
-
     /* ------------------------------------------------------------------ *
      * helpers
      * ------------------------------------------------------------------ */
@@ -843,19 +848,23 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
 
     function table(headers, rows) {
       return h(
-        "table",
-        { style: S.table },
-        h("thead", null, h("tr", null, headers.map((header, index) => h("th", { key: index, style: S.th }, header)))),
+        "div",
+        { style: S.tableWrap },
         h(
-          "tbody",
-          null,
-          rows.length === 0
-            ? h("tr", null, h("td", { colSpan: headers.length, style: Object.assign({}, S.td, { color: T.tertiary }) }, "—"))
-            : rows.map((row, index) => h(
-                "tr",
-                { key: index },
-                row.map((cell, cellIndex) => h("td", { key: cellIndex, style: S.td }, display(cell))),
-              )),
+          "table",
+          { style: S.table },
+          h("thead", null, h("tr", null, headers.map((header, index) => h("th", { key: index, style: S.th }, header)))),
+          h(
+            "tbody",
+            null,
+            rows.length === 0
+              ? h("tr", null, h("td", { colSpan: headers.length, style: Object.assign({}, S.td, { color: T.tertiary }) }, "—"))
+              : rows.map((row, index) => h(
+                  "tr",
+                  { key: index },
+                  row.map((cell, cellIndex) => h("td", { key: cellIndex, style: S.td }, display(cell))),
+                )),
+          ),
         ),
       );
     }
@@ -879,13 +888,14 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
         h("span", { style: S.flagText }, flag.message),
       );
     }
-
     /* ------------------------------------------------------------------ *
      * view
      * ------------------------------------------------------------------ */
 
     function createView(readWorkspace) {
-      function WorkflowView() {
+      function WorkflowView(props) {
+        const sectionUseMediaQuery = props && props.useMediaQuery;
+        const narrowView = typeof sectionUseMediaQuery === "function" ? sectionUseMediaQuery("(max-width: 760px)") : false;
         const [status, setStatus] = React.useState(null);
         const [board, setBoard] = React.useState(null);
         const [card, setCard] = React.useState(null);
@@ -1380,7 +1390,6 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
             setLinkBusy(false);
           }
         }
-
         /* ------------------------------------------------------------------ *
          * 0.8.0: версии движка и обновление
          * ------------------------------------------------------------------ */
@@ -2636,7 +2645,16 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
             { type: "button", style: tab === "metrics" ? S.tabActive : S.tab, onClick: () => void openMetrics() },
             "Метрики",
           );
-          return h("div", { style: S.tabs }, boardTab, overviewTab, anchorsTab, policyTab, compatTab, metricsTab);
+          return h(
+            "div",
+            { style: narrowView ? Object.assign({}, S.tabs, { flexWrap: "wrap" }) : S.tabs },
+            boardTab,
+            overviewTab,
+            anchorsTab,
+            policyTab,
+            compatTab,
+            metricsTab,
+          );
         }
 
         function stageColumn(stage) {
@@ -2644,7 +2662,14 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
           const empty = items.length === 0;
           return h(
             "div",
-            { key: stage.code, style: empty ? Object.assign({}, S.column, S.columnDim) : S.column },
+            {
+              key: stage.code,
+              style: narrowView
+                ? S.columnNarrow
+                : empty
+                  ? Object.assign({}, S.column, S.columnDim)
+                  : S.column,
+            },
             h(
               "div",
               { style: S.columnTitle, title: stage.description },
@@ -2830,7 +2855,6 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
             renderOverviewTasks(tasks),
           );
         }
-
         function renderBoard() {
           if (!board) {
             if (status && status.error) return h("div", { style: S.empty }, status.error);
@@ -3066,14 +3090,21 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
               "Показывать пустые стадии",
             ),
             visible.length > 0
-              ? h("div", { style: S.board }, visible.map(stageColumn))
+              ? h(
+                  "div",
+                  {
+                    style: narrowView ? S.boardNarrow : S.board,
+                    "data-wf-board": "",
+                    "data-wf-narrow": narrowView ? "1" : "0",
+                  },
+                  visible.map(stageColumn),
+                )
               : h("div", { style: S.empty }, "В этом репозитории нет задач workflow."),
             skipped.length > 0
               ? renderSkipped(skipped)
               : null,
           );
         }
-
         function renderFlags(flags) {
           if (!flags || flags.length === 0) return h("div", { style: S.empty }, "Флагов нет.");
           return h("div", null, flags.map(flagRow));
@@ -3911,13 +3942,13 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
 
         return h(
           "div",
-          { style: S.root },
+          { style: S.root, "data-wf-view": "workflow", "data-wf-narrow": narrowView ? "1" : "0" },
           h("style", { key: "tooltip-css" }, TOOLTIP_CSS),
           renderHeader(),
           renderTabs(),
           h(
             "div",
-            { style: S.content },
+            { style: narrowView ? Object.assign({}, S.content, { padding: "8px" }) : S.content },
             renderLocation(),
             renderRun(),
             renderDeployNote(),
@@ -3943,10 +3974,198 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
       }
       return WorkflowView;
     }
-
     /* ------------------------------------------------------------------ *
      * plugin entry
      * ------------------------------------------------------------------ */
+
+    /*
+     * 0267: секция «Workflow» в панели сессии DSH 0.3.0. Компактный блок про
+     * пространство текущей сессии: корень/воркспейс, движок, сторож и задачи.
+     * Вне настроенных корней панели секция ничего не рисует и не шлёт чужих
+     * запросов — сначала читается только список корней.
+     */
+    function sectionInside(parent, child) {
+      const normalize = (value) => String(value || "").replace(/\\/g, "/").replace(/\/+$/u, "").toLowerCase();
+      const parentPath = normalize(parent);
+      const childPath = normalize(child);
+      if (!parentPath || !childPath) return false;
+      return childPath === parentPath || childPath.indexOf(parentPath + "/") === 0;
+    }
+
+    const SECTION_ICONS = {
+      root: "M2 4.5 8 1.5l6 3v7l-6 3-6-3z",
+      guard: "M8 1.5 13 3v4c0 3.2-2.1 5.6-5 7-2.9-1.4-5-3.8-5-7V3z",
+      tasks: "M2.5 3.5h11v9h-11zM5 6.5h6M5 9.5h4",
+      error: "M8 2v7M8 12v1.5",
+    };
+
+    function sectionRow(kind, content, trailing, title) {
+      return h(
+        "div",
+        {
+          "data-session-panel-row": "",
+          "data-workflow-row": kind,
+          title: title || undefined,
+          style: { display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", minWidth: 0 },
+        },
+        h(
+          "span",
+          {
+            "data-row-part": "body",
+            style: { display: "flex", alignItems: "center", gap: "6px", minWidth: 0, flex: "1 1 auto" },
+          },
+          h(
+            "span",
+            {
+              "data-row-part": "icon",
+              "aria-hidden": "true",
+              style: { display: "inline-flex", alignItems: "center", color: T.secondary, flex: "0 0 auto" },
+            },
+            h(
+              "svg",
+              {
+                width: 16,
+                height: 16,
+                viewBox: "0 0 16 16",
+                fill: "none",
+                stroke: "currentColor",
+                strokeWidth: 1.5,
+                "aria-hidden": "true",
+              },
+              h("path", {
+                d: SECTION_ICONS[kind] || SECTION_ICONS.root,
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+              }),
+            ),
+          ),
+          h(
+            "span",
+            {
+              "data-row-part": "content",
+              style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+            },
+            content,
+          ),
+        ),
+        h(
+          "span",
+          {
+            "data-row-part": "trailing",
+            style: { color: T.tertiary, flex: "0 0 auto", fontSize: "11px" },
+          },
+          trailing === null || trailing === undefined ? "" : String(trailing),
+        ),
+      );
+    }
+
+    function WorkflowPanelSection(props) {
+      const source = props || {};
+      const directory = (typeof source.useProjection === "function" && source.useProjection("workingDirectory"))
+        || (typeof source.useSessions === "function" && source.useSessions(
+          (snapshot) => snapshot && snapshot.byId && snapshot.byId[source.sessionId]
+            ? snapshot.byId[source.sessionId].cwd
+            : undefined,
+        ))
+        || null;
+      const colorScheme = typeof source.useTheme === "function"
+        ? source.useTheme((snapshot) => (snapshot && snapshot.active ? snapshot.active.colorScheme : undefined))
+        : undefined;
+      const [state, setState] = React.useState({ loading: false, error: null, status: null, tasks: null });
+
+      React.useEffect(() => {
+        let cancelled = false;
+        if (!directory) {
+          setState({ loading: false, error: null, status: null, tasks: null });
+          return undefined;
+        }
+        setState({ loading: true, error: null, status: null, tasks: null });
+        (async () => {
+          try {
+            const list = await apiGet("/api/status");
+            const roots = list && Array.isArray(list.roots) ? list.roots : [];
+            let match = null;
+            for (const item of roots) {
+              if (!item || typeof item.path !== "string") continue;
+              if (!sectionInside(item.path, directory)) continue;
+              if (!match || item.path.length > match.length) match = item.path;
+            }
+            if (cancelled) return;
+            if (!match) {
+              setState({ loading: false, error: null, status: null, tasks: null });
+              return;
+            }
+            const both = await Promise.all([
+              apiGet("/api/status", match),
+              apiGet("/api/tasks", match),
+            ]);
+            if (cancelled) return;
+            setState({ loading: false, error: null, status: both[0] || null, tasks: both[1] || null });
+          } catch (failure) {
+            if (cancelled) return;
+            setState({ loading: false, error: errorText(failure), status: null, tasks: null });
+          }
+        })();
+        return () => {
+          cancelled = true;
+        };
+      }, [directory]);
+
+      if (!directory) return null;
+      if (state.error) {
+        return h(
+          "div",
+          {
+            "data-workflow-section": "",
+            "data-workflow-state": "error",
+            "data-color-scheme": colorScheme || undefined,
+            style: { display: "flex", flexDirection: "column", gap: "2px" },
+          },
+          sectionRow("error", "workflow: " + String(state.error), null),
+        );
+      }
+      if (!state.status) return null;
+
+      const status = state.status;
+      const engine = status.engine || {};
+      const guard = status.guard || {};
+      const rootLine = rootLabel(status.root || directory) + " · движок "
+        + (engine.installed ? "v" + fmt(engine.version) : "не подключён");
+      const guardSubscriptions = guard.registration
+        && guard.registration.preExecute === true
+        && guard.registration.postExecute === true
+        ? " · pre+post"
+        : " · без подписок";
+      const guardLine = "сторож: " + fmt(guard.policy)
+        + (guard.guardStatus && guard.guardStatus.registered === true
+          ? guardSubscriptions
+          : " · не зарегистрирован");
+      const taskData = state.tasks || {};
+      let taskLine = "задачи: нет данных";
+      let taskTrailing = null;
+      if (taskData.counts) {
+        const counts = taskData.counts;
+        const active = ["incomplete", "contract", "attack", "lock", "red", "green"]
+          .reduce((sum, key) => sum + (Number(counts[key]) || 0), 0);
+        const accepted = Number(counts.accepted) || 0;
+        const remarks = Number(counts.remarks) || 0;
+        taskLine = "задачи: в работе " + active + " · принято " + accepted
+          + (remarks > 0 ? " · замечаний " + remarks : "");
+        taskTrailing = Array.isArray(taskData.tasks) ? "всего " + taskData.tasks.length : null;
+      }
+      return h(
+        "div",
+        {
+          "data-workflow-section": "",
+          "data-workflow-state": "ready",
+          "data-color-scheme": colorScheme || undefined,
+          style: { display: "flex", flexDirection: "column", gap: "2px" },
+        },
+        sectionRow("root", rootLine, null, status.root || directory),
+        sectionRow("guard", guardLine, guard.policy || null),
+        sectionRow("tasks", taskLine, taskTrailing),
+      );
+    }
 
     function apply(rawContext) {
       const ctx = rawContext;
@@ -3980,10 +4199,21 @@ const REGRESS_HINT = "Регресс-долг из regress.baseline.json: зад
           View,
         ),
       );
+      ctx.slots.inject("conversation.session.panel.section", () =>
+        ctx.slots.register(
+          {
+            name: "conversation.session.panel.section",
+            id: PANEL_SECTION_ID,
+            order: PANEL_SECTION_ORDER,
+            label: () => PANEL_SECTION_LABEL,
+          },
+          WorkflowPanelSection,
+        ),
+      );
     }
 
     exports.apply = apply;
-    exports.inject = ["slots"];
+    exports.inject = ["slots", "uiResponsive", "theme"];
     return module.exports;
   },
 });

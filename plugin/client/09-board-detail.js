@@ -233,11 +233,18 @@
               "Показывать пустые стадии",
             ),
             visible.length > 0
-              ? h("div", { style: S.board }, visible.map(stageColumn))
+              ? h(
+                  "div",
+                  {
+                    style: narrowView ? S.boardNarrow : S.board,
+                    "data-wf-board": "",
+                    "data-wf-narrow": narrowView ? "1" : "0",
+                  },
+                  visible.map(stageColumn),
+                )
               : h("div", { style: S.empty }, "В этом репозитории нет задач workflow."),
             skipped.length > 0
               ? renderSkipped(skipped)
               : null,
           );
         }
-

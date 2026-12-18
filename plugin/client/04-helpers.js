@@ -212,19 +212,23 @@
 
     function table(headers, rows) {
       return h(
-        "table",
-        { style: S.table },
-        h("thead", null, h("tr", null, headers.map((header, index) => h("th", { key: index, style: S.th }, header)))),
+        "div",
+        { style: S.tableWrap },
         h(
-          "tbody",
-          null,
-          rows.length === 0
-            ? h("tr", null, h("td", { colSpan: headers.length, style: Object.assign({}, S.td, { color: T.tertiary }) }, "—"))
-            : rows.map((row, index) => h(
-                "tr",
-                { key: index },
-                row.map((cell, cellIndex) => h("td", { key: cellIndex, style: S.td }, display(cell))),
-              )),
+          "table",
+          { style: S.table },
+          h("thead", null, h("tr", null, headers.map((header, index) => h("th", { key: index, style: S.th }, header)))),
+          h(
+            "tbody",
+            null,
+            rows.length === 0
+              ? h("tr", null, h("td", { colSpan: headers.length, style: Object.assign({}, S.td, { color: T.tertiary }) }, "—"))
+              : rows.map((row, index) => h(
+                  "tr",
+                  { key: index },
+                  row.map((cell, cellIndex) => h("td", { key: cellIndex, style: S.td }, display(cell))),
+                )),
+          ),
         ),
       );
     }
@@ -248,4 +252,3 @@
         h("span", { style: S.flagText }, flag.message),
       );
     }
-

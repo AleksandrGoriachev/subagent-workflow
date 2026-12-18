@@ -1,0 +1,285 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": "456b1ab6b086ce45cee245c98aa2ab60",
+  "runKind": "accept",
+  "task": "0267",
+  "createdAt": "2026-12-18T16:24:18.465Z",
+  "headSha": "636ee34290ba1755a65cb09ec5d77582f29c0dbb",
+  "vcs": "git",
+  "contractCommit": "636ee34290ba1755a65cb09ec5d77582f29c0dbb",
+  "criteriaSha256": "5d78dba7eebc7fb3dda34a18959919941d7bbccfe57b510cea8699d4105cb0eb",
+  "criteriaJsonSha256": "12cbac2b588de55d7aef9187599994f5cbe15322d2119f5ada166ac21f49372a",
+  "taskFileSha256": "f37ff7a70833eb6037b7d179a355e5324b55e70c24abec961d6734ca5776d0b5",
+  "changedPaths": [
+    "docs/tasks/0267/checks/check-client-build.mjs",
+    "docs/tasks/0267/criteria.lock",
+    "docs/tasks/0267/executor-run.json",
+    "docs/tasks/0267/gates.jsonl",
+    "docs/tasks/0267/gates.jsonl.tip",
+    "docs/tasks/0267/red.json",
+    "docs/tasks/0267/verify.executor.json",
+    "docs/tasks/0267/verify.json",
+    "plugin/client/01-constants.js",
+    "plugin/client/03-styles.js",
+    "plugin/client/04-helpers.js",
+    "plugin/client/05-view.js",
+    "plugin/client/08-board.js",
+    "plugin/client/09-board-detail.js",
+    "plugin/client/11-policy.js",
+    "plugin/client/99-tail.js",
+    "plugin/lib/client.js",
+    "plugin/lib/compat.js",
+    "plugin/package.json",
+    "plugin/test/client.harness.mjs",
+    "plugin/test/client.session-panel.test.mjs",
+    "plugin/test/compat.test.mjs"
+  ],
+  "coverage": {
+    "declared": 17,
+    "covered": [
+      {
+        "path": "plugin/client/01-constants.js",
+        "criterion": "C2"
+      },
+      {
+        "path": "plugin/client/03-styles.js",
+        "criterion": "C6"
+      },
+      {
+        "path": "plugin/client/04-helpers.js",
+        "criterion": "C6"
+      },
+      {
+        "path": "plugin/client/05-view.js",
+        "criterion": "C6"
+      },
+      {
+        "path": "plugin/client/08-board.js",
+        "criterion": "C6"
+      },
+      {
+        "path": "plugin/client/09-board-detail.js",
+        "criterion": "C6"
+      },
+      {
+        "path": "plugin/client/11-policy.js",
+        "criterion": "C6"
+      },
+      {
+        "path": "plugin/client/99-tail.js",
+        "criterion": "C2"
+      },
+      {
+        "path": "plugin/lib/client.js",
+        "criterion": "C2"
+      },
+      {
+        "path": "plugin/lib/compat.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/package.json",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/test/client.harness.mjs",
+        "criterion": "C5"
+      },
+      {
+        "path": "plugin/test/client.session-panel.test.mjs",
+        "criterion": "C3"
+      },
+      {
+        "path": "plugin/test/compat.test.mjs",
+        "criterion": "C1"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0267/checks/check-manifest.mjs",
+      "exitCode": 0,
+      "durationMs": 172,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "084f3bcde7c915af4fdba525768d3756cd60b41a9f1f26de5c5d12f3308ea620",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "MANIFEST OK: 0.9.43, engines.dsh >=0.3.0-rc.3 <0.4.0, compat.test зелёный\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node docs/tasks/0267/checks/check-client-build.mjs",
+      "exitCode": 0,
+      "durationMs": 290,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "ac10c6bbbc302d07192507156f50329132c158d3208db4887df9bb6fb4ee94f2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "CLIENT-BUILD note: CODE-SIZE FAIL: spec/scripts/task-accept.mjs 931 строк: порог 900 превышен — нужна отдельная задача\nCLIENT-BUILD OK: сборка совпадает, секция и uiResponsive/theme в сборке, panel-split c1-c3, code-size c1\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node docs/tasks/0267/checks/check-section.mjs",
+      "exitCode": 0,
+      "durationMs": 73,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "769e92452c2b3b7d7e38c29e6ebc4c1b60e36a256d13756ec746ccf212f19625",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "SECTION OK: секция Workflow — строки 3, движок 2.8.24, сторож fail, задачи 1/2\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node docs/tasks/0267/checks/check-negative.mjs",
+      "exitCode": 0,
+      "durationMs": 79,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "c7550f8cd55b61968eb4c9abb5753a6aa13f7c13b33ccbae9c15914303778391",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "NEGATIVE OK: вне корней секция null, вызовы: /workflow/api/status\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 0,
+      "durationMs": 14768,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "537642761c58dd8e043372876003ce5f7ccdfd4465ae0e4732c01f61c12dfe4f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "plugin test: 58 файл(ов)\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6",
+      "command": "node docs/tasks/0267/checks/check-responsive.mjs",
+      "exitCode": 0,
+      "durationMs": 58,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "e706c2908bc46d03ba0cc1b04f1fa61bf95604e30ba282896a528395f8ef007b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "RESPONSIVE OK: data-wf-narrow 1/0, вкладки переносятся, маркеры доски/таблиц в сборке\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 6,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "636ee34290ba1755a65cb09ec5d77582f29c0dbb",
+    "contractCommit": "636ee34290ba1755a65cb09ec5d77582f29c0dbb",
+    "criteriaJsonSha256": "12cbac2b588de55d7aef9187599994f5cbe15322d2119f5ada166ac21f49372a",
+    "failed": 5,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C6"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6"
+      ],
+      "mustPass": [
+        "C5"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C4",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C6",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "636ee34290ba1755a65cb09ec5d77582f29c0dbb",
+  "headDrift": null,
+  "worktreeDigest": "23dad25fa9eb8ba8501b50bab30242808c53d58dae7a7239cc4d82034c78d179",
+  "log": "verify.log"
+}
