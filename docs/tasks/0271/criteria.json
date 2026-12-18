@@ -1,0 +1,72 @@
+{
+  "task": "0271",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1",
+      "C2"
+    ],
+    "mustPass": [
+      "C3"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "version mismatch",
+      "C2": "нет раздела 2.8.25"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "VERSION/package.json — 2.8.25, plugin/package.json и PLUGIN_VERSION — 0.9.44",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const r=JSON.parse(fs.readFileSync('package.json','utf8')).version;const p=JSON.parse(fs.readFileSync('plugin/package.json','utf8')).version;const c=fs.readFileSync('plugin/lib/compat.js','utf8');const m=c.match(/PLUGIN_VERSION = '([^']+)'/);if(v!=='2.8.25'||r!=='2.8.25'||p!=='0.9.44'||!m||m[1]!=='0.9.44'){console.error('version mismatch',v,r,p,m&&m[1]);process.exit(1)}\"",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json",
+        "plugin/package.json",
+        "plugin/lib/compat.js"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "CHANGELOG содержит раздел 2.8.25 (панель 0.9.44) с описанием 0270",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');const m=t.match(/^## 2\\\\.8\\\\.25[^\\\\n]*/m);if(!m||!m[0].includes('0.9.44')){console.error('нет раздела 2.8.25 или в заголовке нет 0.9.44');process.exit(1)}if(!/0\\.9\\.44/.test(t.slice(m.index,m.index+1500))){console.error('нет 0.9.44 в разделе 2.8.25');process.exit(1)}\"",
+      "cwd": ".",
+      "covers": [
+        "CHANGELOG.md"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "compat.test.mjs: PLUGIN_VERSION совпадает с plugin/package.json, engines.dsh актуальны",
+      "command": "node --test plugin/test/compat.test.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/test/compat.test.mjs"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "fast"
+      ]
+    }
+  ]
+}
