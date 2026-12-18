@@ -1,5 +1,14 @@
 # Изменения
 
+## 2.8.26 — 2026-12-19 (панель 0.9.45) — настройки Workflow: убран дублирующий заголовок (0272)
+
+- **Группа «Workflow» в «Общих настройках» DSH.** Убран внутренний `<h3>Workflow</h3>` из
+  `WorkflowSettingsGroup` (`plugin/client/99-tail.js`): страница сама рисует заголовок группы
+  (label слота `settings.general.group`), и он дублировался. Контролы `startTab`, `showEmpty`,
+  `panelSection` и подсказка про `cordis.patch.yml` не изменены; `plugin/lib/client.js` пересобран.
+- **Версии.** `VERSION`/`package.json` — 2.8.26, `plugin/package.json` и `PLUGIN_VERSION` — 0.9.45;
+  `engines.dsh` не менялся (`>=0.3.0-rc.3 <0.4.0`).
+
 ## 2.8.25 — 2026-12-19 (панель 0.9.44) — секция Workflow с задачами, поиск/фильтры доски и настройки Workflow (0270)
 
 - **Секция «Workflow» в панели сессии.** Помимо счётчиков показывает задачи в работе

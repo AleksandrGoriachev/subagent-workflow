@@ -246,7 +246,6 @@
             color: T.text,
           },
         },
-        h("h3", { style: { margin: 0, fontSize: "14px", fontWeight: 600 } }, "Workflow"),
         h(
           "label",
           { style: { display: "flex", flexDirection: "column", gap: "4px", color: T.secondary } },

@@ -1,0 +1,151 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.25",
+  "task": "0272",
+  "createdAt": "2026-12-18T21:18:38.423Z",
+  "base": "HEAD",
+  "baseSha": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+  "headSha": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+  "contractCommit": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+  "criteriaSha256": "37a3f0dbf8d97e8440cf8272f410fb13e973a55dfaa9b12513f72ed02d7a116f",
+  "criteriaJsonSha256": "9741603a2bea925fa26647dfafeafdaf0b10cb25a97cb2b1071e3c5c25fa5890",
+  "dirtyPaths": [
+    "docs/tasks/0272/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0272/checks/check-settings-heading.mjs",
+      "exitCode": 1,
+      "durationMs": 69,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /SETTINGS-HEADING OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "dd7bff0b0ed60072a3393d0873f5cebd782adb10d880fd559eb4d40ac76c6cd8",
+      "stdoutPreview": "",
+      "stderrPreview": "SETTINGS-HEADING FAIL: внутри группы остался дублирующий заголовок h* «Workflow»\n\n1 !== 0\n\n"
+    },
+    {
+      "id": "C2",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const r=JSON.parse(fs.readFileSync('package.json','utf8')).version;const p=JSON.parse(fs.readFileSync('plugin/package.json','utf8')).version;const c=fs.readFileSync('plugin/lib/compat.js','utf8');const m=c.match(/PLUGIN_VERSION = '([^']+)'/);if(v!=='2.8.26'||r!=='2.8.26'||p!=='0.9.45'||!m||m[1]!=='0.9.45'){console.error('version mismatch',v,r,p,m&&m[1]);process.exit(1)}\"",
+      "exitCode": 1,
+      "durationMs": 46,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "7ac1c996a296ceff88248f5ce05e9be483824c1d9d938c29b430afb234dc61cf",
+      "stdoutPreview": "",
+      "stderrPreview": "version mismatch 2.8.25 2.8.25 0.9.44 0.9.44\n"
+    },
+    {
+      "id": "C3",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');const m=t.match(/^## 2\\\\.8\\\\.26[^\\\\n]*/m);if(!m||!m[0].includes('0.9.45')){console.error('нет раздела 2.8.26 или в заголовке нет 0.9.45');process.exit(1)}\"",
+      "exitCode": 1,
+      "durationMs": 50,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "121367b3f805ea2890e7ebb2dc1d1686e28d2e11d1dc68a1c7b1c54421c84bfb",
+      "stdoutPreview": "",
+      "stderrPreview": "нет раздела 2.8.26 или в заголовке нет 0.9.45\n"
+    },
+    {
+      "id": "C4",
+      "command": "node plugin/tools/build-client.mjs --check",
+      "exitCode": 0,
+      "durationMs": 56,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "f873bb8ec230a3d9e88a7fce16d200c13b19116713bec6dd3532aedf74b14177",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "build-client: ок (13 фрагментов)\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node --test plugin/test/client.settings.test.mjs plugin/test/compat.test.mjs",
+      "exitCode": 0,
+      "durationMs": 649,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "728bca4b52c661a98181925a976ed8bc1224330104bf1ee64ea6fe3e51767ae6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "✔ группа Workflow зарегистрирована в settings.general.group (0270) (24.461591ms)\n✔ группа Workflow рисует контролы и пишет prefs (0270) (15.572683ms)\n✔ panelSection=false скрывает секцию и не шлёт запросов (0270) (45.804578ms)\n✔ startTab=overview открывает «Обзор» после загрузки (0270) (98.875242ms)\n✔ showEmpty=true из prefs показывает пустые стадии, чекбокс читает prefs (0270) (99.123532ms)\n✔ чекбокс пустых стадий в виде пишет showEmpty в prefs (0270) (98.452618ms)\n✔ битый JSON в prefs даёт значения по умолчанию (0270) (100.1783ms)\n✔ parse/compare versions (8.196591ms)\n✔ 2.2.x is compatible (0.960043ms)\n✔ 2.0.x reports limited functionality (0.547657ms)\n✔ 2.1.x reports missing attack and policy (0.209998ms)\n✔ missing workflow directory is an error (0.447334ms)\n✔ missing config is an error but missing VERSION is a warning (0.262361ms)\n✔ 2.4.5 — рабочее состояние: ни баннера, ни «мы это не показываем» (0.264242ms)\n✔ 2.6.0 — рабочее состояние: guard и запись 2.6.0 входят в диапазон, баннера нет (0.257112ms)\n✔ устаревший плагин: совет обновиться есть, баннера «ограничен» нет (0.400378ms)\n✔ устаревшая развёрнутая копия — по-прежнему ограничение с советом обновиться (0.365969ms)\n✔ a 2.2 deployment without the attack gate is limited (0.252331ms)\n✔ unknown version is a warning, not a hard failure (0.240893ms)\n✔ манифест сохраняет files, dsh и engines.dsh после 0.8.0 (3.30886ms)\n✔ PLUGIN_VERSION совпадает с package.json (1.092195ms)\n✔ TOOL собирается из PLUGIN_VERSION и не отстаёт (20.998681ms)\nℹ tests 22\nℹ suites 0\nℹ pass 22\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 584.126975\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 5,
+  "failed": 3,
+  "failedIds": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "mustPass": [
+      "C4",
+      "C5"
+    ],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 1,
+        "total": 2,
+        "window": 25
+      },
+      {
+        "id": "C2",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C3",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}

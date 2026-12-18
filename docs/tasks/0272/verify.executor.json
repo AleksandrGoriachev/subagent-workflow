@@ -1,0 +1,211 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": null,
+  "runKind": "self",
+  "task": "0272",
+  "createdAt": "2026-12-18T21:19:16.356Z",
+  "headSha": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+  "vcs": "git",
+  "contractCommit": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+  "criteriaSha256": "37a3f0dbf8d97e8440cf8272f410fb13e973a55dfaa9b12513f72ed02d7a116f",
+  "criteriaJsonSha256": "9741603a2bea925fa26647dfafeafdaf0b10cb25a97cb2b1071e3c5c25fa5890",
+  "taskFileSha256": "623fe2b55d56bb9f8e7189486064b8ab85cee0fb8fbce30e967780828d5b9679",
+  "changedPaths": [
+    "CHANGELOG.md",
+    "VERSION",
+    "docs/tasks/0272/criteria.lock",
+    "docs/tasks/0272/gates.jsonl",
+    "docs/tasks/0272/gates.jsonl.tip",
+    "docs/tasks/0272/red.json",
+    "package.json",
+    "plugin/client/99-tail.js",
+    "plugin/lib/client.js",
+    "plugin/lib/compat.js",
+    "plugin/package.json"
+  ],
+  "coverage": {
+    "declared": 11,
+    "covered": [
+      {
+        "path": "VERSION",
+        "criterion": "C2"
+      },
+      {
+        "path": "package.json",
+        "criterion": "C2"
+      },
+      {
+        "path": "plugin/client/99-tail.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/lib/client.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/lib/compat.js",
+        "criterion": "C2"
+      },
+      {
+        "path": "plugin/package.json",
+        "criterion": "C2"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0272/checks/check-settings-heading.mjs",
+      "exitCode": 0,
+      "durationMs": 68,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "6b20948161bd6655c513fdd7ebf4871570b8ee430a8194f5e2e0e935fec93d1b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "SETTINGS-HEADING OK: дублирующего заголовка нет, контролы на месте\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const r=JSON.parse(fs.readFileSync('package.json','utf8')).version;const p=JSON.parse(fs.readFileSync('plugin/package.json','utf8')).version;const c=fs.readFileSync('plugin/lib/compat.js','utf8');const m=c.match(/PLUGIN_VERSION = '([^']+)'/);if(v!=='2.8.26'||r!=='2.8.26'||p!=='0.9.45'||!m||m[1]!=='0.9.45'){console.error('version mismatch',v,r,p,m&&m[1]);process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 50,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');const m=t.match(/^## 2\\\\.8\\\\.26[^\\\\n]*/m);if(!m||!m[0].includes('0.9.45')){console.error('нет раздела 2.8.26 или в заголовке нет 0.9.45');process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 55,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node plugin/tools/build-client.mjs --check",
+      "exitCode": 0,
+      "durationMs": 76,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "f873bb8ec230a3d9e88a7fce16d200c13b19116713bec6dd3532aedf74b14177",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "build-client: ок (13 фрагментов)\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node --test plugin/test/client.settings.test.mjs plugin/test/compat.test.mjs",
+      "exitCode": 0,
+      "durationMs": 652,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "990f2f7398501019bf4dec095e62f2056715fb8492fbf4fa333e50502d639b3d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "✔ группа Workflow зарегистрирована в settings.general.group (0270) (18.581399ms)\n✔ группа Workflow рисует контролы и пишет prefs (0270) (18.579402ms)\n✔ panelSection=false скрывает секцию и не шлёт запросов (0270) (47.990743ms)\n✔ startTab=overview открывает «Обзор» после загрузки (0270) (96.867808ms)\n✔ showEmpty=true из prefs показывает пустые стадии, чекбокс читает prefs (0270) (98.415809ms)\n✔ чекбокс пустых стадий в виде пишет showEmpty в prefs (0270) (98.36479ms)\n✔ битый JSON в prefs даёт значения по умолчанию (0270) (98.293456ms)\n✔ parse/compare versions (6.630456ms)\n✔ 2.2.x is compatible (0.943986ms)\n✔ 2.0.x reports limited functionality (0.490233ms)\n✔ 2.1.x reports missing attack and policy (0.191227ms)\n✔ missing workflow directory is an error (0.286423ms)\n✔ missing config is an error but missing VERSION is a warning (0.248736ms)\n✔ 2.4.5 — рабочее состояние: ни баннера, ни «мы это не показываем» (0.532266ms)\n✔ 2.6.0 — рабочее состояние: guard и запись 2.6.0 входят в диапазон, баннера нет (0.486234ms)\n✔ устаревший плагин: совет обновиться есть, баннера «ограничен» нет (0.493042ms)\n✔ устаревшая развёрнутая копия — по-прежнему ограничение с советом обновиться (0.547681ms)\n✔ a 2.2 deployment without the attack gate is limited (0.292366ms)\n✔ unknown version is a warning, not a hard failure (0.151865ms)\n✔ манифест сохраняет files, dsh и engines.dsh после 0.8.0 (1.246381ms)\n✔ PLUGIN_VERSION совпадает с package.json (0.379177ms)\n✔ TOOL собирается из PLUGIN_VERSION и не отстаёт (22.244212ms)\nℹ tests 22\nℹ suites 0\nℹ pass 22\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 582.394987\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 5,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+    "contractCommit": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+    "criteriaJsonSha256": "9741603a2bea925fa26647dfafeafdaf0b10cb25a97cb2b1071e3c5c25fa5890",
+    "failed": 3,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "mustPass": [
+        "C4",
+        "C5"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+  "headDrift": null,
+  "worktreeDigest": "d0fb2b7867f588ac2afb2a028caf4d2969099c4d73b60a748f215fad94d5fcc3",
+  "log": "verify.log"
+}
