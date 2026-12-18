@@ -1,0 +1,136 @@
+{
+  "task": "0270",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "mustPass": [
+      "C1",
+      "C5",
+      "C6"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C2": "SECTION-ENRICH FAIL",
+      "C3": "BOARD-0270 FAIL",
+      "C4": "SETTINGS-0270 FAIL"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "Сборка client.js, 13 фрагментов, panel-split c1–c3, code-size c1 (долг вне plugin/**)",
+      "command": "node docs/tasks/0270/checks/check-build-0270.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/client/**",
+        "plugin/lib/client.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "BUILD-0270 OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Секция Workflow: активные задачи и замечания по /api/tasks, маркеры, до трёх + «и ещё N», без лишних запросов",
+      "command": "node docs/tasks/0270/checks/check-section-0270.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/client/99-tail.js",
+        "plugin/lib/client.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "SECTION-ENRICH OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Доска: поиск, быстрые фильтры, счётчик показанных, пустой результат, запоминание фильтра в localStorage",
+      "command": "node docs/tasks/0270/checks/check-board-0270.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/client/05-view.js",
+        "plugin/client/08-board.js",
+        "plugin/client/09-board-detail.js",
+        "plugin/lib/client.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "BOARD-0270 OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Настройки Workflow: группа settings.general.group (id workflow), контролы, запись prefs, влияние на секцию/стартовую вкладку/пустые стадии",
+      "command": "node docs/tasks/0270/checks/check-settings-0270.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/client/99-tail.js",
+        "plugin/client/05-view.js",
+        "plugin/client/09-board-detail.js",
+        "plugin/client/04-helpers.js",
+        "plugin/lib/client.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "SETTINGS-0270 OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "Полный набор тестов плагина: plugin/tools/test.mjs",
+      "command": "node plugin/tools/test.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/test/**"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "tests"
+      ]
+    },
+    {
+      "id": "C6",
+      "title": "Негативная проверка: сессия вне корней панели — секция null, чужих запросов нет",
+      "command": "node docs/tasks/0270/checks/check-negative-0270.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/client/99-tail.js",
+        "plugin/lib/client.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "NEGATIVE-0270 OK"
+      },
+      "tags": [
+        "negative"
+      ]
+    }
+  ]
+}

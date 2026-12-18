@@ -1,0 +1,153 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.24",
+  "task": "0270",
+  "createdAt": "2026-12-18T20:44:37.029Z",
+  "base": "HEAD",
+  "baseSha": "2cb9e09ec011a57b00c18b4a626817274b452be3",
+  "headSha": "2cb9e09ec011a57b00c18b4a626817274b452be3",
+  "contractCommit": "2cb9e09ec011a57b00c18b4a626817274b452be3",
+  "criteriaSha256": "f36d6ee56f93ff886373804956347dc9536643e4a99500fb58d5927352364cc1",
+  "criteriaJsonSha256": "f2b16dc95a3a583c07b3667dd4502ffcf3ceb06b74eee95ad2510d7147e2d2cc",
+  "dirtyPaths": [
+    "docs/tasks/0270/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0270/checks/check-build-0270.mjs",
+      "exitCode": 0,
+      "durationMs": 593,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "9307e92aa1cd983999460a9d1d0e5e980d68fa09d84cb1d6cd7a14f77909c2c7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "BUILD-0270 note: CODE-SIZE FAIL: spec/scripts/task-accept.mjs 931 строк: порог 900 превышен — нужна отдельная задача\nBUILD-0270 OK: сборка совпадает, 13 фрагментов, panel-split c1–c3, code-size c1\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node docs/tasks/0270/checks/check-section-0270.mjs",
+      "exitCode": 1,
+      "durationMs": 156,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /SECTION-ENRICH OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "fc0d38aa6ec77778f70f90e96b46f9ccd75c13d2ae8e2a269faa3fa017d90e7f",
+      "stdoutPreview": "",
+      "stderrPreview": "SECTION-ENRICH FAIL: нет строки data-workflow-row=\"tasks-active\"\n"
+    },
+    {
+      "id": "C3",
+      "command": "node docs/tasks/0270/checks/check-board-0270.mjs",
+      "exitCode": 1,
+      "durationMs": 213,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /BOARD-0270 OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "4f4eb35e0b152734de7ccaa78988f2611547d028338d07f5dbd9b628f24fec72",
+      "stdoutPreview": "",
+      "stderrPreview": "BOARD-0270 FAIL: не найдено поле поиска data-wf-board-search\n"
+    },
+    {
+      "id": "C4",
+      "command": "node docs/tasks/0270/checks/check-settings-0270.mjs",
+      "exitCode": 1,
+      "durationMs": 112,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /SETTINGS-0270 OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "ddfbe5695b35e1d4174e08f6c0441c3f82e08c2cdd60d7ca81f82dca9a9fd4f4",
+      "stdoutPreview": "",
+      "stderrPreview": "SETTINGS-0270 FAIL: группа settings.general.group не зарегистрирована\n"
+    },
+    {
+      "id": "C5",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 0,
+      "durationMs": 72735,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "537642761c58dd8e043372876003ce5f7ccdfd4465ae0e4732c01f61c12dfe4f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "plugin test: 58 файл(ов)\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 5,
+  "failed": 3,
+  "failedIds": [
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "mustPass": [
+      "C1",
+      "C5"
+    ],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C2",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C3",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C4",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}
