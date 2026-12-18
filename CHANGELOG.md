@@ -1,5 +1,19 @@
 # Изменения
 
+## 2.8.24 — 2026-12-18 (панель 0.9.43) — секция Workflow в панели сессии и адаптив DSH 0.3.0 (0267)
+
+- **Секция «Workflow» в панели сессии DSH 0.3.0.** Слот `conversation.session.panel.section`
+  (id `workflow`, order 150): корень/воркспейс сессии, движок, сторож и счётчики задач
+  (`data-session-panel-row`); вне настроенных корней секция возвращает `null`. Компонент читает
+  session-scope стандартные пропсы `sessionId`/`useProjection`/`useSessions`/`useTheme`.
+- **Адаптивность консоли.** `useMediaQuery("(max-width: 760px)")` (сервис `uiResponsive`): узкая доска
+  в столбик, перенос вкладок, горизонтальная прокрутка таблиц, маркеры `data-wf-view="workflow"`,
+  `data-wf-narrow`, `data-wf-board`.
+- **Манифест.** `engines.dsh ">=0.3.0-rc.3 <0.4.0"` (0.9.43 использует только-0.3.0 сервисы и слоты;
+  откат DSH 0.2.2-rc.5 — с панелью 0.9.42); `PLUGIN_VERSION = 0.9.43`; `plugin/tools/test.mjs` —
+  58 файлов; `panel-split` c1–c3, `code-size` c1 (пре-существующий долг `spec/scripts/task-accept.mjs`
+  931 строка — вне 0.9.43).
+
 ## 2.8.23 — 2026-12-18 (панель 0.9.42) — тест engines.dsh (0265)
 
 - **Тест `plugin/test/compat.test.mjs` ждёт актуальный `engines.dsh`** `>=0.2.2-rc.5 <0.4.0`
