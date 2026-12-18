@@ -420,10 +420,16 @@ function agentCwd(exec) {
  * У вызова из PTC-моста нет ни exec.cwd, ни agent.cwd: мост передаёт только
  * parent/rootCallId. Корень восстанавливается по карте callId → cwd сессии,
  * которую сторож ведёт из session/event (tool/call пишет, tool/result стирает).
+ *
+ * 0261: в DSH 0.3.0 ToolExecutionInput.parent — объект { token, … }, а не
+ * строка; id родителя берётся из parent.token. Строковый parent (старый хост)
+ * по-прежнему поддерживается; объект без строкового token игнорируется.
  */
 function callIdCwd(exec, state) {
   if (!state || !(state.callRoots instanceof Map)) return null;
-  const ids = [exec && exec.rootCallId, exec && exec.parent, exec && exec.callId];
+  const rawParent = exec && exec.parent;
+  const parentId = rawParent && typeof rawParent === 'object' ? rawParent.token : rawParent;
+  const ids = [exec && exec.rootCallId, parentId, exec && exec.callId];
   for (const id of ids) {
     if (typeof id !== 'string' || id === '') continue;
     const cwd = state.callRoots.get(id);

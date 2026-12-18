@@ -1,0 +1,157 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": null,
+  "runKind": "self",
+  "task": "0261",
+  "createdAt": "2026-12-18T13:32:01.130Z",
+  "headSha": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+  "vcs": "git",
+  "contractCommit": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+  "criteriaSha256": "97e485627679becd972adac92fa3315c53cf1118c782b910de5bf30f777eb85b",
+  "criteriaJsonSha256": "46b9504e291b6e317164e0d5c07924eb7422a624c4110f9191144ed6037573e7",
+  "taskFileSha256": "97f6ce76002136d0c472c007664a49f591991fef6809b3bb19e245865966c18b",
+  "changedPaths": [
+    "docs/tasks/0261/criteria.lock",
+    "docs/tasks/0261/gates.jsonl",
+    "docs/tasks/0261/gates.jsonl.tip",
+    "docs/tasks/0261/red.json",
+    "plugin/lib/wait-guard.js",
+    "plugin/package.json",
+    "plugin/test/wait-guard.test.mjs"
+  ],
+  "coverage": {
+    "declared": 4,
+    "covered": [
+      {
+        "path": "plugin/lib/wait-guard.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/package.json",
+        "criterion": "C2"
+      },
+      {
+        "path": "plugin/test/wait-guard.test.mjs",
+        "criterion": "C1"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0261/checks/check-parent-token.mjs",
+      "exitCode": 0,
+      "durationMs": 42,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "b95a4bd509456715b631ff42a986cf5cf26274c316fce87b1410774d6809b333",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PARENT-TOKEN OK: attribution=call\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node docs/tasks/0261/checks/check-manifest.mjs",
+      "exitCode": 0,
+      "durationMs": 43,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "06b25c89125c92e7047808cdea3ff86a1a0cdc4ad0af0964da08d3831ba7d30d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "MANIFEST OK: version=0.9.42 engines.dsh=>=0.2.2-rc.5 <0.4.0\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node docs/tasks/0261/checks/check-negative-range.mjs",
+      "exitCode": 0,
+      "durationMs": 41,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "9dadc7c978d3d8d5d5e55abc1f4b67afffe073da1088f8876cadcfe6b072b1a9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "NEGATIVE OK: 0.4.0 отвергнут (>=0.2.2-rc.5 <0.4.0)\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 3,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+    "contractCommit": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+    "criteriaJsonSha256": "46b9504e291b6e317164e0d5c07924eb7422a624c4110f9191144ed6037573e7",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C2"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2"
+      ],
+      "mustPass": [
+        "C3"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+  "headDrift": null,
+  "worktreeDigest": "8a6287ebbcc1ab3fab571cede26bb799f540374b38f32344081e8c7391258b5e",
+  "log": "verify.log"
+}

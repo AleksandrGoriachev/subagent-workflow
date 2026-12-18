@@ -1,0 +1,112 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.20",
+  "task": "0261",
+  "createdAt": "2026-12-18T13:30:49.354Z",
+  "base": "HEAD",
+  "baseSha": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+  "headSha": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+  "contractCommit": "2f1eb1dd882bd08519d613433ff4cf2b02f7d8e5",
+  "criteriaSha256": "97e485627679becd972adac92fa3315c53cf1118c782b910de5bf30f777eb85b",
+  "criteriaJsonSha256": "46b9504e291b6e317164e0d5c07924eb7422a624c4110f9191144ed6037573e7",
+  "dirtyPaths": [
+    "docs/tasks/0261/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0261/checks/check-parent-token.mjs",
+      "exitCode": 1,
+      "durationMs": 33,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /PARENT-TOKEN OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "8a0f988345be0545606793f3920c613fe483b63be56ac3ea7b45d726ad5d8950",
+      "stdoutPreview": "",
+      "stderrPreview": "PARENT-TOKEN FAIL: атрибуция не call: fallback\n"
+    },
+    {
+      "id": "C2",
+      "command": "node docs/tasks/0261/checks/check-manifest.mjs",
+      "exitCode": 1,
+      "durationMs": 28,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не соответствует /MANIFEST OK/m"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "3adb311b2f68185725fad7a896660be48329cca6bf606bdac4dc1a3ea648ec51",
+      "stdoutPreview": "",
+      "stderrPreview": "MANIFEST FAIL: version=0.9.41 вместо 0.9.42 (engines.dsh=\">=0.2.0-0 <0.3.0\")\n"
+    },
+    {
+      "id": "C3",
+      "command": "node docs/tasks/0261/checks/check-negative-range.mjs",
+      "exitCode": 0,
+      "durationMs": 24,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "f66833783d5aa69859ac22782b8390c4879ad541a6742182ad48e5e711c87681",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "NEGATIVE OK: 0.4.0 отвергнут (>=0.2.0-0 <0.3.0)\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 3,
+  "failed": 2,
+  "failedIds": [
+    "C1",
+    "C2"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1",
+      "C2"
+    ],
+    "mustPass": [
+      "C3"
+    ],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C2",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}

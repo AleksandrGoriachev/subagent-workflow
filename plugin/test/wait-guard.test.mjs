@@ -113,3 +113,29 @@ test('0078: корень вложенного вызова берётся из c
   assert.equal(line.attribution, 'call');
   assert.equal(line.denied, true);
 });
+
+test('0261: корень вложенного вызова берётся из parent.token (DSH 0.3.0, parent — объект)', async () => {
+  const { ctx, registered } = listeners();
+  registerWaitGuard(ctx, { roots: [ROOT] });
+  const sessionEvent = registered.find((entry) => entry.event === 'session/event');
+  assert.ok(sessionEvent, 'подписка на session/event');
+  sessionEvent.handler({ cwd: ROOT }, { type: 'tool/call', data: { callId: 'pt-1' } });
+
+  const pre = registered.find((entry) => entry.event === 'tools/pre-execute');
+  const decision = await pre.handler(
+    { name: 'pwsh', arguments: { command: 'Start-Sleep -Seconds 61' }, parent: { token: 'pt-1' } },
+    async () => ({ kind: 'allow' }),
+  );
+  assert.equal(decision.kind, 'deny');
+
+  const crypto = await import('node:crypto');
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const key = crypto.createHash('sha256').update(ROOT).digest('hex').slice(0, 12);
+  const journal = path.join(process.env.WF_WAITS_DIR, key + '.jsonl');
+  assert.ok(fs.existsSync(journal), 'журнал корня создан');
+  const line = JSON.parse(fs.readFileSync(journal, 'utf8').trim().split('\n').pop());
+  assert.equal(line.root, ROOT);
+  assert.equal(line.attribution, 'call');
+  assert.equal(line.denied, true);
+});
