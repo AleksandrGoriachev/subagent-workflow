@@ -1,0 +1,140 @@
+{
+  "task": "0267",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C6"
+    ],
+    "mustPass": [
+      "C5"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "MANIFEST FAIL",
+      "C2": "CLIENT-BUILD FAIL",
+      "C3": "SECTION FAIL",
+      "C4": "NEGATIVE FAIL",
+      "C6": "RESPONSIVE FAIL"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "Манифест 0.9.43: version, engines.dsh >=0.3.0-rc.3 <0.4.0, PLUGIN_VERSION, compat.test",
+      "command": "node docs/tasks/0267/checks/check-manifest.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/package.json",
+        "plugin/lib/compat.js",
+        "plugin/test/compat.test.mjs"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "MANIFEST OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Сборка client.js и регистрация секции: build-client --check, panel-split c1–c3, code-size c1",
+      "command": "node docs/tasks/0267/checks/check-client-build.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/lib/client.js",
+        "plugin/client/01-constants.js",
+        "plugin/client/99-tail.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "CLIENT-BUILD OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Поведение: секция Workflow показывает корень, движок, сторожа, задачи",
+      "command": "node docs/tasks/0267/checks/check-section.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/client/99-tail.js",
+        "plugin/test/client.session-panel.test.mjs"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "SECTION OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "Негатив: сессия вне корней панели — секция ничего не рисует и не шлёт чужих запросов",
+      "command": "node docs/tasks/0267/checks/check-negative.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/client/99-tail.js"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "NEGATIVE OK"
+      },
+      "tags": [
+        "fast",
+        "negative"
+      ]
+    },
+    {
+      "id": "C5",
+      "title": "Тесты плагина: полный node plugin/tools/test.mjs (58 файлов)",
+      "command": "node plugin/tools/test.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/test/client.harness.mjs",
+        "plugin/test/client.session-panel.test.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "full"
+      ]
+    },
+    {
+      "id": "C6",
+      "title": "Адаптив: useMediaQuery/стандартные пропсы, data-wf-narrow 1/0, вкладки и маркеры доски/таблиц",
+      "command": "node docs/tasks/0267/checks/check-responsive.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/client/03-styles.js",
+        "plugin/client/04-helpers.js",
+        "plugin/client/05-view.js",
+        "plugin/client/08-board.js",
+        "plugin/client/09-board-detail.js",
+        "plugin/client/11-policy.js"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "RESPONSIVE OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    }
+  ]
+}
