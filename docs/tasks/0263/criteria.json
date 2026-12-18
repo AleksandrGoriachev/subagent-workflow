@@ -1,0 +1,34 @@
+{
+  "task": "0263",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1"
+    ],
+    "mustPass": [],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "PLUGIN_VERSION не совпадает"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "PLUGIN_VERSION в compat.js совпадает с package.json (0.9.42)",
+      "command": "node docs/tasks/0263/checks/check-plugin-version.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/lib/compat.js"
+      ],
+      "timeoutMs": 60000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutRegex": "PLUGIN-VERSION OK"
+      },
+      "tags": [
+        "fast"
+      ]
+    }
+  ]
+}
