@@ -1,0 +1,94 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.19",
+  "task": "0260",
+  "createdAt": "2026-12-18T10:04:13.419Z",
+  "base": "HEAD",
+  "baseSha": "72273c1bc7c7adb6e6c9cdb7dacccda7e7fb1312",
+  "headSha": "72273c1bc7c7adb6e6c9cdb7dacccda7e7fb1312",
+  "contractCommit": "72273c1bc7c7adb6e6c9cdb7dacccda7e7fb1312",
+  "criteriaSha256": "5c12f61b058d937c218371bce747c3d889b310c85ba7dfa11af719a249d6ed7f",
+  "criteriaJsonSha256": "75ba7d947510bb3a229e3762830841e8f88992929ba4b9103d641e5d0d4def44",
+  "dirtyPaths": [
+    "docs/tasks/0260/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const p=JSON.parse(fs.readFileSync('package.json','utf8')).version;if(v!=='2.8.20'||p!=='2.8.20'){console.error('version mismatch',v,p);process.exit(1)}\"",
+      "exitCode": 1,
+      "durationMs": 32,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "0c159307c65b5e197555662a79364d307163a662f82e401a1dacae7a8a41a825",
+      "stdoutPreview": "",
+      "stderrPreview": "version mismatch 2.8.19 2.8.19\n"
+    },
+    {
+      "id": "C2",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');if(!/^## 2\\\\.8\\\\.20/m.test(t)){console.error('нет раздела 2.8.20');process.exit(1)}\"",
+      "exitCode": 1,
+      "durationMs": 29,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "847fb8777913f4ab71b67d3e09464a792b3465486735553dd94be1edf9777fac",
+      "stdoutPreview": "",
+      "stderrPreview": "нет раздела 2.8.20\n"
+    }
+  ],
+  "executed": 2,
+  "failed": 2,
+  "failedIds": [
+    "C1",
+    "C2"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1",
+      "C2"
+    ],
+    "mustPass": [],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      },
+      {
+        "id": "C2",
+        "ok": true,
+        "distance": 0,
+        "total": 1,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}

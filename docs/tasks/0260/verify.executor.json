@@ -1,0 +1,137 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": null,
+  "runKind": "self",
+  "task": "0260",
+  "createdAt": "2026-12-18T10:04:46.380Z",
+  "headSha": "72273c1bc7c7adb6e6c9cdb7dacccda7e7fb1312",
+  "vcs": "git",
+  "contractCommit": "72273c1bc7c7adb6e6c9cdb7dacccda7e7fb1312",
+  "criteriaSha256": "5c12f61b058d937c218371bce747c3d889b310c85ba7dfa11af719a249d6ed7f",
+  "criteriaJsonSha256": "75ba7d947510bb3a229e3762830841e8f88992929ba4b9103d641e5d0d4def44",
+  "taskFileSha256": "46e27e3064e9510cadb119a29831c90e8b0984c49c7966154136d7b20b61c708",
+  "changedPaths": [
+    "CHANGELOG.md",
+    "VERSION",
+    "docs/tasks/0260/criteria.lock",
+    "docs/tasks/0260/gates.jsonl",
+    "docs/tasks/0260/gates.jsonl.tip",
+    "docs/tasks/0260/red.json",
+    "package.json"
+  ],
+  "coverage": {
+    "declared": 3,
+    "covered": [
+      {
+        "path": "VERSION",
+        "criterion": "C1"
+      },
+      {
+        "path": "package.json",
+        "criterion": "C1"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const p=JSON.parse(fs.readFileSync('package.json','utf8')).version;if(v!=='2.8.20'||p!=='2.8.20'){console.error('version mismatch',v,p);process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 25,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');if(!/^## 2\\\\.8\\\\.20/m.test(t)){console.error('нет раздела 2.8.20');process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 27,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 2,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "72273c1bc7c7adb6e6c9cdb7dacccda7e7fb1312",
+    "contractCommit": "72273c1bc7c7adb6e6c9cdb7dacccda7e7fb1312",
+    "criteriaJsonSha256": "75ba7d947510bb3a229e3762830841e8f88992929ba4b9103d641e5d0d4def44",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C2"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2"
+      ],
+      "mustPass": [],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "72273c1bc7c7adb6e6c9cdb7dacccda7e7fb1312",
+  "headDrift": null,
+  "worktreeDigest": "62090c1834530653fd0d3b4ff53f33e84f9752019dedf2a53fbeb2cac81fc590",
+  "log": "verify.log"
+}

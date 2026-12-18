@@ -1,5 +1,16 @@
 # Изменения
 
+## 2.8.20 — 2026-12-18 — уборка /tmp и один каталог прогона (0259, hotfix 7fb2a8a)
+
+- **`/tmp` больше не копится после прогонов (0259).** `spec/scripts/task-verify.mjs`, `task-red.mjs`,
+  `task-regress.mjs` и `tools/check-tests.mjs` создают один каталог прогона (`wf-*`) через новый
+  `spec/scripts/lib/common/run-tmp.mjs` (`mkdtemp`), передают его дочерним процессам как
+  `TMPDIR`/`TEMP`/`TMP` и убирают в `finally` и по сигналам (`SIGINT`/`SIGTERM`). Критерии задания 0259
+  C1–C3 — PASS.
+- **`plugin/tools/test.mjs`: один каталог прогона (7fb2a8a).** Тот же `TMPDIR`/`TEMP`/`TMP` детям,
+  чистка в `finally` и по сигналам, убийство дерева процессов.
+- **Проверка.** `node plugin/tools/test.mjs` — 57 файлов, exit 0; критерии 0259 C1–C3 — PASS.
+
 ## 2.8.19 — 2026-12-10 — фикс гейта дрейфа и теста журнала (0255)
 
 - **`headDrift` не прощает загрязнение без `meta.id` (0255).** `ownFinalizationCommits` при пустом
