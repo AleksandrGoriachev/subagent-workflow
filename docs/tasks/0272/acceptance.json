@@ -1,0 +1,204 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0272",
+  "title": "0.9.45: настройки Workflow без дублирующего заголовка, версии 2.8.26",
+  "risk": "low",
+  "taskFileSha256": "623fe2b55d56bb9f8e7189486064b8ab85cee0fb8fbce30e967780828d5b9679",
+  "criteriaSha256": "37a3f0dbf8d97e8440cf8272f410fb13e973a55dfaa9b12513f72ed02d7a116f",
+  "criteriaJsonSha256": "9741603a2bea925fa26647dfafeafdaf0b10cb25a97cb2b1071e3c5c25fa5890",
+  "contractCommit": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+  "baseCommit": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+  "candidateCommit": "c66ea61e75aebd6bf6c7074d6029c28eea08f20a",
+  "tree": "24c091c38109c1d3faeeab4537f0e98e2cd7f913",
+  "worktreeDigest": "d0fb2b7867f588ac2afb2a028caf4d2969099c4d73b60a748f215fad94d5fcc3",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-95940d1f-f111-4d2c-b129-8d38c21f317d",
+    "model": "unknown"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "d653e8f5-e2d8-49eb-b95e-8ec8413cae4b",
+    "model": "glm-5.3-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "714b90d99e9ce459e7544b196e4bc92a",
+    "runKind": "accept",
+    "startedAt": "2026-12-18T21:20:21.355Z",
+    "finishedAt": "2026-12-18T21:20:22.701Z",
+    "durationMs": 1347,
+    "host": "PC3348",
+    "node": "v24.24.0",
+    "verifySha256": "2b62e59ca81ad98c00c1ed7408c97dfda5067b30e44cf81ed2bac5307eb5c0a5",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+    "contractCommit": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+    "criteriaJsonSha256": "9741603a2bea925fa26647dfafeafdaf0b10cb25a97cb2b1071e3c5c25fa5890",
+    "failed": 3,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "mustPass": [
+        "C4",
+        "C5"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 1,
+          "total": 2,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node docs/tasks/0272/checks/check-settings-heading.mjs",
+      "exitCode": 0,
+      "durationMs": 67,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node -e \"const fs=require('fs');const v=fs.readFileSync('VERSION','utf8').trim();const r=JSON.parse(fs.readFileSync('package.json','utf8')).version;const p=JSON.parse(fs.readFileSync('plugin/package.json','utf8')).version;const c=fs.readFileSync('plugin/lib/compat.js','utf8');const m=c.match(/PLUGIN_VERSION = '([^']+)'/);if(v!=='2.8.26'||r!=='2.8.26'||p!=='0.9.45'||!m||m[1]!=='0.9.45'){console.error('version mismatch',v,r,p,m&&m[1]);process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 58,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node -e \"const fs=require('fs');const t=fs.readFileSync('CHANGELOG.md','utf8');const m=t.match(/^## 2\\\\.8\\\\.26[^\\\\n]*/m);if(!m||!m[0].includes('0.9.45')){console.error('нет раздела 2.8.26 или в заголовке нет 0.9.45');process.exit(1)}\"",
+      "exitCode": 0,
+      "durationMs": 40,
+      "passed": true
+    },
+    {
+      "id": "C4",
+      "command": "node plugin/tools/build-client.mjs --check",
+      "exitCode": 0,
+      "durationMs": 65,
+      "passed": true
+    },
+    {
+      "id": "C5",
+      "command": "node --test plugin/test/client.settings.test.mjs plugin/test/compat.test.mjs",
+      "exitCode": 0,
+      "durationMs": 615,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "98cf4c6d-39a5-410a-8132-abdae781397a",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:executor",
+    "at": "2026-12-18T21:19:16.365Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-18T21:20:22.868Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+    "taskFileSha256": "623fe2b55d56bb9f8e7189486064b8ab85cee0fb8fbce30e967780828d5b9679",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": null,
+  "decisions": {
+    "count": 0,
+    "digest": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "assumed": [],
+    "confirmed": 0
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "worktree": {
+    "headBefore": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+    "head": "fe0b4ebea3195be5ae237c9d85442fba8da3ff4f",
+    "trackedChanges": 7,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "XaARMIKKbxCN32C4VlN3dKfQUnv6SBQ4Ne/DoCJAx1b4f07qRa5xCNvTwoZpInwZ7nflQb0K87mH0Wj8DqEeAw=="
+}
