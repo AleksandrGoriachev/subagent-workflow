@@ -2,18 +2,21 @@
   "version": 2,
   "anchors": "docs/anchors.json",
   "algo": "sha256",
-  "hash": "fe5c4e10375f16d9896b323eae964abde90069f27a61ae756a9a6fd984b61b11",
+  "hash": "af1ed0ae7b86c0330feca74c8415005b2fcc224b51bcbd6f5d90d7c504fbbd07",
   "bytes": 8098,
   "layer": "contour",
   "sides": "contour",
   "enforcedBy": "both",
+  "scope": "project",
   "by": [
     "пользователь"
   ],
-  "at": "2026-11-18T00:57:40+03:00",
-  "signature": "M9ypsnMP6Wkg6YBXTp/xfcMn+RDUMDm/ydzd+8ngPwMaZ03ZfkXiHRhn1BMalHjuEQ65wCWNNStefuon3OHjDw==",
-  "keyId": "human-user",
-  "note": "Черновик: подпись только человеческим ключом. at выставлен в момент подготовки; подпись покрывает hash+by+at.",
-  "signatureAlgorithm": "ed25519",
-  "publicKeyFingerprint": "556312a6aeef0ad5"
+  "at": "2026-12-19T21:16:13.233Z",
+  "publicKeyFingerprint": "556312a6aeef0ad5",
+  "signature": {
+    "keyId": "human-user",
+    "algo": "ed25519",
+    "covers": "hash+by+at",
+    "value": "q3hF7gglaPjic5zjSMNLtSA0zS9HszfeqKhEvSDeC3Z1KRhv2qRY8LrUoJkgfhe8ChZyJLn02JAh5EyYKjUpCw=="
+  }
 }

@@ -2,7 +2,7 @@
   "version": 2,
   "anchors": "docs/anchors.json",
   "algo": "sha256",
-  "hash": "fe5c4e10375f16d9896b323eae964abde90069f27a61ae756a9a6fd984b61b11",
+  "hash": "af1ed0ae7b86c0330feca74c8415005b2fcc224b51bcbd6f5d90d7c504fbbd07",
   "bytes": 8098,
   "layer": "contour",
   "sides": "contour",
@@ -13,5 +13,5 @@
   "at": null,
   "signature": null,
   "panel": null,
-  "note": "Черновик после переоценки 2.6.82. Подпись покрывает hash+by+at; заполнить at и signature ключом владельца."
+  "note": "Черновик после переоценки 19.12.2026 (движок 2.8.26). Подпись покрывает hash+by+at; заполнить at и signature ключом владельца (панель «Якоря» → «Утвердить якоря» или ключ human-user)."
 }
