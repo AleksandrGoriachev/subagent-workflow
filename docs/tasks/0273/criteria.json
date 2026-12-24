@@ -1,0 +1,71 @@
+{
+  "task": "0273",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": ["C1", "C3"],
+    "mustPass": ["C2"],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "HUMAN-SIGNOFF FAIL",
+      "C3": "VERSION MISMATCH"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "W7: high-risk human-приёмка без launch-evidence, human-запись, checker/схема и отсутствие обхода",
+      "command": "node spec/checks/human-signoff.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-accept.mjs",
+        "spec/scripts/task-check-acceptance.mjs",
+        "spec/scripts/actor.mjs",
+        "spec/scripts/lib/launch-evidence.mjs",
+        "spec/scripts/lib/common/task-contract.mjs",
+        "spec/scripts/lib/accept/summary.mjs",
+        "spec/templates/acceptance.schema.json",
+        ".github/workflows/ci.yml",
+        "spec/checks/human-signoff.mjs"
+      ],
+      "timeoutMs": 600000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "HUMAN-SIGNOFF OK"
+      },
+      "tags": ["fast", "negative"]
+    },
+    {
+      "id": "C2",
+      "title": "selftest движка зелёный (включая W7 human-signoff)",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": ["spec/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C3",
+      "title": "Версия 2.8.27 согласована во всех файлах",
+      "command": "node tools/check-version.mjs",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json",
+        "README.md",
+        "spec/SPEC.md",
+        "CHANGELOG.md"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "VERSION OK: 2.8.27"
+      },
+      "tags": ["fast"]
+    }
+  ]
+}
