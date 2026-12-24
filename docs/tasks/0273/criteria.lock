@@ -1,0 +1,125 @@
+{
+  "version": 3,
+  "task": "0273",
+  "taskFileSha256": "50c7e988fd4089f4ff850fa8d8acc9ba1697c12983e9ebb3f4ddc5e3454491d1",
+  "criteriaSha256": "c81f80493a7bd6ed6290750cec4259703488adff1f07474a915038d7900b673b",
+  "criteriaJsonSha256": "9eaaaa1cbf8f31fbf6ce00be57f70d2faa13990d285296c6c791de75737d4413",
+  "attackSha256": null,
+  "contractCommit": "b5379cc258ba256a628690c7983f9184b99ebca7",
+  "protected": [
+    {
+      "path": "spec/checks/acceptance-schema-fields.mjs",
+      "sha256": "30b1181c3c5f10093184f83318b7629f71303ab5033dd9f5f5e776df42b11054"
+    },
+    {
+      "path": "spec/checks/acceptance-schema.mjs",
+      "sha256": "1156ff1c59cc721a7433c27aebe6c48e7172d817e50b6c42fb05018d5b2e2d5d"
+    },
+    {
+      "path": "spec/checks/acceptor-root-fallback.mjs",
+      "sha256": "d12b39d2ec93bfbf93fbfc57afb2b9bc63e7fa8b21b6f82481a1c1ac51a077c6"
+    },
+    {
+      "path": "spec/checks/human-signoff.mjs",
+      "sha256": "c4286928b620298113436bd6a45cdd2bc5538b34fa417be59d04eb3b513b0e90"
+    },
+    {
+      "path": "spec/checks/launch-evidence.mjs",
+      "sha256": "de2d43a363bd72fa2ccecfaa7d2a9c1b1fccf9b1a5ccc645fbca6e738a3c1481"
+    }
+  ],
+  "contract": {
+    "allowedPaths": [
+      "spec/scripts/task-accept.mjs",
+      "spec/scripts/task-check-acceptance.mjs",
+      "spec/scripts/actor.mjs",
+      "spec/scripts/lib/launch-evidence.mjs",
+      "spec/scripts/lib/common/task-contract.mjs",
+      "spec/scripts/lib/accept/summary.mjs",
+      "spec/templates/acceptance.schema.json",
+      "spec/selftest.mjs",
+      ".github/workflows/ci.yml",
+      "VERSION",
+      "package.json",
+      "README.md",
+      "spec/SPEC.md",
+      "CHANGELOG.md",
+      "docs/tasks/0273/**"
+    ],
+    "protectedPaths": [
+      "spec/checks/human-signoff.mjs",
+      "spec/checks/acceptance-schema.mjs",
+      "spec/checks/acceptance-schema-fields.mjs",
+      "spec/checks/launch-evidence.mjs",
+      "spec/checks/acceptor-root-fallback.mjs"
+    ],
+    "redAllowDirty": [
+      "docs/tasks/0273/**"
+    ],
+    "criteria": [
+      {
+        "id": "C1",
+        "command": "node spec/checks/human-signoff.mjs",
+        "cwd": ".",
+        "timeoutMs": 600000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "HUMAN-SIGNOFF OK"
+        },
+        "covers": [
+          ".github/workflows/ci.yml",
+          "spec/checks/human-signoff.mjs",
+          "spec/scripts/actor.mjs",
+          "spec/scripts/lib/accept/summary.mjs",
+          "spec/scripts/lib/common/task-contract.mjs",
+          "spec/scripts/lib/launch-evidence.mjs",
+          "spec/scripts/task-accept.mjs",
+          "spec/scripts/task-check-acceptance.mjs",
+          "spec/templates/acceptance.schema.json"
+        ],
+        "tags": [
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C2",
+        "command": "node spec/selftest.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "SELFTEST OK"
+        },
+        "covers": [
+          "spec/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C3",
+        "command": "node tools/check-version.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "VERSION OK: 2.8.27"
+        },
+        "covers": [
+          "CHANGELOG.md",
+          "README.md",
+          "VERSION",
+          "package.json",
+          "spec/SPEC.md"
+        ],
+        "tags": [
+          "fast"
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-12-24T14:44:37.080Z",
+  "tool": "subagent-workflow/2.8.26"
+}

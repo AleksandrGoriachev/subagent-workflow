@@ -177,6 +177,31 @@
     "acceptedAt": { "type": "string", "format": "date-time" },
     "humanSignoff": { "type": "boolean" },
     "signedBy": { "type": ["string", "null"] },
+    "human": {
+      "type": "object",
+      "required": ["id", "name", "keyId", "signedAt", "signedBy", "humanSignoff", "evidence"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "keyId": { "type": "string", "minLength": 1 },
+        "signedAt": { "type": "string", "format": "date-time" },
+        "signedBy": { "type": "string", "minLength": 1 },
+        "humanSignoff": { "const": true },
+        "evidence": {
+          "type": "object",
+          "required": ["kind", "algorithm", "publicKeyFingerprint", "launchEvidence", "acceptorNode"],
+          "properties": {
+            "kind": { "const": "human-key" },
+            "algorithm": { "const": "ed25519" },
+            "publicKeyFingerprint": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+            "launchEvidence": { "const": false },
+            "acceptorNode": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
     "securityReview": { "type": "boolean" },
     "notes": { "type": "string" },
     "review": {
@@ -345,9 +370,11 @@
     {
       "if": { "properties": { "risk": { "const": "high" } }, "required": ["risk"] },
       "then": {
+        "required": ["human", "signedBy"],
         "properties": {
           "humanSignoff": { "const": true },
           "securityReview": { "const": true },
+          "signedBy": { "type": "string", "minLength": 1 },
           "actor": {
             "properties": {
               "kind": { "const": "human" },

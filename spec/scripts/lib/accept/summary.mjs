@@ -33,7 +33,10 @@ export function printAcceptance(input) {
     console.log('  acceptor      ' + (acceptorInfo
       ? 'узел ' + acceptorInfo.node + ', run ' + acceptorInfo.runId + ', модель ' + (acceptorInfo.model || '—')
         + ' против ' + (acceptorInfo.declaredModel || '—') + ' → ' + acceptorInfo.verdict
-      : 'свидетельства запуска нет (TASK-META.acceptorNode не объявлен и --run не передан)'));
+      : record.human
+        ? 'свидетельства запуска нет — human-подпись ' + record.human.name + ' (' + record.human.keyId
+          + '), launch-evidence не требуется'
+        : 'свидетельства запуска нет (TASK-META.acceptorNode не объявлен и --run не передан)'));
     console.log('  releaseReady  ' + releaseReady + (decisionSummary.assumed.length ? ' — есть решения без подтверждения' : ''));
     console.log('  contract      ' + contractCommit);
     console.log('  candidate     ' + (candidate.commit || '— (vcs: none, коммита нет)'));

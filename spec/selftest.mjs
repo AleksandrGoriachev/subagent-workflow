@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { generateKeyPair, signRecord } from './scripts/sign.mjs';
+import { generateKeyPair, signRecord, publicKeyFingerprint } from './scripts/sign.mjs';
 import { summarizeDecisions, evaluateEffects, TOOL, loadConfig, spawnSyncPipeFree, hungMessage, scanSecrets } from './scripts/lib/common.mjs';
 import { detectActor, assessIndependence } from './scripts/actor.mjs';
 import { classifyAcceptance, loadBaseline, baselineEntry, isExpired, baselineCandidates, shouldFail } from './scripts/lib/regress.mjs';
@@ -222,6 +222,21 @@ try {
     humanSignoff: true,
     securityReview: true,
     signedBy: 'Ирина',
+    human: {
+      id: 'human-judge',
+      name: 'Ирина',
+      keyId: 'human-judge',
+      signedAt: base.acceptedAt,
+      signedBy: 'Ирина',
+      humanSignoff: true,
+      evidence: {
+        kind: 'human-key',
+        algorithm: 'ed25519',
+        publicKeyFingerprint: publicKeyFingerprint(human.publicKeyPem),
+        launchEvidence: false,
+        acceptorNode: null,
+      },
+    },
     actor: { kind: 'human', session: null, model: '', host: 'h', keyId: 'human-judge', attestedBy: 'key' },
     independence: { level: 'human', separateSession: true, reportWithheld: true, keyCustody: 'human-key' },
   }, { privateKeyPem: human.privateKeyPem, keyId: 'human-judge' });
@@ -229,6 +244,24 @@ try {
   fs.writeFileSync(highHumanPath, JSON.stringify(highHuman, null, 2));
   const highHumanRun = runChecker(highHumanPath, repo, keysFile);
   report('high-risk с человеческим ключом принимается', highHumanRun.status === 0, highHumanRun.stdout + highHumanRun.stderr);
+
+  /*
+   * 0273: top-level humanSignoff без блока human — не доказательство
+   * человеческой приёмки; проверка обязана отклонить запись.
+   */
+  const highHumanNoBlock = { ...highHuman };
+  delete highHumanNoBlock.human;
+  delete highHumanNoBlock.signature;
+  delete highHumanNoBlock.signatureAlgorithm;
+  delete highHumanNoBlock.keyId;
+  delete highHumanNoBlock.publicKeyFingerprint;
+  const highHumanNoBlockSigned = signRecord(highHumanNoBlock, { privateKeyPem: human.privateKeyPem, keyId: 'human-judge' });
+  const highHumanNoBlockPath = path.join(tmp, 'high-human-no-block.json');
+  fs.writeFileSync(highHumanNoBlockPath, JSON.stringify(highHumanNoBlockSigned, null, 2));
+  const highHumanNoBlockRun = runChecker(highHumanNoBlockPath, repo, keysFile);
+  report('high-risk human без блока human отклоняется',
+    highHumanNoBlockRun.status !== 0 && /human/.test(highHumanNoBlockRun.stdout + highHumanNoBlockRun.stderr),
+    highHumanNoBlockRun.stdout + highHumanNoBlockRun.stderr);
 
   const low = signRecord({
     ...base,
@@ -800,6 +833,28 @@ try {
   const anchors = await import('./checks/anchor-freshness.mjs');
   const result = anchors.checkRepo(process.cwd());
   report('ANCHORS: якоря утверждены и не протухли', result.ok === true, (result.problems || []).join('; '));
+} catch (err) {
+  failed += 1;
+  console.error('SELFTEST ERROR: ' + err.stack);
+}
+
+/*
+ * W7 (0273): high-risk human-приёмка без DSH launch-evidence. Проверка живёт
+ * отдельным файлом, но обязана исполняться штатным набором, а не только
+ * критерием задачи.
+ */
+try {
+  const humanSignoffCheck = path.join(HERE, 'checks', 'human-signoff.mjs');
+  if (fs.existsSync(humanSignoffCheck)) {
+    const timeoutMs = Number(process.env.WF_SELFTEST_HUMAN_SIGNOFF_TIMEOUT_MS) || 600000;
+    const result = spawnSyncPipeFree(process.execPath, [humanSignoffCheck], { encoding: 'utf8', timeout: timeoutMs });
+    const hung = hungMessage(result, 'human-signoff', timeoutMs);
+    if (hung) throw new Error(hung);
+    const out = String(result.stdout || '') + String(result.stderr || '');
+    report('W7: high-risk human-signoff без launch-evidence', result.status === 0 && /HUMAN-SIGNOFF OK/.test(out), out);
+  } else {
+    report('W7: human-signoff.mjs вне пакета — шаг не применим', true, 'SKIP: нет ' + humanSignoffCheck);
+  }
 } catch (err) {
   failed += 1;
   console.error('SELFTEST ERROR: ' + err.stack);

@@ -1,5 +1,25 @@
 # Изменения
 
+## 2.8.27 — 2026-12-24 (панель 0.9.45) — human-signoff high-risk acceptorNode без DSH launch-evidence (0273)
+
+- **Приёмка high-risk human-ключом при объявленном `acceptorNode`.** `task-accept` при
+  `risk: high`, human-ключе и непустом `--human` больше не требует DSH-сессии,
+  launch-evidence, `--node` или `--deviation`. Agent-ключ, human-ключ без `--human`,
+  medium с `acceptorNode` без launch-evidence по-прежнему отклоняются; `actor.node` из
+  TASK-META не подставляется.
+- **Запись приёмки.** В подписываемую часть добавлен явный блок `human`
+  (`id`, `name`, `keyId`, `signedAt`, `signedBy`, `humanSignoff`, `evidence` с
+  `kind: "human-key"`, `algorithm: "ed25519"`, `publicKeyFingerprint`,
+  `launchEvidence: false`, `acceptorNode`), где `id` — keyId, `name`/`signedBy` — `--human`,
+  `signedAt` — `acceptedAt`. `task-check-acceptance` и `acceptance.schema.json` принимают
+  запись и требуют `human` для `risk: high`; в `attributionGap`/`nodeConsistency` human-путь
+  не требует узла и не печатает об отсутствии узла.
+- **Проверка.** Постоянная W7-проверка `spec/checks/human-signoff.mjs` включена в CI и
+  `spec/selftest.mjs`; `selftest` также получил highHuman-фикстуру с `human`-блоком и
+  контроль без него.
+- **Версии.** `VERSION`/`package.json` — 2.8.27; `plugin/package.json` и
+  `PLUGIN_VERSION` — 0.9.45, `dshPanelVersion` не менялся.
+
 ## 2.8.26 — 2026-12-19 (панель 0.9.45) — настройки Workflow: убран дублирующий заголовок (0272)
 
 - **Группа «Workflow» в «Общих настройках» DSH.** Убран внутренний `<h3>Workflow</h3>` из

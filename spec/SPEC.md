@@ -1,6 +1,6 @@
 # Спецификация: делегирование субагентам с проверяемой приёмкой
 
-Версия: 2.8.18. Дата: 2026-12-03.
+Версия: 2.8.27. Дата: 2026-12-24.
 Статус: проект-независимая, готова к разворачиванию в новом репозитории.
 Основание: редакция 1.3 (роли, риск-уровни, контракт, свежий прогон, redExpect) плюс
 исправление главного дефекта — роль приёмщика проверяется машиной, а не декларацией.
@@ -749,6 +749,16 @@ deny целиком) и M7a/M7b (чистое чтение — allow), FD5 не�
 `--force-failure`. Прогон 0451 на корне structure (коммит `0c42419`) — 77/77, расхождений 0.
 Публикация держится до тега 1.0.93: пара выпускается вместе и проверяется по
 `coordination/RELEASE-PAIR.md`.
+
+Версия 2.8.27: high-risk-приёмка human-ключом при объявленном `acceptorNode` больше не требует
+DSH-сессии и launch-evidence. `task-accept` при `risk: high`, human-ключе и непустом `--human`
+пишет в запись явный блок `human` (`id`, `name`, `keyId`, `signedAt`, `signedBy`,
+`humanSignoff`, `evidence` с `kind: "human-key"`, `algorithm: "ed25519"`,
+`publicKeyFingerprint`, `launchEvidence: false`, `acceptorNode`), а `actor.node` не подставляется
+из контракта. `task-check-acceptance` и `acceptance.schema.json` принимают такую запись и
+требуют `human` для `risk: high`; agent-ключ, human без `--human`, medium с `acceptorNode` без
+launch-evidence по-прежнему отклоняются. Проверка — W7 `spec/checks/human-signoff.mjs` (CI и
+selftest).
 
 Версия 2.8.17: подтверждённый отказ от красного зачитывается тенью. Задача 0248 (правится сама
 проверка, `risk: low`) прошла приёмку, а тень движка дала `rejected` 7/8: журнал пишет

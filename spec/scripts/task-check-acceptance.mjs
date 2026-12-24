@@ -80,6 +80,66 @@ function toolVersionAtLeast(tool, need) {
 }
 const note = (message) => errors.push(message);
 
+const nonEmptyText = (value) => typeof value === 'string' && value.trim() !== '';
+
+/*
+ * 0273 (2.8.27): high-risk human-приёмка. Блок human обязателен для risk=high
+ * и должен сходиться с верхнеуровневой записью: id/keyId — ключ подписи,
+ * name/signedBy — человек, signedAt — acceptedAt, evidence — человеческий ключ
+ * без DSH launch-evidence. Один top-level humanSignoff доказательством не
+ * считается.
+ */
+function checkHumanSignoff(record) {
+  const human = record.human;
+  if (!human || typeof human !== 'object' || Array.isArray(human)) {
+    note('high-risk без блока human: нужны id, name, keyId, signedAt, signedBy, humanSignoff, evidence');
+    return;
+  }
+  for (const key of ['id', 'name', 'keyId', 'signedAt', 'signedBy', 'humanSignoff', 'evidence']) {
+    if (!(key in human)) note('human: нет поля ' + key);
+  }
+  if (human.id !== record.keyId) note('human.id не совпадает с keyId записи');
+  if (human.keyId !== record.keyId) note('human.keyId не совпадает с keyId записи');
+  if (!nonEmptyText(human.name)) note('human.name пуст');
+  if (!nonEmptyText(human.signedBy)) note('human.signedBy пуст');
+  if (!nonEmptyText(record.signedBy)) note('high-risk без signedBy: не назван человек, подписавший запись');
+  else if (human.signedBy !== record.signedBy) note('human.signedBy не совпадает с signedBy записи');
+  if (nonEmptyText(human.name) && human.name !== record.signedBy) note('human.name не совпадает с signedBy записи');
+  if (human.signedAt !== record.acceptedAt) note('human.signedAt не совпадает с acceptedAt');
+  if (human.humanSignoff !== true) note('human.humanSignoff должен быть true');
+  const evidence = human.evidence;
+  if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence)) {
+    note('human.evidence отсутствует или не объект');
+    return;
+  }
+  for (const key of ['kind', 'algorithm', 'publicKeyFingerprint', 'launchEvidence', 'acceptorNode']) {
+    if (!(key in evidence)) note('human.evidence: нет поля ' + key);
+  }
+  if (evidence.kind !== 'human-key') note('human.evidence.kind: ожидается human-key');
+  if (evidence.algorithm !== 'ed25519') note('human.evidence.algorithm: ожидается ed25519');
+  if (evidence.launchEvidence !== false) note('human.evidence.launchEvidence: ожидается false');
+  if (evidence.publicKeyFingerprint !== record.publicKeyFingerprint) {
+    note('human.evidence.publicKeyFingerprint не совпадает с publicKeyFingerprint записи');
+  }
+  if (!(evidence.acceptorNode === null || typeof evidence.acceptorNode === 'string')) {
+    note('human.evidence.acceptorNode: ожидается строка или null');
+  }
+}
+
+/* Объявленный узел сверяется с evidence: human-путь не подменяет acceptorNode. */
+function checkHumanAcceptorNode(record, contractMeta) {
+  const evidence = record && record.human && record.human.evidence;
+  if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence)) return;
+  const declared = contractMeta && typeof contractMeta.acceptorNode === 'string'
+    ? contractMeta.acceptorNode.trim()
+    : '';
+  const expected = declared === '' ? null : declared;
+  if (evidence.acceptorNode !== expected) {
+    note('human.evidence.acceptorNode=' + JSON.stringify(evidence.acceptorNode)
+      + ', а контракт объявляет ' + JSON.stringify(expected));
+  }
+}
+
 function run() {
   const file = path.resolve(String(argv.file || argv._[0] || ''));
   if (!fs.existsSync(file)) throw new Error('нет файла ' + file);
@@ -271,6 +331,11 @@ function run() {
     if (record.securityReview !== true) note('high-risk без securityReview=true');
     if (actor.kind !== 'human') note('high-risk принимает только человек');
     if (!/^human-/.test(String(record.keyId))) note('high-risk требует ключ human-*');
+    /*
+     * 0273: high-risk human-путь обязан явно назвать подписанта блоком human;
+     * запись без него не доказательство человеческой приёмки.
+     */
+    checkHumanSignoff(record);
     const active = Object.entries(record.bypasses || {}).filter(([, value]) => value === true);
     if (active.length) note('high-risk с активным обходом: ' + active.map(([key]) => key).join(', '));
   }
@@ -350,6 +415,19 @@ function run() {
   const criteriaFile = fileAt(repo, candidate, taskRel + '/criteria.json');
   if (!criteriaFile) note('в кандидате нет ' + taskRel + '/criteria.json');
   else if (sha256Text(canonicalize(criteriaFile.toString('utf8'))) !== record.criteriaJsonSha256) note('criteriaJsonSha256 не совпадает с кандидатом');
+
+  /*
+   * 0273: acceptorNode в human.evidence — объявление контракта, а не
+   * подставленный actor.node. Если контракт узла не объявляет, поле null.
+   */
+  if (record.human) {
+    let humanMeta = null;
+    const humanMetaMatch = taskFile ? taskFile.toString('utf8').match(/<!--\s*TASK-META\s*([\s\S]*?)-->/) : null;
+    if (humanMetaMatch) {
+      try { humanMeta = JSON.parse(humanMetaMatch[1].trim()); } catch { humanMeta = null; }
+    }
+    checkHumanAcceptorNode(record, humanMeta);
+  }
 
   /*
    * 0068 (WC-43): привязка роли к узлу. Вердикт attributionGap печатается

@@ -1,0 +1,192 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": null,
+  "runKind": "self",
+  "task": "0273",
+  "createdAt": "2026-12-24T14:53:22.822Z",
+  "headSha": "b5379cc258ba256a628690c7983f9184b99ebca7",
+  "vcs": "git",
+  "contractCommit": "b5379cc258ba256a628690c7983f9184b99ebca7",
+  "criteriaSha256": "c81f80493a7bd6ed6290750cec4259703488adff1f07474a915038d7900b673b",
+  "criteriaJsonSha256": "9eaaaa1cbf8f31fbf6ce00be57f70d2faa13990d285296c6c791de75737d4413",
+  "taskFileSha256": "50c7e988fd4089f4ff850fa8d8acc9ba1697c12983e9ebb3f4ddc5e3454491d1",
+  "changedPaths": [
+    ".github/workflows/ci.yml",
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "docs/tasks/0273/criteria.lock",
+    "docs/tasks/0273/executor-run.json",
+    "docs/tasks/0273/gates.jsonl",
+    "docs/tasks/0273/gates.jsonl.tip",
+    "docs/tasks/0273/red.json",
+    "docs/tasks/0273/verify.json",
+    "package.json",
+    "spec/SPEC.md",
+    "spec/scripts/lib/accept/summary.mjs",
+    "spec/scripts/lib/common/task-contract.mjs",
+    "spec/scripts/task-accept.mjs",
+    "spec/scripts/task-check-acceptance.mjs",
+    "spec/selftest.mjs",
+    "spec/templates/acceptance.schema.json"
+  ],
+  "coverage": {
+    "declared": 15,
+    "covered": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "criterion": "C1"
+      },
+      {
+        "path": "VERSION",
+        "criterion": "C3"
+      },
+      {
+        "path": "package.json",
+        "criterion": "C3"
+      },
+      {
+        "path": "spec/scripts/lib/accept/summary.mjs",
+        "criterion": "C1"
+      },
+      {
+        "path": "spec/scripts/lib/common/task-contract.mjs",
+        "criterion": "C1"
+      },
+      {
+        "path": "spec/scripts/task-accept.mjs",
+        "criterion": "C1"
+      },
+      {
+        "path": "spec/scripts/task-check-acceptance.mjs",
+        "criterion": "C1"
+      },
+      {
+        "path": "spec/selftest.mjs",
+        "criterion": "C2"
+      },
+      {
+        "path": "spec/templates/acceptance.schema.json",
+        "criterion": "C1"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/human-signoff.mjs",
+      "exitCode": 0,
+      "durationMs": 2614,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "93092012edd7cdd52774fbcbd1088ee3abd0411ed6a3430436d47e8e51654d57",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS fixture: red пройден (C1 падает, C2 проходит)\nPASS fixture: verify после работы C1/C2 зелёный\nPASS agent-ключ отклонён, acceptance.json не создан\nPASS human-ключ без --human отклонён, acceptance.json не создан\nPASS high-risk human-signoff без launch-evidence принят\nPASS acceptance: top-level humanSignoff=true\nPASS acceptance: top-level signedBy\nPASS acceptance: actor.kind=human\nPASS acceptance: actor.keyId=human-test\nPASS acceptance: keyId=human-test\nPASS acceptance: acceptedAt ISO\nPASS acceptance: human.id=human-test\nPASS acceptance: human.name=Тест Человек\nPASS acceptance: human.keyId=human-test\nPASS acceptance: human.signedBy=Тест Человек\nPASS acceptance: human.signedAt===acceptedAt\nPASS acceptance: human.humanSignoff=true\nPASS acceptance: human.evidence.kind=human-key\nPASS acceptance: human.evidence.algorithm=ed25519\nPASS acceptance: human.evidence.launchEvidence=false\nPASS acceptance: human.evidence.acceptorNode=judge\nPASS acceptance: human.evidence.publicKeyFingerprint\nPASS acceptance: human.evidence.fingerprint matches record\nPASS acceptance: actor.node не подставлен\nPASS task-check-acceptance принимает human-signoff\nPASS схема: human объявлен и требуется для risk=high\nPASS medium: human + acceptorNode без launch-evidence по-прежнему отклонён\nPASS W7: проверка включена в CI\nPASS W7: проверка упомянута в selftest\n\nHUMAN-SIGNOFF OK\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 6677,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "db48763457c13a75878d8d043b42441b179b977a6cb892ad01667cf20a8adbdb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nPASS  secrets: контекстная строка диффа не сканируется\nPASS  secrets: добавленная строка диффа сканируется\nPASS  secrets: удалённая строка диффа не сканируется\nPASS  secrets: заголовок +++ не считается добавленной строкой\nPASS  secrets: i18n-ключ не считается секретом\nPASS  secrets: добавленный секрет ловится\nPASS  regress: задача из baseline с регрессом всё равно валит прогон\nPASS  regress: погашенный долг валит только при --strict и просрочке\nPASS  regress: нарушение не гасится baseline\nPASS  regress: --write-baseline берёт только законный долг\nPASS  regress: нарушения попадают в baseline только с --include-violations\nPASS  запись medium с отдельной сессией принимается\nPASS  подмена поля ломает подпись\nPASS  запись v3 принимается как legacy\nPASS  самоприёмка (сессия = issuedBy) отклоняется\nPASS  medium без аттестованной сессии отклоняется\nPASS  declared-актор не проходит для medium\nPASS  high-risk с ключом агента отклоняется\nPASS  high-risk с человеческим ключом принимается\nPASS  high-risk human без блока human отклоняется\nPASS  low с declared-актором принимается\nPASS  актор harness: env / separate-session\nPASS  актор runner: env / separate-session\nPASS  актор ci: declared / declared\nPASS  актор manual: declared / declared\nPASS  пустое окружение: none/declared, сессии и источника нет\nPASS  legacy-конфиг: primary → harness, fallback → manual\nPASS  legacy-конфиг не меняет поведения: env/separate-session и declared\nPASS  конфиг без legacy-полей не падает: дефолты подставлены\nPASS  неизвестный вид источника: ошибка конфига, а не сессия\nPASS  модель берётся из modelSources, без них — unknown\nPASS  запись с источником runner и separate-session принимается\nPASS  источник ci с уровнем separate-session отклоняется\nPASS  запись v5 с assumed-решением принимается, но releaseReady=false\nPASS  releaseReady=true при assumed-решениях отклоняется\nPASS  спрятанный assumed ловится по контракту\nPASS  красный прогон от другого контракта отклоняется\nPASS  запись со ссылкой на отсутствующий attack.json отклоняется\nPASS  metadata-коммит с правкой кода отклоняется\nPASS  acceptance внутри кандидата отклоняется\nPASS  U1: решение ссылается на измеритель — связь есть\nPASS  U2: решение ссылается на носитель — связь есть\nPASS  U3: решение вне цепи эффекта — ошибка с именем решения и цепи\nPASS  U4: наружу выходит только несвязанное решение\nPASS  U5: внутреннее решение вне цепи — не нарушение\nPASS  U6: доказательство спецификацией — не применимо\nPASS  U7: manual-критерий — человеческое доказательство, не применимо\nPASS  U8a: mechanical user-visible без эффекта — required ловит, consistency молчит\nPASS  U8b: mechanical user-visible вне цепи — consistency не применяется\nPASS  U9: решений нет — правило молчит, checked=false\nPASS  U10: решение входит во вторую цепь — pass\nPASS  U11: мусор в decisions не роняет проверку\nPASS  U12: невалидный эффект не даёт каскада consistency\nPASS  R1: согласованная запись принимается\nPASS  R2: ok=false при согласованном контракте — расхождение записи\nPASS  R4: links не совпадают с контрактом\nPASS  R5: запись без блока (до 2.4.0) не ломается\nPASS  R6: запись без блока и без флага не ломается\nPASS  R3a: policy.decisions=fail валит несогласованную запись\nPASS  R3b: policy.decisions=warn — предупреждение, запись принимается\nPASS  TOOL совпадает с VERSION\nPASS  doctor: без задач risk: high про ключ human-* молчит\nPASS  doctor: задача risk: high включает предупреждение о human-*\nPASS  W5: обращений в чужие воркспейсы без разрешения нет\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тен\n…[truncated 1102 chars]",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 55,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "8a08fa507b9ba45d1f2894845b80d88d8c07c482c950dce31d91c324ca6061fd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  VERSION                       — 2.8.27\nPASS  package.json                  — 2.8.27\nPASS  README.md                     — # subagent-workflow 2.8.27 — полный пакет делегирования и приёмки\nPASS  spec/SPEC.md                  — Версия: 2.8.27. Дата: 2026-12-24.\nPASS  spec/scripts/lib/common.mjs   — subagent-workflow/2.8.27\nPASS  CHANGELOG.md                  — ## 2.8.27 — 2026-12-24 (панель 0.9.45) — human-signoff high-risk acceptorNode без DSH launch-evidence (0273)\nPASS  spec/SPEC.md (раздел)         — есть абзац «Версия 2.8.27:»\nPASS  plugin/package.json           — 0.9.45\nплагин — 0.9.45\n\nVERSION OK: 2.8.27\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 3,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "b5379cc258ba256a628690c7983f9184b99ebca7",
+    "contractCommit": "b5379cc258ba256a628690c7983f9184b99ebca7",
+    "criteriaJsonSha256": "9eaaaa1cbf8f31fbf6ce00be57f70d2faa13990d285296c6c791de75737d4413",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C3"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C3"
+      ],
+      "mustPass": [
+        "C2"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 9,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 10,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "b5379cc258ba256a628690c7983f9184b99ebca7",
+  "headDrift": null,
+  "worktreeDigest": "bdf2a34ce54e1a236545b917e8d54387d11d6a7167bdb4a76567f8fd07a1f612",
+  "log": "verify.log"
+}

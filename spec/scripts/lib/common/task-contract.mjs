@@ -26,6 +26,27 @@ export function parseTaskMeta(taskMd) {
 }
 
 /*
+ * 0273 (2.8.27): high-risk human-приёмка — отдельный явно разрешённый путь.
+ * Признак записи — не один top-level humanSignoff, а полный human-блок с
+ * evidence kind=human-key и launchEvidence=false: иначе отсутствие actor.node
+ * нельзя было бы объяснить человеческой подписью.
+ */
+function humanSignoffEvidence(record) {
+  const source = record && typeof record === 'object' && !Array.isArray(record) ? record : {};
+  const actor = source.actor && typeof source.actor === 'object' && !Array.isArray(source.actor) ? source.actor : {};
+  const human = source.human && typeof source.human === 'object' && !Array.isArray(source.human) ? source.human : null;
+  const evidence = human && human.evidence && typeof human.evidence === 'object' && !Array.isArray(human.evidence)
+    ? human.evidence
+    : null;
+  return source.humanSignoff === true
+    && actor.kind === 'human'
+    && typeof source.signedBy === 'string' && source.signedBy.trim() !== ''
+    && evidence !== null
+    && evidence.kind === 'human-key'
+    && evidence.launchEvidence === false;
+}
+
+/*
  * 0068 (WC-43): привязка роли к узлу структуры.
  *
  * Приёмки 0063-0067 сделал нативный subagent вместо узла judge: подпись и
@@ -36,12 +57,15 @@ export function parseTaskMeta(taskMd) {
  * attributionGap(record) — вердикт по записи приёмки: null, если actor.node
  * указан; warn с причиной, если узла нет, но deviation объясняет отсутствие;
  * error для risk medium/high без узла и без объяснения; warn для low.
+ * 0273: high-risk human-запись с human-блоком (human-key) узла не требует —
+ * человеческая подпись не подменяет узел, а является отдельным путём.
  */
 export function attributionGap(record) {
   const source = record && typeof record === 'object' && !Array.isArray(record) ? record : {};
   const actor = source.actor && typeof source.actor === 'object' && !Array.isArray(source.actor) ? source.actor : {};
   const node = typeof actor.node === 'string' ? actor.node.trim() : '';
   if (node !== '') return null;
+  if (humanSignoffEvidence(source)) return null;
   const deviation = typeof source.deviation === 'string' ? source.deviation.trim() : '';
   if (deviation !== '') {
     return { level: 'warn', message: 'приёмка без actor.node объяснена отклонением: ' + deviation };
@@ -83,6 +107,8 @@ export function metaAttributionGap(meta) {
  * узлом, которого не было. Вердикты: совпадение — null; запись без узла, но с
  * deviation — null (отсутствие объяснено); запись без узла без объяснения —
  * warn с именем объявленного узла; другой узел в записи — warn о расхождении.
+ * 0273: high human-запись с human-блоком узла не требует и не получает
+ * предупреждения об отсутствии узла; actor.node при этом не подставляется.
  */
 export function nodeConsistency(meta, record) {
   const contract = meta && typeof meta === 'object' && !Array.isArray(meta) ? meta : {};
@@ -95,6 +121,7 @@ export function nodeConsistency(meta, record) {
   if (node === '') {
     const deviation = typeof source.deviation === 'string' ? source.deviation.trim() : '';
     if (deviation !== '') return null;
+    if (humanSignoffEvidence(source)) return null;
     return {
       level: 'warn',
       message: 'контракт объявляет acceptorNode "' + declared + '", а в записи узла нет: ' + hint,
@@ -191,4 +218,3 @@ export function readTask(taskDir) {
   const criteria = parseCriteria(taskDir, meta);
   return { files, taskMd, meta, criteria };
 }
-

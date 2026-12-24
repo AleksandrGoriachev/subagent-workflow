@@ -170,15 +170,6 @@ try {
   if (deviation !== '' && deviation.length < 10) {
     fail('--deviation: причина короче 10 символов — объяснение отсутствия узла должно быть содержательным');
   }
-  /*
-   * Отказ без узла и без объяснения — до прогона критериев и до подписи:
-   * medium/high не должны оставлять запись, которую потом примут за
-   * доказательство; warn (low или deviation) печатается в stdout.
-   */
-  const attribution = attributionGap({ risk: meta.risk, actor: { node: actorNode }, deviation });
-  if (attribution && attribution.level === 'error') fail('attribution: ' + attribution.message);
-  if (attribution && attribution.level === 'warn') console.log('task-accept: WARN ' + attribution.message);
-
   const keyId = String(argv['key-id'] || '');
   const keyFile = argv.key ? path.resolve(String(argv.key)) : '';
   if (!keyId || !keyFile) fail('нужны --key <private.pem> и --key-id <keyId>: запись подписывается Ed25519');
@@ -200,6 +191,18 @@ try {
   if (publicKeyFingerprint(derivedPublic) !== publicKeyFingerprint(entry.publicKeyPem)) {
     fail('приватный ключ не соответствует закреплённому публичному ключу ' + keyId);
   }
+
+  /*
+   * 0273 (2.8.27): high-risk human-приёмка — отдельный явно разрешённый путь.
+   * При human-ключе и непустом --human она не требует DSH-сессии,
+   * launch-evidence, --node или --deviation, даже если контракт объявляет
+   * acceptorNode. Это не подмена узла: acceptorNode остаётся объявлением, а
+   * человеческая подпись фиксируется отдельным блоком human в записи.
+   * Medium/high без human-пути сохраняют прежние требования.
+   */
+  const requiresHuman = meta.risk === 'high' || meta.humanSignoff === true;
+  const humanSigner = typeof argv.human === 'string' && argv.human.trim() !== '' ? argv.human.trim() : null;
+  const humanPath = meta.risk === 'high' && entry.kind === 'human' && humanSigner !== null;
 
   /*
    * Актор — по цепочке источников из конфига (2.6.0): DSH не обязателен, но и
@@ -224,7 +227,7 @@ try {
    * childId записи обязан совпасть с сессией приёмщика.
    */
   const evidenceWanted = acceptorNode !== '' || runArg !== '';
-  if (evidenceWanted) {
+  if (evidenceWanted && !humanPath) {
     const evidence = acceptorNode !== ''
       ? findAcceptorLaunch({ root: repo, sessionId: actor.session, node: acceptorNode, runId: runArg })
       : findLaunchByRun({ root: repo, runId: runArg, sessionId: actor.session });
@@ -263,14 +266,33 @@ try {
   if (actor.attestedBy === 'none' && !argv['allow-declared-actor']) fail('нет сессии приёмщика: добавьте --allow-declared-actor (только low) и --note');
   if (actor.attestedBy === 'none' && !argv.note) fail('--allow-declared-actor требует --note с причиной');
 
-  const requiresHuman = meta.risk === 'high' || meta.humanSignoff === true;
   if (meta.risk === 'high' && meta.securityReview !== true) fail('risk=high без securityReview: true');
   if (meta.risk === 'high' && meta.humanSignoff !== true) fail('risk=high без humanSignoff: true');
   if (requiresHuman) {
     if (entry.kind !== 'human') fail('high-risk принимает только ключ human-*');
-    if (typeof argv.human !== 'string' || argv.human.trim() === '') fail('high-risk требует --human <кто> (имя человека)');
+    if (humanSigner === null) fail('high-risk требует --human <кто> (имя человека)');
   }
-  const humanSigner = typeof argv.human === 'string' && argv.human.trim() !== '' ? argv.human.trim() : null;
+
+  /*
+   * Отказ без узла и без объяснения — до прогона критериев и до подписи:
+   * medium/high не должны оставлять запись, которую потом примут за
+   * доказательство; warn (low или deviation) печатается в stdout. 0273:
+   * high human-путь с явным human-блоком узла не требует.
+   */
+  const attribution = attributionGap({
+    risk: meta.risk,
+    actor: { node: actorNode, ...(humanPath ? { kind: 'human' } : {}) },
+    deviation,
+    ...(humanPath
+      ? {
+          humanSignoff: true,
+          signedBy: humanSigner,
+          human: { evidence: { kind: 'human-key', launchEvidence: false } },
+        }
+      : {}),
+  });
+  if (attribution && attribution.level === 'error') fail('attribution: ' + attribution.message);
+  if (attribution && attribution.level === 'warn') console.log('task-accept: WARN ' + attribution.message);
 
   /*
    * 0049: независимость приёмки проверяется до прогона критериев и до подписи.
@@ -674,6 +696,32 @@ try {
     }
   }
 
+  /*
+   * 0273: human-блок входит в подписываемую часть записи и называет, кто
+   * подписал: id/name/keyId/signedAt/signedBy и evidence человеческого ключа.
+   * launchEvidence=false — честная фиксация того, что DSH-свидетельства на
+   * этом пути нет; acceptorNode — объявление контракта, а не подставленный
+   * actor.node.
+   */
+  const acceptedAt = new Date().toISOString();
+  const humanBlock = humanPath
+    ? {
+        id: keyId,
+        name: humanSigner,
+        keyId,
+        signedAt: acceptedAt,
+        signedBy: humanSigner,
+        humanSignoff: true,
+        evidence: {
+          kind: 'human-key',
+          algorithm: 'ed25519',
+          publicKeyFingerprint: publicKeyFingerprint(derivedPublic),
+          launchEvidence: false,
+          acceptorNode: acceptorNode || null,
+        },
+      }
+    : null;
+
   const body = {
     version: 6,
     status: 'accepted',
@@ -748,9 +796,10 @@ try {
     executorRun: executorRun || null,
     executorSpawn: executorSpawn || null,
     acceptor,
-    acceptedAt: new Date().toISOString(),
+    acceptedAt,
     humanSignoff: Boolean(requiresHuman && humanSigner),
     signedBy: humanSigner,
+    ...(humanBlock ? { human: humanBlock } : {}),
     securityReview: meta.securityReview === true,
     review,
     reviewReceipt,
