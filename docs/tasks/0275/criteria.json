@@ -1,0 +1,97 @@
+{
+  "task": "0275",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "mustPass": [
+      "C4"
+    ],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "TASKS NONBLOCKING FAIL"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "W7: /workflow/api/tasks не блокирует event loop, кэш и инвалидация",
+      "command": "node --test plugin/test/tasks-nonblocking.test.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/lib/**",
+        "plugin/test/tasks-nonblocking.test.mjs"
+      ],
+      "timeoutMs": 600000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "TASKS NONBLOCKING OK"
+      },
+      "tags": [
+        "fast",
+        "behavior",
+        "perf"
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Полный набор плагина зелёный (включая W7 tasks-nonblocking)",
+      "command": "node plugin/tools/test.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/**"
+      ],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": [
+        "slow"
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Версия 2.8.28 и панель 0.9.46 согласованы",
+      "command": "node tools/check-version.mjs",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json",
+        "README.md",
+        "spec/SPEC.md",
+        "CHANGELOG.md",
+        "plugin/package.json",
+        "plugin/lib/compat.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "VERSION OK: 2.8.28"
+      },
+      "tags": [
+        "fast"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "selftest движка зелёный",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/**"
+      ],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      },
+      "tags": [
+        "slow"
+      ]
+    }
+  ]
+}
