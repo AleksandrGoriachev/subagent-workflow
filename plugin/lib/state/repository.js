@@ -11,6 +11,7 @@ import { TOOL, STAGE_ORDER, DEFAULT_CONFIG } from './constants.js';
 import { toPosix, fromPosix, sha256Bytes, exists, readText, readJsonSafe } from './primitives.js';
 import { parseTaskMeta } from './contract.js';
 import { buildTaskState, boardTask, countStages } from './task-state.js';
+import { createMatchIndex, hashProtectedFiles } from './match-index.js';
 /* ------------------------------------------------------------------ *
  * repository adapter (the only place that reads files)
  * ------------------------------------------------------------------ */
@@ -160,76 +161,6 @@ export function listRepoFiles(root) {
   return walkFiles(root).sort();
 }
 
-export function globToRegExp(pattern) {
-  const source = toPosix(pattern);
-  let regex = '^';
-  for (let i = 0; i < source.length; i += 1) {
-    const char = source[i];
-    if (char === '*') {
-      if (source[i + 1] === '*') {
-        i += 1;
-        if (source[i + 1] === '/') {
-          i += 1;
-          regex += '(?:.*/)?';
-        } else {
-          regex += '.*';
-        }
-      } else {
-        regex += '[^/]*';
-      }
-    } else if (char === '?') {
-      regex += '[^/]';
-    } else if (char === '[') {
-      const end = source.indexOf(']', i + 1);
-      if (end === -1) regex += '\\[';
-      else {
-        regex += source.slice(i, end + 1);
-        i = end;
-      }
-    } else {
-      regex += char.replace(/[.+^\${}()|\\]/g, '\\$&');
-    }
-  }
-  return new RegExp(regex + '$');
-}
-
-export function matchesAny(file, patterns) {
-  const value = toPosix(file);
-  return (patterns || []).some((pattern) => globToRegExp(pattern).test(value));
-}
-
-/** Hash the protected files of one task, with a per-run stat cache. */
-export function hashProtectedFiles(root, meta, taskRel, { repoFiles, hashCache } = {}) {
-  const patterns = meta && Array.isArray(meta.protectedPaths) ? meta.protectedPaths : [];
-  if (patterns.length === 0) return [];
-  const exclude = [
-    '.git/**',
-    'node_modules/**',
-    String(taskRel) + '/**',
-    ...(meta && Array.isArray(meta.hashExclude) ? meta.hashExclude : []),
-  ];
-  const files = (repoFiles || []).filter((file) => matchesAny(file, patterns) && !matchesAny(file, exclude));
-  return files.sort().map((file) => {
-    const absolute = path.join(root, fromPosix(file));
-    let stat;
-    try {
-      stat = fs.statSync(absolute);
-    } catch {
-      return { path: file, sha256: null };
-    }
-    const key = absolute + '\0' + stat.mtimeMs + '\0' + stat.size;
-    if (hashCache && hashCache.has(key)) return { path: file, sha256: hashCache.get(key) };
-    let hash = null;
-    try {
-      hash = sha256Bytes(fs.readFileSync(absolute));
-    } catch {
-      hash = null;
-    }
-    if (hashCache) hashCache.set(key, hash);
-    return { path: file, sha256: hash };
-  });
-}
-
 function readPackageInfo(root) {
   const workflowDir = path.join(root, 'docs', 'subagent-workflow');
   let packageVersion = null;
@@ -269,7 +200,7 @@ export function readWorkflowInfo(root) {
   };
 }
 
-function readOneTask(root, dir, { config, repoFiles, hashCache, baseline = null }) {
+function readOneTask(root, dir, { config, repoFiles, hashCache, index, baseline = null }) {
   const parseErrors = [];
   const files = {
     task: path.join(dir, 'task.md'),
@@ -299,7 +230,7 @@ function readOneTask(root, dir, { config, repoFiles, hashCache, baseline = null 
   const id = String(metaResult.ok && metaResult.meta.id !== undefined ? metaResult.meta.id : path.basename(dir));
   const taskRel = toPosix(path.relative(root, dir));
   const protectedActual = metaResult.ok && lockRaw.value
-    ? hashProtectedFiles(root, metaResult.meta, taskRel, { repoFiles, hashCache })
+    ? hashProtectedFiles(root, metaResult.meta, taskRel, { repoFiles, hashCache, index })
     : null;
   const attackSha256 = exists(path.join(dir, 'attack.json'))
     ? sha256Bytes(fs.readFileSync(path.join(dir, 'attack.json')))
@@ -376,8 +307,9 @@ export function readRepository(root, options = {}) {
   const config = loadConfig(resolved);
   const tasksDirRel = toPosix(config.tasksDir || 'docs/tasks');
   const tasksDir = path.resolve(resolved, fromPosix(tasksDirRel));
-  const repoFiles = listRepoFiles(resolved);
+  const repoFiles = Array.isArray(options.repoFiles) ? options.repoFiles : listRepoFiles(resolved);
   const hashCache = new Map();
+  const index = createMatchIndex(repoFiles, hashCache);
   const head = readGitHead(resolved);
   const packageInfo = readPackageInfo(resolved);
   const baseline = readBaseline(resolved);
@@ -402,7 +334,7 @@ export function readRepository(root, options = {}) {
       skipped.push({ path: rel, reason: 'каталог без task.md' });
       continue;
     }
-    tasks.push(readOneTask(resolved, dir, { config, repoFiles, hashCache, baseline }));
+    tasks.push(readOneTask(resolved, dir, { config, repoFiles, hashCache, index, baseline }));
   }
 
   const order = new Map(STAGE_ORDER.map((code, index) => [code, index]));
@@ -474,7 +406,8 @@ export function readTask(root, id) {
   }
   const repoFiles = listRepoFiles(resolved);
   const hashCache = new Map();
-  const state = readOneTask(resolved, dir, { config, repoFiles, hashCache, baseline: readBaseline(resolved) });
+  const index = createMatchIndex(repoFiles, hashCache);
+  const state = readOneTask(resolved, dir, { config, repoFiles, hashCache, index, baseline: readBaseline(resolved) });
   const taskRel = toPosix(path.relative(resolved, dir));
   const head = readGitHead(resolved);
   const log = readGitLog(resolved, [taskRel]);
@@ -484,4 +417,3 @@ export function readTask(root, id) {
     packageVersion: readPackageInfo(resolved).packageVersion,
   };
 }
-

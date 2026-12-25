@@ -1,0 +1,133 @@
+{
+  "version": 3,
+  "task": "0275",
+  "taskFileSha256": "90aa5895db55c31eeb4e9facbf7ec4a1e60297329f1d8264aedcb7822c73256c",
+  "criteriaSha256": "853664f0bf4d87b8eb956c77b564c8152d83a9505cf6bd1f307a328cb05e49db",
+  "criteriaJsonSha256": "217e40f1cc27da772131d45d3f8d4a2c508f1ce5ebbdc31e3f98f6ba0dda8d43",
+  "attackSha256": null,
+  "contractCommit": "c4e6846050ad900875b7b2b6213b9abf4162f1a5",
+  "protected": [
+    {
+      "path": "plugin/test/tasks-nonblocking.test.mjs",
+      "sha256": "44638a59737dd732175d9c3f097555ec0bc019b10fc6bda35a27c663811e5c14"
+    }
+  ],
+  "contract": {
+    "allowedPaths": [
+      "plugin/lib/**",
+      "plugin/test/api.test.mjs",
+      "plugin/test/state.test.mjs",
+      "plugin/test/engine-root.test.mjs",
+      "plugin/test/client.engine.test.mjs",
+      "plugin/test/client.hints.test.mjs",
+      "plugin/test/client.panel.test.mjs",
+      "plugin/test/client.harness.mjs",
+      "plugin/test/fixture.mjs",
+      "plugin/tools/**",
+      "plugin/package.json",
+      "plugin/PLUGIN-PLAN.md",
+      "plugin/README.md",
+      "VERSION",
+      "package.json",
+      "README.md",
+      "spec/SPEC.md",
+      "CHANGELOG.md",
+      "docs/tasks/0275/**"
+    ],
+    "protectedPaths": [
+      "plugin/test/tasks-nonblocking.test.mjs"
+    ],
+    "redAllowDirty": [
+      "docs/tasks/0275/**"
+    ],
+    "criteria": [
+      {
+        "id": "C1",
+        "command": "node --test plugin/test/tasks-nonblocking.test.mjs",
+        "cwd": ".",
+        "timeoutMs": 600000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "TASKS NONBLOCKING OK"
+        },
+        "covers": [
+          "plugin/lib/**",
+          "plugin/test/tasks-nonblocking.test.mjs"
+        ],
+        "tags": [
+          "behavior",
+          "fast",
+          "perf"
+        ]
+      },
+      {
+        "id": "C2",
+        "command": "node plugin/tools/test.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "plugin/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C3",
+        "command": "node tools/check-version.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "VERSION OK: 2.8.28"
+        },
+        "covers": [
+          "CHANGELOG.md",
+          "README.md",
+          "VERSION",
+          "package.json",
+          "plugin/lib/compat.js",
+          "plugin/package.json",
+          "spec/SPEC.md"
+        ],
+        "tags": [
+          "fast"
+        ]
+      },
+      {
+        "id": "C4",
+        "command": "node spec/selftest.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "SELFTEST OK"
+        },
+        "covers": [
+          "spec/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-12-25T16:54:48.827Z",
+  "tool": "subagent-workflow/2.8.27",
+  "relock": {
+    "at": "2026-12-25T17:17:45.773Z",
+    "by": "session-0e7c632c-2793-4505-aa38-5f8892d938e0",
+    "reason": "после red выявилось: async /api/tasks меняет момент загрузки доски, 4 существующих client-теста ждут данные через 80 мс; нужны правки только их ожиданий/тайминга (client.engine/client.hints/client.panel + harness), команды/ожидания критериев не меняются",
+    "before": {
+      "criteriaJsonSha256": "217e40f1cc27da772131d45d3f8d4a2c508f1ce5ebbdc31e3f98f6ba0dda8d43",
+      "taskFileSha256": "a590a0676f37295913a37714e5604118555fa561cdd1cfcb07ffc4c8b1808a6d"
+    },
+    "after": {
+      "criteriaJsonSha256": "217e40f1cc27da772131d45d3f8d4a2c508f1ce5ebbdc31e3f98f6ba0dda8d43",
+      "taskFileSha256": "90aa5895db55c31eeb4e9facbf7ec4a1e60297329f1d8264aedcb7822c73256c"
+    }
+  }
+}

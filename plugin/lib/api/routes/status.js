@@ -5,7 +5,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { readRepoInfo, readRepository, readTask, policyView } from '../../state.js';
+import { readRepoInfo, readTask, policyView } from '../../state.js';
+import { readBoardAsync } from '../../tasks-board.js';
 import { compatView, PLUGIN_VERSION } from '../../compat.js';
 import { readGuard } from '../../guard.js';
 import { availableVersion } from '../../deploy.js';
@@ -115,7 +116,7 @@ export async function tasks(ctx) {
     return;
   }
   const engine = resolveRuntimeEngine(runtime, selection.root);
-  const board = readRepository(engineReadRoot(selection.root, engine));
+  const board = await readBoardAsync(engineReadRoot(selection.root, engine));
   /*
    * 0106 (2.6.96): здоровье задач — снимок tools/task-monitor.mjs. Панель
    * показывает флаги (красный не доказан, verify красный, зависло), API
@@ -218,7 +219,7 @@ export async function compat(ctx) {
     return;
   }
   const engine = resolveRuntimeEngine(runtime, selection.root);
-  const board = readRepository(engineReadRoot(selection.root, engine));
+  const board = await readBoardAsync(engineReadRoot(selection.root, engine));
   const compat = compatView({
     pluginVersion: PLUGIN_VERSION,
     packageVersion: board.packageVersion,
@@ -237,4 +238,3 @@ export async function compat(ctx) {
   });
   return;
 }
-

@@ -7,8 +7,8 @@
  * правятся.
  *
  * Слои: constants → primitives → contract → policy → decisions → attack →
- * lock → acceptance → task-state → views → repository. Импорт идёт только
- * вниз по этому списку; циклов нет.
+ * lock → acceptance → task-state → views → match-index → repository. Импорт
+ * идёт только вниз по этому списку; циклов нет.
  */
 export * from './state/constants.js';
 export * from './state/primitives.js';
@@ -20,4 +20,5 @@ export * from './state/lock.js';
 export * from './state/acceptance.js';
 export * from './state/task-state.js';
 export * from './state/views.js';
+export * from './state/match-index.js';
 export * from './state/repository.js';

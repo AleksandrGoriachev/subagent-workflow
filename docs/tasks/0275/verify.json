@@ -1,0 +1,217 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": "568677464ffd52169f1ef9edd68c08a0",
+  "runKind": "accept",
+  "task": "0275",
+  "createdAt": "2026-12-25T17:48:57.226Z",
+  "headSha": "c4e6846050ad900875b7b2b6213b9abf4162f1a5",
+  "vcs": "git",
+  "contractCommit": "c4e6846050ad900875b7b2b6213b9abf4162f1a5",
+  "criteriaSha256": "853664f0bf4d87b8eb956c77b564c8152d83a9505cf6bd1f307a328cb05e49db",
+  "criteriaJsonSha256": "217e40f1cc27da772131d45d3f8d4a2c508f1ce5ebbdc31e3f98f6ba0dda8d43",
+  "taskFileSha256": "90aa5895db55c31eeb4e9facbf7ec4a1e60297329f1d8264aedcb7822c73256c",
+  "changedPaths": [
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "docs/tasks/0275/criteria.lock",
+    "docs/tasks/0275/executor-run.json",
+    "docs/tasks/0275/gates.jsonl",
+    "docs/tasks/0275/gates.jsonl.tip",
+    "docs/tasks/0275/red.json",
+    "docs/tasks/0275/verify.executor.json",
+    "docs/tasks/0275/verify.json",
+    "package.json",
+    "plugin/lib/api/routes/status.js",
+    "plugin/lib/compat.js",
+    "plugin/lib/state.js",
+    "plugin/lib/state/match-index.js",
+    "plugin/lib/state/repository.js",
+    "plugin/lib/tasks-board.js",
+    "plugin/lib/tasks-fingerprint.js",
+    "plugin/lib/tasks-worker.js",
+    "plugin/package.json",
+    "plugin/test/api.test.mjs",
+    "spec/SPEC.md"
+  ],
+  "coverage": {
+    "declared": 11,
+    "covered": [
+      {
+        "path": "VERSION",
+        "criterion": "C3"
+      },
+      {
+        "path": "package.json",
+        "criterion": "C3"
+      },
+      {
+        "path": "plugin/lib/api/routes/status.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/lib/compat.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/lib/state.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/lib/state/match-index.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/lib/state/repository.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/lib/tasks-board.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/lib/tasks-fingerprint.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/lib/tasks-worker.js",
+        "criterion": "C1"
+      },
+      {
+        "path": "plugin/package.json",
+        "criterion": "C2"
+      },
+      {
+        "path": "plugin/test/api.test.mjs",
+        "criterion": "C2"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node --test plugin/test/tasks-nonblocking.test.mjs",
+      "exitCode": 0,
+      "durationMs": 10699,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "8a48ac2ddf21a5258b1befa8ee9c616040992a75c436dea9d50614788aa301e6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "TASKS NONBLOCKING OK\n✔ TASKS NONBLOCKING OK: /workflow/api/tasks не блокирует event loop, кэш и инвалидация (10296.293208ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 10603.736833\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 0,
+      "durationMs": 69946,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "e9fd177e6b09b144cb3a11608974176b8ec95f9e6be5ad8c0048267168bfdbcc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "plugin test: 61 файл(ов)\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 107,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "a36cadc94b86dae5f22d3d8ff903a4b9b29fe280de90c8b8909112e3ecfeda47",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  VERSION                       — 2.8.28\nPASS  package.json                  — 2.8.28\nPASS  README.md                     — # subagent-workflow 2.8.28 — полный пакет делегирования и приёмки\nPASS  spec/SPEC.md                  — Версия: 2.8.28. Дата: 2026-12-25.\nPASS  spec/scripts/lib/common.mjs   — subagent-workflow/2.8.28\nPASS  CHANGELOG.md                  — ## 2.8.28 — 2026-12-25 (панель 0.9.46) — /workflow/api/tasks не блокирует event loop (0275)\nPASS  spec/SPEC.md (раздел)         — есть абзац «Версия 2.8.28:»\nPASS  plugin/package.json           — 0.9.46\nплагин — 0.9.46\n\nVERSION OK: 2.8.28\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 54075,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "db48763457c13a75878d8d043b42441b179b977a6cb892ad01667cf20a8adbdb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nPASS  secrets: контекстная строка диффа не сканируется\nPASS  secrets: добавленная строка диффа сканируется\nPASS  secrets: удалённая строка диффа не сканируется\nPASS  secrets: заголовок +++ не считается добавленной строкой\nPASS  secrets: i18n-ключ не считается секретом\nPASS  secrets: добавленный секрет ловится\nPASS  regress: задача из baseline с регрессом всё равно валит прогон\nPASS  regress: погашенный долг валит только при --strict и просрочке\nPASS  regress: нарушение не гасится baseline\nPASS  regress: --write-baseline берёт только законный долг\nPASS  regress: нарушения попадают в baseline только с --include-violations\nPASS  запись medium с отдельной сессией принимается\nPASS  подмена поля ломает подпись\nPASS  запись v3 принимается как legacy\nPASS  самоприёмка (сессия = issuedBy) отклоняется\nPASS  medium без аттестованной сессии отклоняется\nPASS  declared-актор не проходит для medium\nPASS  high-risk с ключом агента отклоняется\nPASS  high-risk с человеческим ключом принимается\nPASS  high-risk human без блока human отклоняется\nPASS  low с declared-актором принимается\nPASS  актор harness: env / separate-session\nPASS  актор runner: env / separate-session\nPASS  актор ci: declared / declared\nPASS  актор manual: declared / declared\nPASS  пустое окружение: none/declared, сессии и источника нет\nPASS  legacy-конфиг: primary → harness, fallback → manual\nPASS  legacy-конфиг не меняет поведения: env/separate-session и declared\nPASS  конфиг без legacy-полей не падает: дефолты подставлены\nPASS  неизвестный вид источника: ошибка конфига, а не сессия\nPASS  модель берётся из modelSources, без них — unknown\nPASS  запись с источником runner и separate-session принимается\nPASS  источник ci с уровнем separate-session отклоняется\nPASS  запись v5 с assumed-решением принимается, но releaseReady=false\nPASS  releaseReady=true при assumed-решениях отклоняется\nPASS  спрятанный assumed ловится по контракту\nPASS  красный прогон от другого контракта отклоняется\nPASS  запись со ссылкой на отсутствующий attack.json отклоняется\nPASS  metadata-коммит с правкой кода отклоняется\nPASS  acceptance внутри кандидата отклоняется\nPASS  U1: решение ссылается на измеритель — связь есть\nPASS  U2: решение ссылается на носитель — связь есть\nPASS  U3: решение вне цепи эффекта — ошибка с именем решения и цепи\nPASS  U4: наружу выходит только несвязанное решение\nPASS  U5: внутреннее решение вне цепи — не нарушение\nPASS  U6: доказательство спецификацией — не применимо\nPASS  U7: manual-критерий — человеческое доказательство, не применимо\nPASS  U8a: mechanical user-visible без эффекта — required ловит, consistency молчит\nPASS  U8b: mechanical user-visible вне цепи — consistency не применяется\nPASS  U9: решений нет — правило молчит, checked=false\nPASS  U10: решение входит во вторую цепь — pass\nPASS  U11: мусор в decisions не роняет проверку\nPASS  U12: невалидный эффект не даёт каскада consistency\nPASS  R1: согласованная запись принимается\nPASS  R2: ok=false при согласованном контракте — расхождение записи\nPASS  R4: links не совпадают с контрактом\nPASS  R5: запись без блока (до 2.4.0) не ломается\nPASS  R6: запись без блока и без флага не ломается\nPASS  R3a: policy.decisions=fail валит несогласованную запись\nPASS  R3b: policy.decisions=warn — предупреждение, запись принимается\nPASS  TOOL совпадает с VERSION\nPASS  doctor: без задач risk: high про ключ human-* молчит\nPASS  doctor: задача risk: high включает предупреждение о human-*\nPASS  W5: обращений в чужие воркспейсы без разрешения нет\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тен\n…[truncated 1102 chars]",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 4,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "c4e6846050ad900875b7b2b6213b9abf4162f1a5",
+    "contractCommit": "c4e6846050ad900875b7b2b6213b9abf4162f1a5",
+    "criteriaJsonSha256": "217e40f1cc27da772131d45d3f8d4a2c508f1ce5ebbdc31e3f98f6ba0dda8d43",
+    "failed": 3,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "mustPass": [
+        "C4"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 10,
+          "total": 23,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "c4e6846050ad900875b7b2b6213b9abf4162f1a5",
+  "headDrift": null,
+  "worktreeDigest": "4c8f8aeb0da9f4af7fdfdbf3dca955d415960f2a03c7f72b9db481d15e109cb2",
+  "log": "verify.log"
+}

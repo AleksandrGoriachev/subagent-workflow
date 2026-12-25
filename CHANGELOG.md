@@ -1,5 +1,28 @@
 # Изменения
 
+## 2.8.28 — 2026-12-25 (панель 0.9.46) — /workflow/api/tasks не блокирует event loop (0275)
+
+- **Неблокирующая доска.** `/workflow/api/tasks` (и `/api/compat`) читают доску в
+  worker-потоке (`plugin/lib/tasks-board.js`, `plugin/lib/tasks-worker.js`); главный
+  поток DSH не занят обходом. Worker держит ограниченный кэш по корням, снимается с
+  учёта (unref) и по простою завершается; ошибка worker-а возвращается как 500, а не
+  отдаётся старая доска.
+- **Кэш с инвалидацией.** Повторный запрос отдаётся из кэша, пока совпадает отпечаток
+  входа доски: содержимое `task.md`/`criteria.json`/`criteria.lock`/`attack.json`/
+  `red.json`/`verify.json`/`acceptance.json`, состав каталога задач, список и
+  stat-подписи файлов репозитория (protected-хеши), конфиг, HEAD, `VERSION`/`SPEC.md`
+  и `regress.baseline.json`. Правка `task.md` с тем же размером файла инвалидирует
+  кэш; данные разных корней не смешиваются.
+- **Ускорение обхода.** `globToRegExp` кэшируется, protected-пути сопоставляются через
+  индекс «шаблон → файлы» с префиксным поиском, объединения шаблонов и хеши файлов
+  переиспользуются в пределах чтения доски. Поля ответа, стадии, сортировка,
+  `health`/`skipped` и root-policy не меняются; запись в корень не ведётся.
+- **Проверки.** W7 `plugin/test/tasks-nonblocking.test.mjs` (300 задач, 1 400
+  protected-файлов) и постоянные проверки кэша/корней/инвалидации в
+  `plugin/test/api.test.mjs`.
+- **Версии.** `VERSION`/`package.json` — 2.8.28; `plugin/package.json` и
+  `PLUGIN_VERSION` — 0.9.46, `dshPanelVersion` не менялся.
+
 ## 2.8.27 — 2026-12-24 (панель 0.9.45) — human-signoff high-risk acceptorNode без DSH launch-evidence (0273)
 
 - **Приёмка high-risk human-ключом при объявленном `acceptorNode`.** `task-accept` при

@@ -125,6 +125,85 @@ test('GET /workflow/api/tasks returns the board with stages and skipped files', 
   }
 });
 
+test('0275: кэш доски разделён по корням', async () => {
+  const first = makeRepo({ stage: 'remarks' });
+  const second = makeRepo({ stage: 'green' });
+  try {
+    const handler = createWebHandler(createWorkflowRuntime({ roots: [first.repo, second.repo] }));
+    const firstBoard = await call(handler, '/workflow/api/tasks?root=' + encodeURIComponent(first.repo));
+    const secondBoard = await call(handler, '/workflow/api/tasks?root=' + encodeURIComponent(second.repo));
+    assert.equal(firstBoard.status, 200);
+    assert.equal(secondBoard.status, 200);
+    assert.equal(firstBoard.json.root, first.repo);
+    assert.equal(secondBoard.json.root, second.repo);
+    assert.equal(firstBoard.json.tasks[0].stage, 'remarks');
+    assert.equal(secondBoard.json.tasks[0].stage, 'green');
+    const firstAgain = await call(handler, '/workflow/api/tasks?root=' + encodeURIComponent(first.repo));
+    assert.equal(firstAgain.json.root, first.repo);
+    assert.equal(firstAgain.json.tasks[0].stage, 'remarks');
+  } finally {
+    first.cleanup();
+    second.cleanup();
+  }
+});
+
+test('0275: кэш доски инвалидируется составом задач, config и HEAD', async () => {
+  const fixture = makeRepo({ stage: 'remarks' });
+  try {
+    const handler = createWebHandler(createWorkflowRuntime({ roots: [fixture.repo] }));
+    const before = await call(handler, '/workflow/api/tasks');
+    assert.equal(before.status, 200);
+    assert.equal(before.json.tasks.length, 1);
+    assert.equal(before.json.tasks[0].effects.severity, 'error');
+    const headBefore = before.json.head;
+
+    const configPath = path.join(fixture.repo, 'docs', 'subagent-workflow', 'workflow.config.json');
+    const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    config.policy.decisions = 'off';
+    fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
+    const afterConfig = await call(handler, '/workflow/api/tasks');
+    assert.equal(afterConfig.status, 200);
+    assert.equal(afterConfig.json.tasks[0].effects.severity, null);
+    assert.ok(!afterConfig.json.tasks[0].flags.some((flag) => flag.code === 'effect-problem'));
+
+    const added = path.join(fixture.repo, 'docs', 'tasks', '0002');
+    fs.mkdirSync(added, { recursive: true });
+    fs.writeFileSync(path.join(added, 'task.md'), '# Задача 0002\n\n<!-- TASK-META\n' + JSON.stringify({
+      id: '0002',
+      version: 1,
+      title: 'Новая задача',
+      risk: 'low',
+      created: '2026-12-25',
+      owner: 'W7',
+      executor: 'subagent:executor',
+      acceptor: 'subagent:judge',
+      issuedBy: { kind: 'agent', session: 'api-test', model: 'unknown' },
+      base: 'HEAD',
+      criteria: 'criteria.json',
+      allowedPaths: ['docs/tasks/0002/**'],
+      protectedPaths: [],
+      redAllowDirty: [],
+      hashExclude: [],
+      securityReview: false,
+      humanSignoff: false,
+      followUps: [],
+    }, null, 2) + '\n-->\n');
+    const afterAdded = await call(handler, '/workflow/api/tasks');
+    assert.equal(afterAdded.status, 200);
+    assert.equal(afterAdded.json.tasks.length, 2);
+    assert.ok(afterAdded.json.tasks.some((task) => task.id === '0002'));
+
+    git(fixture.repo, ['add', '-A']);
+    git(fixture.repo, ['commit', '-q', '-m', 'cache fingerprint: config and task']);
+    const afterCommit = await call(handler, '/workflow/api/tasks');
+    assert.equal(afterCommit.status, 200);
+    assert.notEqual(afterCommit.json.head, headBefore);
+    assert.equal(afterCommit.json.tasks.length, 2);
+  } finally {
+    fixture.cleanup();
+  }
+});
+
 test('GET /workflow/api/task/:id returns decisions, attack, coverage and record', async () => {
   const { fixture, handler } = setup();
   try {
