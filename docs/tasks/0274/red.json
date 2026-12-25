@@ -1,0 +1,130 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.27",
+  "task": "0274",
+  "createdAt": "2026-12-25T16:51:33.720Z",
+  "base": "HEAD",
+  "baseSha": "1685e3402d0e6516ac24f8e8084c9ac25e7bb475",
+  "headSha": "1685e3402d0e6516ac24f8e8084c9ac25e7bb475",
+  "contractCommit": "1685e3402d0e6516ac24f8e8084c9ac25e7bb475",
+  "criteriaSha256": "853664f0bf4d87b8eb956c77b564c8152d83a9505cf6bd1f307a328cb05e49db",
+  "criteriaJsonSha256": "1e83e1c9a6f5a059ade3680e7c6847ed895a662acefb2ecdbf654378d554a0dc",
+  "dirtyPaths": [
+    "docs/tasks/0274/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node --test plugin/test/tasks-nonblocking.test.mjs",
+      "exitCode": 1,
+      "durationMs": 20906,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "b993e8ff460743903eb0401a4932f4190ced3b995bcc2f41380a8dc88111bb31",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "✖ TASKS NONBLOCKING OK: /workflow/api/tasks не блокирует event loop, кэш и инвалидация (20610.381947ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 20820.436534\n\n✖ failing tests:\n\ntest at plugin/test/tasks-nonblocking.test.mjs:153:1\n✖ TASKS NONBLOCKING OK: /workflow/api/tasks не блокирует event loop, кэш и инвалидация (20610.381947ms)\n  AssertionError [ERR_ASSERTION]: TASKS NONBLOCKING FAIL: холодный /api/tasks 19847 мс ≥ 8000 мс\n      at TestContext.<anonymous> (file:///home/agoryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/plugin/test/tasks-nonblocking.test.mjs:165:12)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 1,
+      "durationMs": 68989,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "e9fd177e6b09b144cb3a11608974176b8ec95f9e6be5ad8c0048267168bfdbcc",
+      "stderrSha256": "a41d9afcf9a49403077da01e9059eee36cf36c7304d07013639a6ab0119624de",
+      "stdoutPreview": "plugin test: 61 файл(ов)\n",
+      "stderrPreview": "plugin test: лог: /home/agoryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/plugin/.tmp/plugin-test-1798217424780.log\n✔ ctx.tools бросает: pre-execute всё равно подписан и отклоняет (1.205002ms)\n✔ короткий вызов проходит в next() без отказа (2.730721ms)\n✔ второй слой guard возвращает причину для долгого сна (1.058989ms)\n✔ 0078: корень вложенного вызова берётся из cwd сессии по callId (2.704561ms)\n✔ 0261: корень вложенного вызова берётся из parent.token (DSH 0.3.0, parent — объект) (2.435463ms)\nℹ tests 384\nℹ suites 0\nℹ pass 383\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 68835.774765\n\n✖ failing tests:\n\ntest at test/tasks-nonblocking.test.mjs:153:1\n✖ TASKS NONBLOCKING OK: /workflow/api/tasks не блокирует event loop, кэш и инвалидация (26181.006243ms)\n  AssertionError [ERR_ASSERTION]: TASKS NONBLOCKING FAIL: холодный /api/tasks 25435 мс ≥ 8000 мс\n      at TestContext.<anonymous> (file:///home/agoryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/plugin/test/tasks-nonblocking.test.mjs:165:12)\n      at async Test.run (node:internal/test_runner/test:1439:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n\n"
+    },
+    {
+      "id": "C3",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 106,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "stdout не содержит: VERSION OK: 2.8.28"
+      ],
+      "stdoutSha256": "8a08fa507b9ba45d1f2894845b80d88d8c07c482c950dce31d91c324ca6061fd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  VERSION                       — 2.8.27\nPASS  package.json                  — 2.8.27\nPASS  README.md                     — # subagent-workflow 2.8.27 — полный пакет делегирования и приёмки\nPASS  spec/SPEC.md                  — Версия: 2.8.27. Дата: 2026-12-24.\nPASS  spec/scripts/lib/common.mjs   — subagent-workflow/2.8.27\nPASS  CHANGELOG.md                  — ## 2.8.27 — 2026-12-24 (панель 0.9.45) — human-signoff high-risk acceptorNode без DSH launch-evidence (0273)\nPASS  spec/SPEC.md (раздел)         — есть абзац «Версия 2.8.27:»\nPASS  plugin/package.json           — 0.9.45\nплагин — 0.9.45\n\nVERSION OK: 2.8.27\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 6033,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "db48763457c13a75878d8d043b42441b179b977a6cb892ad01667cf20a8adbdb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nPASS  secrets: контекстная строка диффа не сканируется\nPASS  secrets: добавленная строка диффа сканируется\nPASS  secrets: удалённая строка диффа не сканируется\nPASS  secrets: заголовок +++ не считается добавленной строкой\nPASS  secrets: i18n-ключ не считается секретом\nPASS  secrets: добавленный секрет ловится\nPASS  regress: задача из baseline с регрессом всё равно валит прогон\nPASS  regress: погашенный долг валит только при --strict и просрочке\nPASS  regress: нарушение не гасится baseline\nPASS  regress: --write-baseline берёт только законный долг\nPASS  regress: нарушения попадают в baseline только с --include-violations\nPASS  запись medium с отдельной сессией принимается\nPASS  подмена поля ломает подпись\nPASS  запись v3 принимается как legacy\nPASS  самоприёмка (сессия = issuedBy) отклоняется\nPASS  medium без аттестованной сессии отклоняется\nPASS  declared-актор не проходит для medium\nPASS  high-risk с ключом агента отклоняется\nPASS  high-risk с человеческим ключом принимается\nPASS  high-risk human без блока human отклоняется\nPASS  low с declared-актором принимается\nPASS  актор harness: env / separate-session\nPASS  актор runner: env / separate-session\nPASS  актор ci: declared / declared\nPASS  актор manual: declared / declared\nPASS  пустое окружение: none/declared, сессии и источника нет\nPASS  legacy-конфиг: primary → harness, fallback → manual\nPASS  legacy-конфиг не меняет поведения: env/separate-session и declared\nPASS  конфиг без legacy-полей не падает: дефолты подставлены\nPASS  неизвестный вид источника: ошибка конфига, а не сессия\nPASS  модель берётся из modelSources, без них — unknown\nPASS  запись с источником runner и separate-session принимается\nPASS  источник ci с уровнем separate-session отклоняется\nPASS  запись v5 с assumed-решением принимается, но releaseReady=false\nPASS  releaseReady=true при assumed-решениях отклоняется\nPASS  спрятанный assumed ловится по контракту\nPASS  красный прогон от другого контракта отклоняется\nPASS  запись со ссылкой на отсутствующий attack.json отклоняется\nPASS  metadata-коммит с правкой кода отклоняется\nPASS  acceptance внутри кандидата отклоняется\nPASS  U1: решение ссылается на измеритель — связь есть\nPASS  U2: решение ссылается на носитель — связь есть\nPASS  U3: решение вне цепи эффекта — ошибка с именем решения и цепи\nPASS  U4: наружу выходит только несвязанное решение\nPASS  U5: внутреннее решение вне цепи — не нарушение\nPASS  U6: доказательство спецификацией — не применимо\nPASS  U7: manual-критерий — человеческое доказательство, не применимо\nPASS  U8a: mechanical user-visible без эффекта — required ловит, consistency молчит\nPASS  U8b: mechanical user-visible вне цепи — consistency не применяется\nPASS  U9: решений нет — правило молчит, checked=false\nPASS  U10: решение входит во вторую цепь — pass\nPASS  U11: мусор в decisions не роняет проверку\nPASS  U12: невалидный эффект не даёт каскада consistency\nPASS  R1: согласованная запись принимается\nPASS  R2: ok=false при согласованном контракте — расхождение записи\nPASS  R4: links не совпадают с контрактом\nPASS  R5: запись без блока (до 2.4.0) не ломается\nPASS  R6: запись без блока и без флага не ломается\nPASS  R3a: policy.decisions=fail валит несогласованную запись\nPASS  R3b: policy.decisions=warn — предупреждение, запись принимается\nPASS  TOOL совпадает с VERSION\nPASS  doctor: без задач risk: high про ключ human-* молчит\nPASS  doctor: задача risk: high включает предупреждение о human-*\nPASS  W5: обращений в чужие воркспейсы без разрешения нет\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тен\n…[truncated 1102 chars]",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 4,
+  "failed": 3,
+  "failedIds": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "allGreen": false,
+  "redProven": false,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": false,
+    "errors": [
+      "redExpect: критерий C3 упал не по ожидаемой причине (VERSION MISMATCH)"
+    ],
+    "mustFail": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "mustPass": [
+      "C4"
+    ],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 10,
+        "total": 23,
+        "window": 25
+      },
+      {
+        "id": "C3",
+        "ok": false,
+        "distance": null,
+        "total": 10,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}

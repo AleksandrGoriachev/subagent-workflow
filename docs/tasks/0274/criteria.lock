@@ -1,0 +1,116 @@
+{
+  "version": 3,
+  "task": "0274",
+  "taskFileSha256": "278d4da3c783f229d7e898b7c0d3cff9ac2de4298c31fa1fcb63ea368d835fec",
+  "criteriaSha256": "853664f0bf4d87b8eb956c77b564c8152d83a9505cf6bd1f307a328cb05e49db",
+  "criteriaJsonSha256": "1e83e1c9a6f5a059ade3680e7c6847ed895a662acefb2ecdbf654378d554a0dc",
+  "attackSha256": null,
+  "contractCommit": "1685e3402d0e6516ac24f8e8084c9ac25e7bb475",
+  "protected": [
+    {
+      "path": "plugin/test/tasks-nonblocking.test.mjs",
+      "sha256": "4f8222161dfb80a1cca02abfc67e2f20647eeb380872310c21315b999010f901"
+    }
+  ],
+  "contract": {
+    "allowedPaths": [
+      "plugin/lib/**",
+      "plugin/test/api.test.mjs",
+      "plugin/test/state.test.mjs",
+      "plugin/test/engine-root.test.mjs",
+      "plugin/test/fixture.mjs",
+      "plugin/tools/**",
+      "plugin/package.json",
+      "plugin/PLUGIN-PLAN.md",
+      "plugin/README.md",
+      "VERSION",
+      "package.json",
+      "README.md",
+      "spec/SPEC.md",
+      "CHANGELOG.md",
+      "docs/tasks/0274/**"
+    ],
+    "protectedPaths": [
+      "plugin/test/tasks-nonblocking.test.mjs"
+    ],
+    "redAllowDirty": [
+      "docs/tasks/0274/**"
+    ],
+    "criteria": [
+      {
+        "id": "C1",
+        "command": "node --test plugin/test/tasks-nonblocking.test.mjs",
+        "cwd": ".",
+        "timeoutMs": 600000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "TASKS NONBLOCKING OK"
+        },
+        "covers": [
+          "plugin/lib/**",
+          "plugin/test/tasks-nonblocking.test.mjs"
+        ],
+        "tags": [
+          "behavior",
+          "fast",
+          "perf"
+        ]
+      },
+      {
+        "id": "C2",
+        "command": "node plugin/tools/test.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "plugin/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C3",
+        "command": "node tools/check-version.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "VERSION OK: 2.8.28"
+        },
+        "covers": [
+          "CHANGELOG.md",
+          "README.md",
+          "VERSION",
+          "package.json",
+          "plugin/lib/compat.js",
+          "plugin/package.json",
+          "spec/SPEC.md"
+        ],
+        "tags": [
+          "fast"
+        ]
+      },
+      {
+        "id": "C4",
+        "command": "node spec/selftest.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "SELFTEST OK"
+        },
+        "covers": [
+          "spec/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-12-25T16:50:18.488Z",
+  "tool": "subagent-workflow/2.8.27"
+}
