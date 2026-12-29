@@ -1,10 +1,10 @@
 {
   "version": 4,
   "kind": "verify",
-  "acceptanceNonce": null,
-  "runKind": "self",
+  "acceptanceNonce": "9e1c2b8bc044de3f01afb6c7e25b98ef",
+  "runKind": "accept",
   "task": "0277",
-  "createdAt": "2026-12-29T11:12:06.131Z",
+  "createdAt": "2026-12-29T11:30:10.689Z",
   "headSha": "5522d665be55f24dcdb9387d48f5eb004e61e305",
   "vcs": "git",
   "contractCommit": "5522d665be55f24dcdb9387d48f5eb004e61e305",
@@ -12,65 +12,11 @@
   "criteriaJsonSha256": "555a119a7a0bb17ef58e06453867439d7f2911656f90815cf179c41e3601584f",
   "taskFileSha256": "038c85dcc9f976341034102eb239d6d0d2d976e9d1bf71852b1b7dcc6d530e0c",
   "changedPaths": [
-    ".github/workflows/ci.yml",
-    "CHANGELOG.md",
-    "README.md",
-    "VERSION",
-    "docs/tasks/0277/criteria.lock",
-    "docs/tasks/0277/executor-run.json",
-    "docs/tasks/0277/gates.jsonl",
-    "docs/tasks/0277/gates.jsonl.tip",
-    "docs/tasks/0277/red.json",
-    "docs/tasks/0277/verify.json",
-    "package.json",
-    "spec/SPEC.md",
-    "spec/scripts/lib/closure-policy.mjs",
-    "spec/scripts/task-accept.mjs",
-    "spec/scripts/task-check-acceptance.mjs",
-    "spec/scripts/task-close.mjs",
-    "spec/scripts/task-guard.mjs",
-    "spec/selftest.mjs"
+    "docs/tasks/0277/verify.executor.json"
   ],
   "coverage": {
     "declared": 22,
-    "covered": [
-      {
-        "path": ".github/workflows/ci.yml",
-        "criterion": "C1"
-      },
-      {
-        "path": "VERSION",
-        "criterion": "C5"
-      },
-      {
-        "path": "package.json",
-        "criterion": "C5"
-      },
-      {
-        "path": "spec/scripts/lib/closure-policy.mjs",
-        "criterion": "C1"
-      },
-      {
-        "path": "spec/scripts/task-accept.mjs",
-        "criterion": "C2"
-      },
-      {
-        "path": "spec/scripts/task-check-acceptance.mjs",
-        "criterion": "C2"
-      },
-      {
-        "path": "spec/scripts/task-close.mjs",
-        "criterion": "C1"
-      },
-      {
-        "path": "spec/scripts/task-guard.mjs",
-        "criterion": "C1"
-      },
-      {
-        "path": "spec/selftest.mjs",
-        "criterion": "C1"
-      }
-    ],
+    "covered": [],
     "uncovered": [],
     "mode": "fail",
     "warnings": []
@@ -88,7 +34,7 @@
       "id": "C1",
       "command": "node spec/checks/closure-bypass.mjs",
       "exitCode": 0,
-      "durationMs": 9785,
+      "durationMs": 1913,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -102,7 +48,7 @@
       "id": "C2",
       "command": "node spec/checks/human-signoff.mjs",
       "exitCode": 0,
-      "durationMs": 21306,
+      "durationMs": 10294,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -116,7 +62,7 @@
       "id": "C3",
       "command": "node spec/selftest.mjs",
       "exitCode": 0,
-      "durationMs": 56190,
+      "durationMs": 31364,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -130,7 +76,7 @@
       "id": "C4",
       "command": "node spec/checks/closure-accounting.mjs",
       "exitCode": 0,
-      "durationMs": 3507,
+      "durationMs": 693,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -144,7 +90,7 @@
       "id": "C5",
       "command": "node tools/check-version.mjs",
       "exitCode": 0,
-      "durationMs": 135,
+      "durationMs": 223,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -158,7 +104,7 @@
       "id": "C6",
       "command": "node plugin/tools/test.mjs",
       "exitCode": 0,
-      "durationMs": 63411,
+      "durationMs": 41510,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -254,18 +200,36 @@
     "log": "red.log"
   },
   "changes": "own-uncommitted",
-  "headAtVerify": "548f81c454656e4123aac5548aac5c7f47d18e59",
+  "headAtVerify": "16c5ee40a8de4cfd3e7577ddd368fcb6397d1f49",
   "headDrift": {
     "from": "5522d665be55f24dcdb9387d48f5eb004e61e305",
-    "to": "548f81c454656e4123aac5548aac5c7f47d18e59",
+    "to": "16c5ee40a8de4cfd3e7577ddd368fcb6397d1f49",
     "foreignCommits": 1,
     "paths": [
+      ".github/workflows/ci.yml",
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
       "docs/subagent-workflow/audit/task-closures.jsonl",
       "docs/tasks/0276/closure.json",
       "docs/tasks/0276/criteria.lock",
       "docs/tasks/0276/gates.jsonl",
       "docs/tasks/0276/gates.jsonl.tip",
-      "docs/tasks/0276/red.json"
+      "docs/tasks/0276/red.json",
+      "docs/tasks/0277/criteria.lock",
+      "docs/tasks/0277/executor-run.json",
+      "docs/tasks/0277/gates.jsonl",
+      "docs/tasks/0277/gates.jsonl.tip",
+      "docs/tasks/0277/red.json",
+      "docs/tasks/0277/verify.json",
+      "package.json",
+      "spec/SPEC.md",
+      "spec/scripts/lib/closure-policy.mjs",
+      "spec/scripts/task-accept.mjs",
+      "spec/scripts/task-check-acceptance.mjs",
+      "spec/scripts/task-close.mjs",
+      "spec/scripts/task-guard.mjs",
+      "spec/selftest.mjs"
     ]
   },
   "worktreeDigest": "574c57411327fcc2c6360ab9e25dea8f049c67514d5fbd8ef8c55275cff3333f",
