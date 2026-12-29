@@ -302,19 +302,52 @@ function appendDeployLog(repo, { from, to, actor, result, provenance }) {
  *
  * «Незавершённое» — каталог `docs/tasks/<id>` с task.md/criteria.lock/red.json/
  * verify.json, у которого нет ни acceptance.json со `status: accepted`, ни
- * terminal-записи closure.json (0084: `status: closed|superseded`). Закрытие —
- * отдельный факт: у переизданных и выпущенных без приёмки заданий приёмки нет по
- * определению, и без чтения closure.json они висели «в процессе» навсегда и
- * блокировали обновление. Служебные каталоги (`_superseded`, скрытые) не
+ * terminal-записи closure.json (`status: closed|superseded|cancelled`), ни
+ * terminal-статуса в docs/tasks/REGISTRY.json (0280: `cancelled|absorbed|
+ * superseded|closed`). Закрытие — отдельный факт: у переизданных и выпущенных
+ * без приёмки заданий приёмки нет по определению, и без чтения closure.json
+ * они висели «в процессе» навсегда и блокировали обновление. REGISTRY — такой же
+ * дополнительный источник terminal, как closure; если файла нет или он битый,
+ * остаётся прежнее поведение. Служебные каталоги (`_superseded`, скрытые) не
  * считаются: это история, а не работа.
  *
  * @param {string} root корень проекта
  * @returns {string[]} ID заданий в стабильном порядке
  */
-const TERMINAL_CLOSURE_STATUSES = new Set(['closed', 'superseded']);
+const TERMINAL_CLOSURE_STATUSES = new Set(['closed', 'superseded', 'cancelled']);
+const TERMINAL_REGISTRY_STATUSES = new Set(['cancelled', 'absorbed', 'superseded', 'closed']);
 
-/** Завершено ли задание: принято или закрыто штатным task-close. */
-function isFinished(taskDir) {
+/**
+ * Terminal-задачи из docs/tasks/REGISTRY.json. Файл дополнительный: нет файла,
+ * битый JSON или неверная форма (tasks не массив) — пустой набор, то есть
+ * прежнее поведение. В корректном массиве мусорные записи игнорируются
+ * поштучно, валидная terminal-запись учитывается.
+ *
+ * @param {string} tasksRoot каталог docs/tasks
+ * @returns {Set<string>}
+ */
+function terminalRegistryIds(tasksRoot) {
+  try {
+    const data = JSON.parse(fs.readFileSync(path.join(tasksRoot, 'REGISTRY.json'), 'utf8'));
+    if (!data || typeof data !== 'object' || Array.isArray(data) || !Array.isArray(data.tasks)) {
+      return new Set();
+    }
+    const ids = new Set();
+    for (const entry of data.tasks) {
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+      const id = typeof entry.id === 'string' ? entry.id.trim() : '';
+      const status = typeof entry.status === 'string' ? entry.status.trim().toLowerCase() : '';
+      if (id !== '' && TERMINAL_REGISTRY_STATUSES.has(status)) ids.add(id);
+    }
+    return ids;
+  } catch {
+    return new Set();
+  }
+}
+
+/** Завершено ли задание: принято, закрыто штатным task-close или terminal по REGISTRY. */
+function isFinished(taskDir, registryTerminal = new Set()) {
+  if (registryTerminal.has(path.basename(taskDir))) return true;
   try {
     const record = JSON.parse(fs.readFileSync(path.join(taskDir, 'acceptance.json'), 'utf8'));
     if (record && record.status === 'accepted') return true;
@@ -333,6 +366,7 @@ export function tasksInProgress(root) {
   const repo = path.resolve(String(root || ''));
   const tasksRoot = path.join(repo, 'docs', 'tasks');
   if (!dirExists(tasksRoot)) return [];
+  const registryTerminal = terminalRegistryIds(tasksRoot);
   const ids = [];
   let entries;
   try {
@@ -347,7 +381,7 @@ export function tasksInProgress(root) {
     const started = ['task.md', 'criteria.lock', 'red.json', 'verify.json']
       .some((name) => fs.existsSync(path.join(dir, name)));
     if (!started) continue;
-    if (!isFinished(dir)) ids.push(entry.name);
+    if (!isFinished(dir, registryTerminal)) ids.push(entry.name);
   }
   return ids;
 }

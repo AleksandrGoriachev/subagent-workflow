@@ -1,0 +1,165 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.31",
+  "task": "0280",
+  "createdAt": "2026-12-29T13:53:33.899Z",
+  "base": "HEAD",
+  "baseSha": "541c7413c442b7a43d2b1a2bd0fd2748cd5098c2",
+  "headSha": "541c7413c442b7a43d2b1a2bd0fd2748cd5098c2",
+  "contractCommit": "541c7413c442b7a43d2b1a2bd0fd2748cd5098c2",
+  "criteriaSha256": "1d42a59d51376a5e6f74ad669fef535e91362dea589a70d314e3e489e8d89ade",
+  "criteriaJsonSha256": "6ea3c701411a35c56daf4f98ca455bb710bcb58314e239cd88f313858dbc1b6b",
+  "dirtyPaths": [
+    "docs/tasks/0280/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node --test plugin/test/update-guard-registry.test.mjs",
+      "exitCode": 1,
+      "durationMs": 199,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "20f00c125badf09b0115f4c3cddcf1ffa0318846261762ffe8d17c3b9576e7c6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "✖ update-guard REGISTRY: cancelled и absorbed без closure не блокируют (15.412355ms)\n✖ update-guard REGISTRY: superseded и closed считаются terminal (2.362268ms)\n✖ update-guard: closure.status=cancelled не блокирует (2.557876ms)\n✔ update-guard: активная open-задача по-прежнему блокирует (3.350692ms)\n✔ update-guard: без REGISTRY.json — прежнее поведение (4.505873ms)\n✖ update-guard REGISTRY: реальный fixture task.md/acceptance/closure (5.386801ms)\n✔ update-guard: битый или неверный REGISTRY не ломает проверку (2.868071ms)\n✖ update-guard REGISTRY: мусорные записи игнорируются поштучно (4.463461ms)\nℹ tests 8\nℹ suites 0\nℹ pass 3\nℹ fail 5\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 133.66687\n\n✖ failing tests:\n\ntest at plugin/test/update-guard-registry.test.mjs:58:1\n✖ update-guard REGISTRY: cancelled и absorbed без closure не блокируют (15.412355ms)\n  AssertionError [ERR_ASSERTION]: UPDATE-GUARD-REGISTRY FAIL: cancelled/absorbed без closure остались в списке блокировки\n  + actual - expected\n  \n  + [\n  +   '0353',\n  +   '0806'\n  + ]\n  - []\n  \n      at TestContext.<anonymous> (file:///home/agoryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/plugin/test/update-guard-registry.test.mjs:67:12)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ '0353', '0806' ],\n    expected: [],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n\ntest at plugin/test/update-guard-registry.test.mjs:73:1\n✖ update-guard REGISTRY: superseded и closed считаются terminal (2.362268ms)\n  AssertionError [ERR_ASSERTION]: UPDATE-GUARD-REGISTRY FAIL: superseded/closed не распознаны как terminal\n  + actual - expected\n  \n  + [\n  +   '0700',\n  +   '0701'\n  + ]\n  - []\n  \n      at TestContext.<anonymous> (file:///home/agoryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/plugin/test/update-guard-registry.test.mjs:82:12)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ '0700', '0701' ],\n    expected: [],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n\ntest at plugin/test/update-guard-registry.test.mjs:88:1\n✖ update-guard: closure.status=cancelled не блокирует (2.557876ms)\n  AssertionError [ERR_ASSERTION]: UPDATE-GUARD-REGISTRY FAIL: closure.status=cancelled не признан terminal\n  + actual - expected\n  \n  + [\n  +   '0513'\n  + ]\n  - []\n  \n      at TestContext.<anonymous> (file:///home/agoryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/plugin/test/update-guard-registry.test.mjs:92:12)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ '0513' ],\n    expected: [],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n\ntest at plugin/test/update-guard-registry.test.mjs:125:1\n✖ update-guard REGISTRY: реальный fixture task.md/acceptance/closure (5.386801ms)\n  AssertionError [ERR_ASSERTION]: UPDATE-GUARD-REGISTRY FAIL: реальный fixture с acceptance/closur\n…[truncated 1939 chars]",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 15665,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "52abca1c22ea327590e0d2403e432588fa019bfefa3eeddcbabae959f7262281",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nPASS  secrets: контекстная строка диффа не сканируется\nPASS  secrets: добавленная строка диффа сканируется\nPASS  secrets: удалённая строка диффа не сканируется\nPASS  secrets: заголовок +++ не считается добавленной строкой\nPASS  secrets: i18n-ключ не считается секретом\nPASS  secrets: добавленный секрет ловится\nPASS  regress: задача из baseline с регрессом всё равно валит прогон\nPASS  regress: погашенный долг валит только при --strict и просрочке\nPASS  regress: нарушение не гасится baseline\nPASS  regress: --write-baseline берёт только законный долг\nPASS  regress: нарушения попадают в baseline только с --include-violations\nPASS  запись medium с отдельной сессией принимается\nPASS  подмена поля ломает подпись\nPASS  запись v3 принимается как legacy\nPASS  самоприёмка (сессия = issuedBy) отклоняется\nPASS  medium без аттестованной сессии отклоняется\nPASS  declared-актор не проходит для medium\nPASS  high-risk с ключом агента отклоняется\nPASS  high-risk с человеческим ключом принимается\nPASS  high-risk human без блока human отклоняется\nPASS  low с declared-актором принимается\nPASS  актор harness: env / separate-session\nPASS  актор runner: env / separate-session\nPASS  актор ci: declared / declared\nPASS  актор manual: declared / declared\nPASS  пустое окружение: none/declared, сессии и источника нет\nPASS  legacy-конфиг: primary → harness, fallback → manual\nPASS  legacy-конфиг не меняет поведения: env/separate-session и declared\nPASS  конфиг без legacy-полей не падает: дефолты подставлены\nPASS  неизвестный вид источника: ошибка конфига, а не сессия\nPASS  модель берётся из modelSources, без них — unknown\nPASS  запись с источником runner и separate-session принимается\nPASS  источник ci с уровнем separate-session отклоняется\nPASS  запись v5 с assumed-решением принимается, но releaseReady=false\nPASS  releaseReady=true при assumed-решениях отклоняется\nPASS  спрятанный assumed ловится по контракту\nPASS  красный прогон от другого контракта отклоняется\nPASS  запись со ссылкой на отсутствующий attack.json отклоняется\nPASS  metadata-коммит с правкой кода отклоняется\nPASS  acceptance внутри кандидата отклоняется\nPASS  U1: решение ссылается на измеритель — связь есть\nPASS  U2: решение ссылается на носитель — связь есть\nPASS  U3: решение вне цепи эффекта — ошибка с именем решения и цепи\nPASS  U4: наружу выходит только несвязанное решение\nPASS  U5: внутреннее решение вне цепи — не нарушение\nPASS  U6: доказательство спецификацией — не применимо\nPASS  U7: manual-критерий — человеческое доказательство, не применимо\nPASS  U8a: mechanical user-visible без эффекта — required ловит, consistency молчит\nPASS  U8b: mechanical user-visible вне цепи — consistency не применяется\nPASS  U9: решений нет — правило молчит, checked=false\nPASS  U10: решение входит во вторую цепь — pass\nPASS  U11: мусор в decisions не роняет проверку\nPASS  U12: невалидный эффект не даёт каскада consistency\nPASS  R1: согласованная запись принимается\nPASS  R2: ok=false при согласованном контракте — расхождение записи\nPASS  R4: links не совпадают с контрактом\nPASS  R5: запись без блока (до 2.4.0) не ломается\nPASS  R6: запись без блока и без флага не ломается\nPASS  R3a: policy.decisions=fail валит несогласованную запись\nPASS  R3b: policy.decisions=warn — предупреждение, запись принимается\nPASS  TOOL совпадает с VERSION\nPASS  doctor: без задач risk: high про ключ human-* молчит\nPASS  doctor: задача risk: high включает предупреждение о human-*\nPASS  W5: обращений в чужие воркспейсы без разрешения нет\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тен\n…[truncated 1653 chars]",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 77,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "stdout не содержит: VERSION OK: 2.8.32"
+      ],
+      "stdoutSha256": "efd7b986e6dd0df0810854a7f0e2ef1572d262463db691be2b5e35e52d7c3086",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  VERSION                       — 2.8.31\nPASS  package.json                  — 2.8.31\nPASS  README.md                     — # subagent-workflow 2.8.31 — полный пакет делегирования и приёмки\nPASS  spec/SPEC.md                  — Версия: 2.8.31. Дата: 2026-12-29.\nPASS  spec/scripts/lib/common.mjs   — subagent-workflow/2.8.31\nPASS  CHANGELOG.md                  — ## 2.8.31 — 2026-12-29 (панель 0.9.46) — grandfathering legacy high-risk-приёмок без review (маркер поколения, 0279)\nPASS  spec/SPEC.md (раздел)         — есть абзац «Версия 2.8.31:»\nPASS  plugin/package.json           — 0.9.46\nплагин — 0.9.46\n\nVERSION OK: 2.8.31\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 1,
+      "durationMs": 53517,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0"
+      ],
+      "stdoutSha256": "b4e9f1cf063b8c0adc0a709ac358d75bc17e330d67b9f42b69de4913d1d54be4",
+      "stderrSha256": "2090684cf2340d6366a1c1bcff226cd3d2678609b3117c83bdb10a8a5ba45d15",
+      "stdoutPreview": "plugin test: 62 файл(ов)\n",
+      "stderrPreview": "plugin test: лог: /home/agoryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/plugin/.tmp/plugin-test-1798552360418.log\n    expected: [],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n\ntest at test/update-guard-registry.test.mjs:157:1\n✖ update-guard REGISTRY: мусорные записи игнорируются поштучно (11.601707ms)\n  AssertionError [ERR_ASSERTION]: UPDATE-GUARD-REGISTRY FAIL: валидная terminal-запись потерялась или мусорная сработала\n  + actual - expected\n  \n    [\n  +   '0300',\n      '0301'\n    ]\n  \n      at TestContext.<anonymous> (file:///home/agoryachev/Documents/deepseek-harness/default-workspace/subagent-workflow-v2/plugin/test/update-guard-registry.test.mjs:168:12)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: [ '0300', '0301' ],\n    expected: [ '0301' ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n\n"
+    },
+    {
+      "id": "C5",
+      "command": "node --test plugin/test/api.test.mjs",
+      "exitCode": 0,
+      "durationMs": 25121,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "bc636753610518dedf9408593fcdc8da7947341185ddf9726a144e009084ba91",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "✔ GET /workflow/api/status reports the repository and policy (80.401685ms)\n✔ GET /workflow/api/tasks returns the board with stages and skipped files (88.253249ms)\n✔ 0275: кэш доски разделён по корням (156.638737ms)\n✔ 0275: кэш доски инвалидируется составом задач, config и HEAD (157.355483ms)\n✔ GET /workflow/api/task/:id returns decisions, attack, coverage and record (3437.703702ms)\n✔ GET /workflow/api/policy matches the doctor policy line (77.187357ms)\n✔ GET /workflow/api/compat reports versions and recommendations (78.46876ms)\n✔ a registered workspace is readable even when it is not a configured root (82.072633ms)\n✔ non-GET methods answer 405 with Allow: GET (50.016525ms)\n✔ unknown routes answer 404 and a foreign root answers 400 (54.564079ms)\n✔ a non-loopback peer is rejected (46.508527ms)\n✔ a traversal-shaped task id is rejected (48.324618ms)\n✔ GET /workflow/api/checks lists the read-only checks (44.202774ms)\n✔ POST /workflow/api/run returns the log of a passing check and writes nothing (97.049131ms)\n✔ a failing check is a result, not an error (93.656602ms)\n✔ run rejects unknown checks, missing tasks and absent scripts (66.583356ms)\n✔ run is POST-only and other routes stay GET-only (58.834241ms)\n✔ POST /workflow/api/guard flips only guard.enabled and logs it (72.014756ms)\n✔ guard route is POST-only and validates its body and root (52.622109ms)\n✔ a full request sweep does not change files or git status (114.856469ms)\n✔ POST /workflow/api/deploy разворачивает движок в корень workspace (0.7.0) (3564.940453ms)\n✔ deploy без confirm ничего не пишет, POST-only и проверяет корень (24.361859ms)\n✔ POST guard/deploy требуют application/json — иначе 415 и никакой записи (120.956684ms)\n✔ POST guard/deploy отвергают чужой Origin — 403, до записи (125.752344ms)\n✔ deploy создаёт ключ проекта и не трогает глобальный ключ (5225.314669ms)\n✔ POST /workflow/api/update обновляет движок и защищает незавершённые задания (0.8.0) (2550.149277ms)\n✔ POST /workflow/api/update target engine-repo обновляет репозиторий внешнего движка (0042) (6577.884287ms)\n✔ POST /workflow/api/release-check: проверка по кнопке и кэш в /api/status (0102) (61.408176ms)\n✔ POST /workflow/api/release-check: сбой сети — 200, причина и последняя удачная пара (1562.92942ms)\n✔ GET /workflow/api/anchors отвечает 200 и не падает на loadConfig (31.47553ms)\n✔ POST /workflow/api/anchors/approve отвечает 200 и объясняет отказ без ключа (32.559077ms)\nℹ tests 31\nℹ suites 0\nℹ pass 31\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 25041.438152\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6",
+      "command": "node --test plugin/test/task-monitor.test.mjs",
+      "exitCode": 0,
+      "durationMs": 128,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "2f708dfdc7053f9c66e5292a0b5458b4f2b53722d7c8ea59b9d5371ca0298261",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "✔ монитор: стадии и флаги незавершённой задачи (7.271914ms)\n✔ монитор: принятая задача без флагов (2.014219ms)\n✔ монитор: зависшая задача и superseeded (9.439014ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 87.068956\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 6,
+  "failed": 3,
+  "failedIds": [
+    "C1",
+    "C3",
+    "C4"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "mustPass": [
+      "C2",
+      "C5",
+      "C6"
+    ],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 19,
+        "total": 128,
+        "window": 25
+      },
+      {
+        "id": "C3",
+        "ok": true,
+        "distance": 0,
+        "total": 10,
+        "window": 25
+      },
+      {
+        "id": "C4",
+        "ok": true,
+        "distance": 19,
+        "total": 28,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}

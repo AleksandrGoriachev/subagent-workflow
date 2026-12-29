@@ -1,0 +1,142 @@
+{
+  "version": 3,
+  "task": "0280",
+  "taskFileSha256": "5abf90cbd7077914f29cb725cbdba075945e4551ecb63be6361fcc0c7ee1b7a2",
+  "criteriaSha256": "1d42a59d51376a5e6f74ad669fef535e91362dea589a70d314e3e489e8d89ade",
+  "criteriaJsonSha256": "6ea3c701411a35c56daf4f98ca455bb710bcb58314e239cd88f313858dbc1b6b",
+  "attackSha256": null,
+  "contractCommit": "541c7413c442b7a43d2b1a2bd0fd2748cd5098c2",
+  "protected": [
+    {
+      "path": "plugin/test/update-guard-registry.test.mjs",
+      "sha256": "bd3411f2f9b96286f548fb7fc326f64a10a5bf5a3edfa471da28200e788851c0"
+    }
+  ],
+  "contract": {
+    "allowedPaths": [
+      "plugin/lib/deploy.js",
+      "VERSION",
+      "package.json",
+      "README.md",
+      "spec/SPEC.md",
+      "CHANGELOG.md",
+      "docs/tasks/0280/**"
+    ],
+    "protectedPaths": [
+      "plugin/test/update-guard-registry.test.mjs"
+    ],
+    "redAllowDirty": [
+      "docs/tasks/0280/**"
+    ],
+    "criteria": [
+      {
+        "id": "C1",
+        "command": "node --test plugin/test/update-guard-registry.test.mjs",
+        "cwd": ".",
+        "timeoutMs": 300000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "plugin/lib/deploy.js",
+          "plugin/test/update-guard-registry.test.mjs"
+        ],
+        "tags": [
+          "behavior",
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C2",
+        "command": "node spec/selftest.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "SELFTEST OK"
+        },
+        "covers": [
+          "spec/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C3",
+        "command": "node tools/check-version.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "VERSION OK: 2.8.32"
+        },
+        "covers": [
+          "CHANGELOG.md",
+          "README.md",
+          "VERSION",
+          "package.json",
+          "plugin/lib/compat.js",
+          "plugin/package.json",
+          "spec/SPEC.md"
+        ],
+        "tags": [
+          "fast"
+        ]
+      },
+      {
+        "id": "C4",
+        "command": "node plugin/tools/test.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "plugin/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C5",
+        "command": "node --test plugin/test/api.test.mjs",
+        "cwd": ".",
+        "timeoutMs": 300000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "plugin/lib/api/**",
+          "plugin/lib/deploy.js",
+          "plugin/test/api.test.mjs"
+        ],
+        "tags": [
+          "behavior",
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C6",
+        "command": "node --test plugin/test/task-monitor.test.mjs",
+        "cwd": ".",
+        "timeoutMs": 300000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "plugin/test/task-monitor.test.mjs"
+        ],
+        "tags": [
+          "behavior",
+          "fast"
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-12-29T13:51:53.744Z",
+  "tool": "subagent-workflow/2.8.31"
+}

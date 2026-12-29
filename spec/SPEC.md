@@ -1,6 +1,6 @@
 # Спецификация: делегирование субагентам с проверяемой приёмкой
 
-Версия: 2.8.31. Дата: 2026-12-29.
+Версия: 2.8.32. Дата: 2026-12-29.
 Статус: проект-независимая, готова к разворачиванию в новом репозитории.
 Основание: редакция 1.3 (роли, риск-уровни, контракт, свежий прогон, redExpect) плюс
 исправление главного дефекта — роль приёмщика проверяется машиной, а не декларацией.
@@ -749,6 +749,17 @@ deny целиком) и M7a/M7b (чистое чтение — allow), FD5 не�
 `--force-failure`. Прогон 0451 на корне structure (коммит `0c42419`) — 77/77, расхождений 0.
 Публикация держится до тега 1.0.93: пара выпускается вместе и проверяется по
 `coordination/RELEASE-PAIR.md`.
+
+Версия 2.8.32: update-guard считает terminal-задачи REGISTRY (0280). `tasksInProgress`/
+`isFinished` в `plugin/lib/deploy.js` кроме `acceptance.json status=accepted` и
+`closure.json status=closed|superseded` теперь принимают `closure.status=cancelled` и
+опциональный `docs/tasks/REGISTRY.json`: terminal по нему — `cancelled`, `absorbed`,
+`superseded`, `closed`; `open`/неизвестный статус не terminal, а `accepted` в REGISTRY
+не заменяет запись приёмки. Нет REGISTRY — прежнее поведение; битый или неверный
+REGISTRY игнорируется, мусорные записи в корректном массиве — поштучно. Активная задача
+и `allowInProgress` не ослабляются; 54 исторические задачи Structure не
+переразмечаются. Проверка — W7 `plugin/test/update-guard-registry.test.mjs` в штатном
+plugin-test/CI; версия 2.8.32, панель 0.9.46.
 
 Версия 2.8.31: grandfathering legacy high-risk-приёмок без review (0279). Критерий
 поколения не требует инвентаря и нового поля: новые acceptance получают в существующем

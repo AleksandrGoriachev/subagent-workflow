@@ -1,5 +1,25 @@
 # Изменения
 
+## 2.8.32 — 2026-12-29 (панель 0.9.46) — update-guard считает terminal-задачи REGISTRY и closure cancelled (0280)
+
+- **REGISTRY как дополнительный источник terminal.** `tasksInProgress`/`isFinished`
+  в `plugin/lib/deploy.js` опционально читают `docs/tasks/REGISTRY.json`
+  (`{version, tasks:[{id,subject,status,at}]}`): `cancelled`, `absorbed`,
+  `superseded`, `closed` считаются terminal, `open`/неизвестный статус — нет,
+  `accepted` в REGISTRY не заменяет `acceptance.json`. Нет файла — прежнее
+  поведение.
+- **closure cancelled.** `closure.status=cancelled` добавлен к terminal
+  `closed|superseded`.
+- **Битый REGISTRY не ломает обновление.** Нечитаемый/невалидный JSON или
+  неверная форма (`tasks` не массив) игнорируются; в корректном массиве
+  мусорные записи игнорируются поштучно. Guard только снимает ложную блокировку
+  для terminal-задач; активная задача и `allowInProgress` не ослабляются.
+- **W7.** `plugin/test/update-guard-registry.test.mjs` в штатном plugin-test/CI:
+  cancelled/absorbed без closure, superseded/closed, closure cancelled,
+  active/open, отсутствие REGISTRY, битый/мусорный REGISTRY, реальные
+  task.md/acceptance/closure. 54 задачи Structure не переразмечаются.
+- **Версии.** `VERSION`/`package.json` — 2.8.32; панель 0.9.46.
+
 ## 2.8.31 — 2026-12-29 (панель 0.9.46) — grandfathering legacy high-risk-приёмок без review (маркер поколения, 0279)
 
 - **Критерий поколения без инвентаря и нового поля.** `task-accept` пишет в
