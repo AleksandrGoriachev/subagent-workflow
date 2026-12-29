@@ -927,21 +927,22 @@ try {
 }
 
 /*
- * W7 (0282): версии панели согласованы (PLUGIN_VERSION, plugin/package.json,
- * dshPanelVersion) и TOOL выводится из PLUGIN_VERSION. Проверка обязана
- * исполняться штатным набором, иначе дрейф снова пройдёт молча.
+ * W7 (0282/0283): версии панели согласованы (PLUGIN_VERSION,
+ * plugin/package.json, dshPanelVersion), TOOL выводится из PLUGIN_VERSION;
+ * обёртка panel-version-w7 гоняет c1/c2/c3, включая негативный контроль копии
+ * с расхождением версий. Проверка обязана исполняться штатным набором.
  */
 try {
-  const panelVersionCheck = path.join(HERE, 'checks', 'panel-version.mjs');
+  const panelVersionCheck = path.join(HERE, 'checks', 'panel-version-w7.mjs');
   if (fs.existsSync(panelVersionCheck)) {
     const timeoutMs = Number(process.env.WF_SELFTEST_PANEL_VERSION_TIMEOUT_MS) || 120000;
     const result = spawnSyncPipeFree(process.execPath, [panelVersionCheck], { encoding: 'utf8', timeout: timeoutMs });
-    const hung = hungMessage(result, 'panel-version', timeoutMs);
+    const hung = hungMessage(result, 'panel-version-w7', timeoutMs);
     if (hung) throw new Error(hung);
     const out = String(result.stdout || '') + String(result.stderr || '');
-    report('W7: версии панели согласованы', result.status === 0 && /PANEL OK c1/.test(out), out);
+    report('W7: версии панели согласованы (c1/c2/c3)', result.status === 0 && /PANEL-VERSION-W7 OK/.test(out), out);
   } else {
-    report('W7: panel-version.mjs вне пакета — шаг не применим', true, 'SKIP: нет ' + panelVersionCheck);
+    report('W7: panel-version-w7.mjs вне пакета — шаг не применим', true, 'SKIP: нет ' + panelVersionCheck);
   }
 } catch (err) {
   failed += 1;

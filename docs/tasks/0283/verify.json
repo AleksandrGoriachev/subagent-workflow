@@ -1,0 +1,215 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": null,
+  "runKind": "self",
+  "task": "0283",
+  "createdAt": "2026-12-29T19:14:13.856Z",
+  "headSha": "03f86192f86b046a95e649a3b6117f80e757919a",
+  "vcs": "git",
+  "contractCommit": "03f86192f86b046a95e649a3b6117f80e757919a",
+  "criteriaSha256": "511f999f995f0efe797f420313d8bf71369908302d10a8ff45c2be0ed7b60b4b",
+  "criteriaJsonSha256": "414daa5eb416c6b756d91fab3a554b385dbe86ac954820b7b4462822576f16eb",
+  "taskFileSha256": "d0d901f049513547c01bcc88e28fa069443673b383ef551906e895e228133502",
+  "changedPaths": [
+    ".github/workflows/ci.yml",
+    "CHANGELOG.md",
+    "README.md",
+    "VERSION",
+    "docs/tasks/0283/criteria.lock",
+    "docs/tasks/0283/gates.jsonl",
+    "docs/tasks/0283/gates.jsonl.tip",
+    "docs/tasks/0283/red.json",
+    "package.json",
+    "spec/SPEC.md",
+    "spec/checks/panel-version.mjs",
+    "spec/selftest.mjs"
+  ],
+  "coverage": {
+    "declared": 13,
+    "covered": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "criterion": "C1"
+      },
+      {
+        "path": "VERSION",
+        "criterion": "C5"
+      },
+      {
+        "path": "package.json",
+        "criterion": "C5"
+      },
+      {
+        "path": "spec/checks/panel-version.mjs",
+        "criterion": "C1"
+      },
+      {
+        "path": "spec/selftest.mjs",
+        "criterion": "C3"
+      }
+    ],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/panel-version.mjs c3",
+      "exitCode": 0,
+      "durationMs": 146,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "0814d027ca490e0fb44f870b68e99b06335178c1eafc1b7435d78c4dd4ed1344",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PANEL OK c3\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node spec/checks/panel-version.mjs c1 && node spec/checks/panel-version.mjs c2",
+      "exitCode": 0,
+      "durationMs": 186,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "8c6db93b6bcad7314892dfe7be6446354330f8e18682e01c25883f7701d140b0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PANEL OK c1\nPANEL OK c2\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 91429,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "7b11262a99ee7c049620dd87b623ed7dd04db97b893a6ddd65cd4ae7f62c50ca",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nPASS  secrets: контекстная строка диффа не сканируется\nPASS  secrets: добавленная строка диффа сканируется\nPASS  secrets: удалённая строка диффа не сканируется\nPASS  secrets: заголовок +++ не считается добавленной строкой\nPASS  secrets: i18n-ключ не считается секретом\nPASS  secrets: добавленный секрет ловится\nPASS  regress: задача из baseline с регрессом всё равно валит прогон\nPASS  regress: погашенный долг валит только при --strict и просрочке\nPASS  regress: нарушение не гасится baseline\nPASS  regress: --write-baseline берёт только законный долг\nPASS  regress: нарушения попадают в baseline только с --include-violations\nPASS  запись medium с отдельной сессией принимается\nPASS  подмена поля ломает подпись\nPASS  запись v3 принимается как legacy\nPASS  самоприёмка (сессия = issuedBy) отклоняется\nPASS  medium без аттестованной сессии отклоняется\nPASS  declared-актор не проходит для medium\nPASS  high-risk с ключом агента отклоняется\nPASS  high-risk с человеческим ключом принимается\nPASS  high-risk human без блока human отклоняется\nPASS  low с declared-актором принимается\nPASS  актор harness: env / separate-session\nPASS  актор runner: env / separate-session\nPASS  актор ci: declared / declared\nPASS  актор manual: declared / declared\nPASS  пустое окружение: none/declared, сессии и источника нет\nPASS  legacy-конфиг: primary → harness, fallback → manual\nPASS  legacy-конфиг не меняет поведения: env/separate-session и declared\nPASS  конфиг без legacy-полей не падает: дефолты подставлены\nPASS  неизвестный вид источника: ошибка конфига, а не сессия\nPASS  модель берётся из modelSources, без них — unknown\nPASS  запись с источником runner и separate-session принимается\nPASS  источник ci с уровнем separate-session отклоняется\nPASS  запись v5 с assumed-решением принимается, но releaseReady=false\nPASS  releaseReady=true при assumed-решениях отклоняется\nPASS  спрятанный assumed ловится по контракту\nPASS  красный прогон от другого контракта отклоняется\nPASS  запись со ссылкой на отсутствующий attack.json отклоняется\nPASS  metadata-коммит с правкой кода отклоняется\nPASS  acceptance внутри кандидата отклоняется\nPASS  U1: решение ссылается на измеритель — связь есть\nPASS  U2: решение ссылается на носитель — связь есть\nPASS  U3: решение вне цепи эффекта — ошибка с именем решения и цепи\nPASS  U4: наружу выходит только несвязанное решение\nPASS  U5: внутреннее решение вне цепи — не нарушение\nPASS  U6: доказательство спецификацией — не применимо\nPASS  U7: manual-критерий — человеческое доказательство, не применимо\nPASS  U8a: mechanical user-visible без эффекта — required ловит, consistency молчит\nPASS  U8b: mechanical user-visible вне цепи — consistency не применяется\nPASS  U9: решений нет — правило молчит, checked=false\nPASS  U10: решение входит во вторую цепь — pass\nPASS  U11: мусор в decisions не роняет проверку\nPASS  U12: невалидный эффект не даёт каскада consistency\nPASS  R1: согласованная запись принимается\nPASS  R2: ok=false при согласованном контракте — расхождение записи\nPASS  R4: links не совпадают с контрактом\nPASS  R5: запись без блока (до 2.4.0) не ломается\nPASS  R6: запись без блока и без флага не ломается\nPASS  R3a: policy.decisions=fail валит несогласованную запись\nPASS  R3b: policy.decisions=warn — предупреждение, запись принимается\nPASS  TOOL совпадает с VERSION\nPASS  doctor: без задач risk: high про ключ human-* молчит\nPASS  doctor: задача risk: high включает предупреждение о human-*\nPASS  W5: обращений в чужие воркспейсы без разрешения нет\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тен\n…[truncated 1762 chars]",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 0,
+      "durationMs": 90433,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "71d668a9e6b71c3aac523cb17c50ab9188dbaf48eb40d688f6398d02ecf40b73",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "plugin test: 63 файл(ов)\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 185,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "88d246d5aa62c285984f5987d7786b1a3847ebff3f6f4a4d636e6fd874552040",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  VERSION                       — 2.8.34\nPASS  package.json                  — 2.8.34\nPASS  README.md                     — # subagent-workflow 2.8.34 — полный пакет делегирования и приёмки\nPASS  spec/SPEC.md                  — Версия: 2.8.34. Дата: 2026-12-29.\nPASS  spec/scripts/lib/common.mjs   — subagent-workflow/2.8.34\nPASS  CHANGELOG.md                  — ## 2.8.34 — 2026-12-29 (панель 0.9.47) — panel-version c3 снова реальный негативный контроль (0283)\nPASS  spec/SPEC.md (раздел)         — есть абзац «Версия 2.8.34:»\nPASS  plugin/package.json           — 0.9.47\nплагин — 0.9.47\n\nVERSION OK: 2.8.34\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6",
+      "command": "node spec/checks/version-drift.mjs",
+      "exitCode": 0,
+      "durationMs": 163,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "deecd0c5cc037f08501423c3238cf482ab52ad9f1d07d0a5e7a0380211ad0e33",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "версия спеки: 2.8.34, плагина: 0.9.47\nPASS accept-reaccept.mjs: без литералов версий\nPASS accept-rework.mjs: без литералов версий\nPASS accept-split-0185.mjs: без литералов версий\nPASS accept-worktree.mjs: без литералов версий\nPASS acceptance-grandfathering.mjs: без литералов версий\nPASS acceptance-p0.mjs: без литералов версий\nPASS acceptance-record.mjs: без литералов версий\nPASS acceptance-schema-fields.mjs: без литералов версий\nPASS acceptance-schema.mjs: без литералов версий\nPASS acceptor-root-fallback.mjs: без литералов версий\nPASS acceptor-rotation.mjs: без литералов версий\nPASS actor-sources.mjs: без литералов версий\nPASS anchor-freshness.mjs: без литералов версий\nPASS api-split.mjs: без литералов версий\nPASS attempts-report.mjs: без литералов версий\nPASS batch-accept.mjs: без литералов версий\nPASS candidate-ignored-delete.mjs: без литералов версий\nPASS check-tests-parallel.mjs: без литералов версий\nPASS ci-behavior.mjs: без литералов версий\nPASS ci-config.mjs: без литералов версий\nPASS ci-guard-step.mjs: без литералов версий\nPASS closure-accounting.mjs: без литералов версий\nPASS closure-bypass.mjs: без литералов версий\nPASS closure-history-bypass.mjs: без литералов версий\nPASS code-size.mjs: без литералов версий\nPASS commit-delete-tag.mjs: без литералов версий\nPASS commit-hook.mjs: без литералов версий\nPASS commit-msg.mjs: без литералов версий\nPASS commit-wrapper.mjs: без литералов версий\nPASS common-split.mjs: без литералов версий\nPASS console-encoding.mjs: без литералов версий\nPASS contract-discipline.mjs: без литералов версий\nPASS contract-preflight.mjs: без литералов версий\nPASS contract-selfcheck.mjs: без литералов версий\nPASS contracts-audit.mjs: без литералов версий\nPASS corpus-scope.mjs: без литералов версий\nPASS covers-severity.mjs: без литералов версий\nPASS criteria-overlap.mjs: без литералов версий\nPASS deleted-paths.mjs: без литералов версий\nPASS deploy-ignore.mjs: без литералов версий\nPASS deploy-safety.mjs: без литералов версий\nPASS deployed-copy.mjs: без литералов версий\nPASS docs-job.mjs: без литералов версий\nPASS docs-wait.mjs: без литералов версий\nPASS doctor-keys.mjs: без литералов версий\nPASS doctor-legacy-key.mjs: без литералов версий\nPASS doctor-package.mjs: без литералов версий\nPASS engine-link.mjs: без литералов версий\nPASS engine-root.mjs: без литералов версий\nPASS executor-run.mjs: без литералов версий\nPASS executor-spawn.mjs: без литералов версий\nPASS external-engine.mjs: без литералов версий\nPASS facts-ruleset.mjs: без литералов версий\nPASS foreign-workspace.mjs: без литералов версий\nPASS gate-availability.mjs: без литералов версий\nPASS gate-diagnostics.mjs: без литералов версий\nPASS gate-evidence.mjs: без литералов версий\nPASS gate-output.mjs: без литералов версий\nPASS gate-rules.mjs: без литералов версий\nPASS gate-runner.mjs: без литералов версий\nPASS gates-journal.mjs: без литералов версий\nPASS guard-acceptance.mjs: без литералов версий\nPASS guard-causes.mjs: без литералов версий\nPASS hooks-mode.mjs: без литералов версий\nPASS human-signoff.mjs: без литералов версий\nPASS hung-child.mjs: без литералов версий\nPASS ignored-evidence-fallback.mjs: без литералов версий\nPASS install-wait-0192.mjs: без литералов версий\nPASS job-log-paths.mjs: без литералов версий\nPASS job-runner.mjs: без литералов версий\nPASS journal-integrity.mjs: без литералов версий\nPASS judge-discipline.mjs: без литералов версий\nPASS launch-evidence.mjs: без литералов версий\nPASS light-task.mjs: без литералов версий\nPASS lint-hints.mjs: без литералов версий\nPASS lint-probe-mustpass.mjs: без литералов версий\nPASS local-task.mjs: без литералов версий\nPASS loop-detector.mjs: без литералов версий\nPASS model-source.mjs: без литералов версий\nPASS monitor-attempts.mjs: без литералов версий\nPASS monitor-flags.mjs: без литералов версий\nPASS name-policy.mjs: без литералов версий\nPASS narrow-external.mjs: без литералов версий\nPASS narrow-suite.mjs: без литералов версий\nPASS no-truncation.mjs: без литералов версий\nPASS node-attribution.mjs:\n…[truncated 2442 chars]",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 6,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "03f86192f86b046a95e649a3b6117f80e757919a",
+    "contractCommit": "03f86192f86b046a95e649a3b6117f80e757919a",
+    "criteriaJsonSha256": "414daa5eb416c6b756d91fab3a554b385dbe86ac954820b7b4462822576f16eb",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C5"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C5"
+      ],
+      "mustPass": [
+        "C2",
+        "C3",
+        "C4",
+        "C6"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C5",
+          "ok": true,
+          "distance": 0,
+          "total": 10,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "03f86192f86b046a95e649a3b6117f80e757919a",
+  "headDrift": null,
+  "worktreeDigest": "acb9eb06de671bd8aa10d388deb942dc21a3ea8f6dd2bd4fd24e17e1e489f29f",
+  "log": "verify.log"
+}

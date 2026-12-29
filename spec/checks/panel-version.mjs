@@ -42,14 +42,6 @@ export const PANEL_VERSION = (() => {
   const match = compat === null ? null : compat.match(PLUGIN_VERSION_RE);
   return match ? match[1] : null;
 })();
-/* Файлы, которых достаточно, чтобы прогнать проверку c1 на копии. */
-const PANEL_FILES = [
-  'plugin/lib/compat.js',
-  'plugin/lib/state.js',
-  'plugin/package.json',
-  'package.json',
-];
-
 function readText(root, rel) {
   try {
     return fs.readFileSync(path.join(root, rel), 'utf8');
@@ -178,8 +170,13 @@ export function checkPanelLabels(root) {
 /* Копия панельных файлов для c3: проверка идёт на копии, не на репозитории. */
 function copyPanelFiles(prefix) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
-  fs.mkdirSync(path.join(dir, 'plugin', 'lib'), { recursive: true });
-  for (const rel of PANEL_FILES) {
+  /*
+   * state.js — баррель и импортирует ./state/*.js; копируем всё дерево lib,
+   * чтобы c3 не зависел от перечня модулей и не падал на новом внутреннем
+   * импорте. package.json нужны checkPanelVersions для сверки версий.
+   */
+  fs.cpSync(path.join(ROOT, 'plugin', 'lib'), path.join(dir, 'plugin', 'lib'), { recursive: true });
+  for (const rel of ['plugin/package.json', 'package.json']) {
     fs.copyFileSync(path.join(ROOT, rel), path.join(dir, rel));
   }
   return dir;

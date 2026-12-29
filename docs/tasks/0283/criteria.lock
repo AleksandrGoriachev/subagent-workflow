@@ -1,0 +1,144 @@
+{
+  "version": 3,
+  "task": "0283",
+  "taskFileSha256": "d0d901f049513547c01bcc88e28fa069443673b383ef551906e895e228133502",
+  "criteriaSha256": "511f999f995f0efe797f420313d8bf71369908302d10a8ff45c2be0ed7b60b4b",
+  "criteriaJsonSha256": "414daa5eb416c6b756d91fab3a554b385dbe86ac954820b7b4462822576f16eb",
+  "attackSha256": null,
+  "contractCommit": "03f86192f86b046a95e649a3b6117f80e757919a",
+  "protected": [
+    {
+      "path": "spec/checks/panel-version-w7.mjs",
+      "sha256": "10fa9c27bb688ab4f2fa76d93b371c8e6ee02534bf707de0426aee8d55e8fbdd"
+    }
+  ],
+  "contract": {
+    "allowedPaths": [
+      "spec/checks/panel-version.mjs",
+      "spec/selftest.mjs",
+      ".github/workflows/ci.yml",
+      "VERSION",
+      "package.json",
+      "README.md",
+      "spec/SPEC.md",
+      "CHANGELOG.md",
+      "docs/tasks/0283/**"
+    ],
+    "protectedPaths": [
+      "spec/checks/panel-version-w7.mjs"
+    ],
+    "redAllowDirty": [
+      "docs/tasks/0283/**"
+    ],
+    "criteria": [
+      {
+        "id": "C1",
+        "command": "node spec/checks/panel-version.mjs c3",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "PANEL OK c3"
+        },
+        "covers": [
+          ".github/workflows/ci.yml",
+          "spec/checks/panel-version.mjs"
+        ],
+        "tags": [
+          "behavior",
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C2",
+        "command": "node spec/checks/panel-version.mjs c1 && node spec/checks/panel-version.mjs c2",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "PANEL OK c2"
+        },
+        "covers": [
+          "spec/checks/panel-version.mjs"
+        ],
+        "tags": [
+          "behavior",
+          "fast"
+        ]
+      },
+      {
+        "id": "C3",
+        "command": "node spec/selftest.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "SELFTEST OK"
+        },
+        "covers": [
+          "spec/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C4",
+        "command": "node plugin/tools/test.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "plugin/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C5",
+        "command": "node tools/check-version.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "VERSION OK: 2.8.34"
+        },
+        "covers": [
+          "CHANGELOG.md",
+          "README.md",
+          "VERSION",
+          "package.json",
+          "plugin/lib/compat.js",
+          "plugin/package.json",
+          "spec/SPEC.md"
+        ],
+        "tags": [
+          "fast"
+        ]
+      },
+      {
+        "id": "C6",
+        "command": "node spec/checks/version-drift.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "VERSION DRIFT OK"
+        },
+        "covers": [
+          "spec/checks/panel-version.mjs"
+        ],
+        "tags": [
+          "fast",
+          "negative"
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-12-29T19:08:34.410Z",
+  "tool": "subagent-workflow/2.8.33"
+}
