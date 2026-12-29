@@ -1,10 +1,10 @@
 {
   "version": 4,
   "kind": "verify",
-  "acceptanceNonce": null,
-  "runKind": "self",
+  "acceptanceNonce": "04ca71c298a27a965ab6a715bda33eea",
+  "runKind": "accept",
   "task": "0283",
-  "createdAt": "2026-12-29T19:14:13.856Z",
+  "createdAt": "2026-12-29T19:31:56.001Z",
   "headSha": "03f86192f86b046a95e649a3b6117f80e757919a",
   "vcs": "git",
   "contractCommit": "03f86192f86b046a95e649a3b6117f80e757919a",
@@ -12,43 +12,15 @@
   "criteriaJsonSha256": "414daa5eb416c6b756d91fab3a554b385dbe86ac954820b7b4462822576f16eb",
   "taskFileSha256": "d0d901f049513547c01bcc88e28fa069443673b383ef551906e895e228133502",
   "changedPaths": [
-    ".github/workflows/ci.yml",
-    "CHANGELOG.md",
-    "README.md",
-    "VERSION",
-    "docs/tasks/0283/criteria.lock",
+    "docs/tasks/0283/executor-run.json",
     "docs/tasks/0283/gates.jsonl",
     "docs/tasks/0283/gates.jsonl.tip",
-    "docs/tasks/0283/red.json",
-    "package.json",
-    "spec/SPEC.md",
-    "spec/checks/panel-version.mjs",
-    "spec/selftest.mjs"
+    "docs/tasks/0283/verify.executor.json",
+    "docs/tasks/0283/verify.json"
   ],
   "coverage": {
     "declared": 13,
-    "covered": [
-      {
-        "path": ".github/workflows/ci.yml",
-        "criterion": "C1"
-      },
-      {
-        "path": "VERSION",
-        "criterion": "C5"
-      },
-      {
-        "path": "package.json",
-        "criterion": "C5"
-      },
-      {
-        "path": "spec/checks/panel-version.mjs",
-        "criterion": "C1"
-      },
-      {
-        "path": "spec/selftest.mjs",
-        "criterion": "C3"
-      }
-    ],
+    "covered": [],
     "uncovered": [],
     "mode": "fail",
     "warnings": []
@@ -66,7 +38,7 @@
       "id": "C1",
       "command": "node spec/checks/panel-version.mjs c3",
       "exitCode": 0,
-      "durationMs": 146,
+      "durationMs": 129,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -80,7 +52,7 @@
       "id": "C2",
       "command": "node spec/checks/panel-version.mjs c1 && node spec/checks/panel-version.mjs c2",
       "exitCode": 0,
-      "durationMs": 186,
+      "durationMs": 174,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -94,7 +66,7 @@
       "id": "C3",
       "command": "node spec/selftest.mjs",
       "exitCode": 0,
-      "durationMs": 91429,
+      "durationMs": 99755,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -108,7 +80,7 @@
       "id": "C4",
       "command": "node plugin/tools/test.mjs",
       "exitCode": 0,
-      "durationMs": 90433,
+      "durationMs": 97615,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -122,7 +94,7 @@
       "id": "C5",
       "command": "node tools/check-version.mjs",
       "exitCode": 0,
-      "durationMs": 185,
+      "durationMs": 120,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -136,7 +108,7 @@
       "id": "C6",
       "command": "node spec/checks/version-drift.mjs",
       "exitCode": 0,
-      "durationMs": 163,
+      "durationMs": 107,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -208,8 +180,28 @@
     "log": "red.log"
   },
   "changes": "own-uncommitted",
-  "headAtVerify": "03f86192f86b046a95e649a3b6117f80e757919a",
-  "headDrift": null,
+  "headAtVerify": "97f552d20241d9ee9651d79542b08fead0125379",
+  "headDrift": {
+    "from": "03f86192f86b046a95e649a3b6117f80e757919a",
+    "to": "97f552d20241d9ee9651d79542b08fead0125379",
+    "foreignCommits": 0,
+    "paths": [
+      ".github/workflows/ci.yml",
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "docs/tasks/0283/criteria.lock",
+      "docs/tasks/0283/executor-run.json",
+      "docs/tasks/0283/gates.jsonl",
+      "docs/tasks/0283/gates.jsonl.tip",
+      "docs/tasks/0283/red.json",
+      "docs/tasks/0283/verify.json",
+      "package.json",
+      "spec/SPEC.md",
+      "spec/checks/panel-version.mjs",
+      "spec/selftest.mjs"
+    ]
+  },
   "worktreeDigest": "acb9eb06de671bd8aa10d388deb942dc21a3ea8f6dd2bd4fd24e17e1e489f29f",
   "log": "verify.log"
 }
