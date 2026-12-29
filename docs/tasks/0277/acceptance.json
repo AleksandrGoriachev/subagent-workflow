@@ -1,0 +1,258 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0277",
+  "title": "2.8.29: закрытие high-risk/успешной работы без приёмки запрещено (WF-P0-01)",
+  "risk": "medium",
+  "taskFileSha256": "038c85dcc9f976341034102eb239d6d0d2d976e9d1bf71852b1b7dcc6d530e0c",
+  "criteriaSha256": "8269d597b6f3f21ec7941873fa73f0551ba9f678c34470564f12de2161c74d0b",
+  "criteriaJsonSha256": "555a119a7a0bb17ef58e06453867439d7f2911656f90815cf179c41e3601584f",
+  "contractCommit": "5522d665be55f24dcdb9387d48f5eb004e61e305",
+  "baseCommit": "5522d665be55f24dcdb9387d48f5eb004e61e305",
+  "candidateCommit": "9240216307f163ee81d41381a716ec360513fbf6",
+  "tree": "50bce768892432d0489a8e4b940a99e756c0cd73",
+  "worktreeDigest": "574c57411327fcc2c6360ab9e25dea8f049c67514d5fbd8ef8c55275cff3333f",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-0e7c632c-2793-4505-aa38-5f8892d938e0",
+    "model": "unknown"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "d1113452-e51d-4c24-9958-2193d8293934",
+    "model": "glm-5.3-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "9e1c2b8bc044de3f01afb6c7e25b98ef",
+    "runKind": "accept",
+    "startedAt": "2026-12-29T11:29:26.488Z",
+    "finishedAt": "2026-12-29T11:30:10.714Z",
+    "durationMs": 44226,
+    "host": "PC3348",
+    "node": "v24.24.0",
+    "verifySha256": "f577c9c40589fc9f958b0d37ae66ecc133c01f91e3b72d9069c8768ce0770664",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "5522d665be55f24dcdb9387d48f5eb004e61e305",
+    "contractCommit": "5522d665be55f24dcdb9387d48f5eb004e61e305",
+    "criteriaJsonSha256": "555a119a7a0bb17ef58e06453867439d7f2911656f90815cf179c41e3601584f",
+    "failed": 5,
+    "failedIds": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "mustPass": [
+        "C6"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 13,
+          "window": 25
+        },
+        {
+          "id": "C2",
+          "ok": true,
+          "distance": 0,
+          "total": 34,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 100,
+          "window": 25
+        },
+        {
+          "id": "C4",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        },
+        {
+          "id": "C5",
+          "ok": true,
+          "distance": 0,
+          "total": 10,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/closure-bypass.mjs",
+      "exitCode": 0,
+      "durationMs": 1913,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/checks/human-signoff.mjs",
+      "exitCode": 0,
+      "durationMs": 10294,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 31364,
+      "passed": true
+    },
+    {
+      "id": "C4",
+      "command": "node spec/checks/closure-accounting.mjs",
+      "exitCode": 0,
+      "durationMs": 693,
+      "passed": true
+    },
+    {
+      "id": "C5",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 223,
+      "passed": true
+    },
+    {
+      "id": "C6",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 0,
+      "durationMs": 41510,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "655b0331-9bcb-4724-9cf6-245a8ac99457",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:executor",
+    "at": "2026-12-29T11:12:06.141Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-29T11:30:11.074Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "5522d665be55f24dcdb9387d48f5eb004e61e305",
+    "taskFileSha256": "038c85dcc9f976341034102eb239d6d0d2d976e9d1bf71852b1b7dcc6d530e0c",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "5522d665be55f24dcdb9387d48f5eb004e61e305",
+    "to": "16c5ee40a8de4cfd3e7577ddd368fcb6397d1f49",
+    "foreignCommits": 1,
+    "paths": [
+      ".github/workflows/ci.yml",
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "docs/subagent-workflow/audit/task-closures.jsonl",
+      "docs/tasks/0276/closure.json",
+      "docs/tasks/0276/criteria.lock",
+      "docs/tasks/0276/gates.jsonl",
+      "docs/tasks/0276/gates.jsonl.tip",
+      "docs/tasks/0276/red.json",
+      "docs/tasks/0277/criteria.lock",
+      "docs/tasks/0277/executor-run.json",
+      "docs/tasks/0277/gates.jsonl",
+      "docs/tasks/0277/gates.jsonl.tip",
+      "docs/tasks/0277/red.json",
+      "docs/tasks/0277/verify.json",
+      "package.json",
+      "spec/SPEC.md",
+      "spec/scripts/lib/closure-policy.mjs",
+      "spec/scripts/task-accept.mjs",
+      "spec/scripts/task-check-acceptance.mjs",
+      "spec/scripts/task-close.mjs",
+      "spec/scripts/task-guard.mjs",
+      "spec/selftest.mjs"
+    ]
+  },
+  "decisions": {
+    "count": 4,
+    "digest": "6b76ca7201d64873c4b573a5c221c6fd7d5e9b82f23d41ba2bed1a8882aa8b40",
+    "assumed": [],
+    "confirmed": 4
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "",
+  "worktree": {
+    "headBefore": "16c5ee40a8de4cfd3e7577ddd368fcb6397d1f49",
+    "head": "16c5ee40a8de4cfd3e7577ddd368fcb6397d1f49",
+    "trackedChanges": 3,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "IVowSKa25XI37vQYGpP0mdocZ1hwVAl8ci4xymmJzSDrWmbvJsR9mmfgFtpHEkwsU5OjWUDjQvgpp9EEZHENBA=="
+}
