@@ -1,0 +1,115 @@
+{
+  "task": "0278",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": ["C1", "C3"],
+    "mustPass": ["C2", "C4", "C5", "C6"],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "CLOSURE-HISTORY-BYPASS FAIL",
+      "C3": "VERSION OK: 2.8.29"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "W7: удаление признаков успеха не открывает закрытие без приёмки",
+      "command": "node spec/checks/closure-history-bypass.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-guard.mjs",
+        "spec/scripts/task-close.mjs",
+        "spec/scripts/lib/closure-policy.mjs",
+        "spec/checks/closure-history-bypass.mjs",
+        "spec/selftest.mjs",
+        ".github/workflows/ci.yml"
+      ],
+      "timeoutMs": 600000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "CLOSURE-HISTORY-BYPASS OK"
+      },
+      "tags": ["fast", "behavior", "negative"]
+    },
+    {
+      "id": "C2",
+      "title": "selftest движка зелёный (включая новую W7)",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": ["spec/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C3",
+      "title": "Версия 2.8.30 согласована; панель 0.9.46",
+      "command": "node tools/check-version.mjs",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json",
+        "README.md",
+        "spec/SPEC.md",
+        "CHANGELOG.md",
+        "plugin/package.json",
+        "plugin/lib/compat.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "VERSION OK: 2.8.30"
+      },
+      "tags": ["fast"]
+    },
+    {
+      "id": "C4",
+      "title": "Полный набор плагина зелёный (панель не менялась)",
+      "command": "node plugin/tools/test.mjs",
+      "cwd": ".",
+      "covers": ["plugin/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C5",
+      "title": "Закрытие брошенных заданий и аудит не сломаны",
+      "command": "node spec/checks/closure-accounting.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-close.mjs",
+        "spec/scripts/task-guard.mjs",
+        "spec/scripts/lib/closure-policy.mjs",
+        "spec/checks/closure-accounting.mjs"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "closure-accounting: OK"
+      },
+      "tags": ["fast", "negative"]
+    },
+    {
+      "id": "C6",
+      "title": "Приёмочные кейсы guard (включая disabled/bypass) зелёные",
+      "command": "node spec/checks/guard-acceptance.mjs --all",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-guard.mjs",
+        "spec/scripts/lib/closure-policy.mjs"
+      ],
+      "timeoutMs": 600000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": ["slow", "negative"]
+    }
+  ]
+}
