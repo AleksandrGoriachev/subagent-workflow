@@ -1,0 +1,108 @@
+{
+  "task": "0280",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": ["C1", "C3", "C4"],
+    "mustPass": ["C2", "C5", "C6"],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "UPDATE-GUARD-REGISTRY FAIL",
+      "C3": "VERSION OK: 2.8.31",
+      "C4": "UPDATE-GUARD-REGISTRY FAIL"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "W7 update-guard: REGISTRY terminal + closure cancelled; активная задача блокирует",
+      "command": "node --test plugin/test/update-guard-registry.test.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/lib/deploy.js",
+        "plugin/test/update-guard-registry.test.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": ["fast", "behavior", "negative"]
+    },
+    {
+      "id": "C2",
+      "title": "selftest движка зелёный",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": ["spec/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C3",
+      "title": "Версия 2.8.32 согласована; панель 0.9.46",
+      "command": "node tools/check-version.mjs",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json",
+        "README.md",
+        "spec/SPEC.md",
+        "CHANGELOG.md",
+        "plugin/package.json",
+        "plugin/lib/compat.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "VERSION OK: 2.8.32"
+      },
+      "tags": ["fast"]
+    },
+    {
+      "id": "C4",
+      "title": "Полный набор плагина зелёный (включая W7)",
+      "command": "node plugin/tools/test.mjs",
+      "cwd": ".",
+      "covers": ["plugin/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C5",
+      "title": "Маршрут /api/update и guard не сломаны",
+      "command": "node --test plugin/test/api.test.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/lib/deploy.js",
+        "plugin/lib/api/**",
+        "plugin/test/api.test.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": ["fast", "behavior", "negative"]
+    },
+    {
+      "id": "C6",
+      "title": "Terminal/closure в мониторе задач не сломаны",
+      "command": "node --test plugin/test/task-monitor.test.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/test/task-monitor.test.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": ["fast", "behavior"]
+    }
+  ]
+}
