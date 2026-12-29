@@ -6,10 +6,12 @@
  *  - c1: task-close пишет closure.json с обязательными полями и строку аудита;
  *  - c2: принятое задание закрыть нельзя;
  *  - c3: закрытое задание закрыть повторно нельзя (закрытие окончательное);
- *  - c4: --delete-contract удаляет контракт, оставляя closure.json, и пишет удалённое в аудит;
+ *  - c4: --delete-contract запрещён: контракт и артефакты остаются, closure.json не пишется;
  *  - c5: закрытое задание не активно для task-guard (не расширяет allowedPaths);
  *  - c6: task-accept и task-verify отказывают закрытому заданию;
- *  - c7: --full удаляет и attack.json (артефакт задания), оставляя closure.json.
+ *  - c7: --full тоже запрещён: attack.json, criteria.lock и доказательства остаются.
+ * 2.8.29 (0276): удаление контракта/артефактов убрано — доказательства нужны аудиту;
+ * признаки успешной работы и high-risk проверяет W7 closure-bypass.mjs.
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -95,17 +97,17 @@ try {
   try { closeTask({ repo, taskDir: dir3, status: 'closed', reason: 'повтор', by: 'tester' }); } catch { refused = true; }
   truthy(refused, 'c3: повторное закрытие должно быть отвергнуто');
 
-  /* c4: --delete-contract удаляет контракт, closure.json остаётся */
+  /* c4: --delete-contract запрещён, контракт остаётся на месте */
   const dir4 = makeTask('0004');
-  const r4 = closeTask({
-    repo, taskDir: dir4, status: 'closed', reason: 'брошено', by: 'tester', deleteContract: true,
-  });
-  truthy(!fs.existsSync(path.join(dir4, 'task.md')), 'c4: task.md удалён');
-  truthy(!fs.existsSync(path.join(dir4, 'criteria.json')), 'c4: criteria.json удалён');
-  truthy(fs.existsSync(path.join(dir4, 'closure.json')), 'c4: closure.json остался');
-  equal(r4.deleted.sort().join(','), 'criteria.json,task.md', 'c4: список удалённого');
-  const last = JSON.parse(fs.readFileSync(auditFile(repo), 'utf8').trim().split(/\r?\n/).pop());
-  equal(last.deleted.sort().join(','), 'criteria.json,task.md', 'c4: аудит фиксирует удаление');
+  let deleteRefused = false;
+  try {
+    closeTask({ repo, taskDir: dir4, status: 'closed', reason: 'брошено', by: 'tester', deleteContract: true });
+  } catch { deleteRefused = true; }
+  truthy(deleteRefused, 'c4: --delete-contract должен быть отвергнут');
+  truthy(fs.existsSync(path.join(dir4, 'task.md')), 'c4: task.md остался');
+  truthy(fs.existsSync(path.join(dir4, 'criteria.json')), 'c4: criteria.json остался');
+  truthy(fs.existsSync(path.join(dir4, 'criteria.lock')), 'c4: criteria.lock остался');
+  truthy(!fs.existsSync(path.join(dir4, 'closure.json')), 'c4: closure.json не написан при отказе');
 
   /* c5: закрытое задание не активно для guard */
   const coverage = coverageFromWorktree(repo, { tasksDir: 'docs/tasks' });
@@ -114,13 +116,21 @@ try {
   equal(closedTask.active, false, 'c5: закрытое задание не активно');
   equal(closedTask.open, false, 'c5: закрытое задание не открыто');
 
-  /* c7: --full удаляет артефакты задания, включая attack.json */
+  /* c7: --full запрещён: артефакты задания остаются, включая attack.json */
   const dir5 = makeTask('0005');
   fs.writeFileSync(path.join(dir5, 'attack.json'), '{}\n');
-  closeTask({ repo, taskDir: dir5, status: 'closed', reason: 'брошено', by: 'tester', deleteContract: true, full: true });
-  truthy(!fs.existsSync(path.join(dir5, 'attack.json')), 'c7: attack.json удалён при --full');
-  truthy(!fs.existsSync(path.join(dir5, 'criteria.lock')), 'c7: criteria.lock удалён при --full');
-  truthy(fs.existsSync(path.join(dir5, 'closure.json')), 'c7: closure.json остался');
+  fs.writeFileSync(path.join(dir5, 'verify.json'), JSON.stringify({ version: 4, kind: 'verify', allPassed: false, failed: 1, executed: 1 }) + '\n');
+  fs.writeFileSync(path.join(dir5, 'verify.log'), 'сырой лог\n');
+  let fullRefused = false;
+  try {
+    closeTask({ repo, taskDir: dir5, status: 'closed', reason: 'брошено', by: 'tester', deleteContract: true, full: true });
+  } catch { fullRefused = true; }
+  truthy(fullRefused, 'c7: --full должен быть отвергнут');
+  truthy(fs.existsSync(path.join(dir5, 'attack.json')), 'c7: attack.json остался');
+  truthy(fs.existsSync(path.join(dir5, 'criteria.lock')), 'c7: criteria.lock остался');
+  truthy(fs.existsSync(path.join(dir5, 'verify.json')), 'c7: verify.json остался');
+  truthy(fs.existsSync(path.join(dir5, 'verify.log')), 'c7: verify.log остался');
+  truthy(!fs.existsSync(path.join(dir5, 'closure.json')), 'c7: closure.json не написан при отказе');
 
   /* c6: приёмка и верификация закрытого отказывают */
   for (const script of ['task-accept.mjs', 'task-verify.mjs']) {
@@ -128,8 +138,12 @@ try {
     equal(run.status, 1, 'c6: ' + script + ' должен отказать');
     truthy(String(run.stderr || '').includes('закрыто без приёмки'), 'c6: ' + script + ' называет причину');
   }
+} catch (error) {
+  console.log('CLOSURE-ACCOUNTING FAIL: ' + (error && error.message ? error.message : String(error)));
+  process.exitCode = 1;
 } finally {
   fs.rmSync(repo, { recursive: true, force: true });
 }
 
+if (process.exitCode) process.exit(process.exitCode);
 console.log('closure-accounting: OK c1–c7');

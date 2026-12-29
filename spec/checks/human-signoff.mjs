@@ -111,6 +111,7 @@ try {
     owner: 'фикстура',
     executor: 'subagent:executor',
     acceptor: 'subagent:judge',
+    reviewer: 'reviewer-1',
     acceptorNode: 'judge',
     issuedBy: { kind: 'agent', session: 'issuer-session', model: 'fixture' },
     base: 'HEAD',
@@ -236,6 +237,29 @@ try {
   const baseAccept = ['--task', 'docs/tasks/0001', '--acceptor', 'judge'];
   const agentKeyFile = path.join(keysDir, 'agent-test.key.pem');
 
+  /*
+   * 0276: high-risk принимается только с независимым ревью. Ревьюер объявлен
+   * в TASK-META, review.json привязан к контракту, квитанция связывает байты
+   * review.json с ревьюером. Для негатива без --review файлы уже на месте:
+   * отказ должен следовать из обязательности ревью, а не из отсутствия файла.
+   */
+  const lock = JSON.parse(fs.readFileSync(path.join(taskDir, 'criteria.lock'), 'utf8'));
+  const reviewPath = path.join(taskDir, 'review.json');
+  fs.writeFileSync(reviewPath, JSON.stringify({
+    decision: 'accepted',
+    remarks: [],
+    contractCommit,
+    taskFileSha256: lock.taskFileSha256,
+  }, null, 2) + '\n');
+  const reviewBytes = fs.readFileSync(reviewPath);
+  fs.writeFileSync(path.join(taskDir, 'review.receipt.json'), JSON.stringify({
+    artifactSha256: crypto.createHash('sha256').update(reviewBytes).digest('hex'),
+    reviewer: 'reviewer-1',
+    decision: 'accept',
+    at: new Date().toISOString(),
+    review: 'review.json',
+  }, null, 2) + '\n');
+
   // Негатив 1: agent-ключ не обходит human-гейт. Даём ему валидную launch-запись,
   // чтобы он дошёл до проверки независимости/риска, а не упал из-за её отсутствия.
   const runHash = crypto.createHash('sha256').update(path.resolve(repo)).digest('hex').slice(0, 12);
@@ -246,7 +270,7 @@ try {
     node: 'judge', childId: 'judge-session', provider: 'fixture', model: 'fixture', depth: 1, state: 'started',
   }) + '\n');
   r = nodeAt('task-accept.mjs', [
-    ...baseAccept, '--key', agentKeyFile, '--key-id', 'agent-test', '--human', 'Агент',
+    ...baseAccept, '--review', reviewPath, '--key', agentKeyFile, '--key-id', 'agent-test', '--human', 'Агент',
   ], { env: { ...env, DSH_SESSION_ID: 'judge-session' } });
   if (r.code === 0) fail('agent-ключ отклонён', 'task-accept exit 0');
   else if (fs.existsSync(acceptancePath)) fail('agent-ключ отклонён', 'acceptance.json создан');
@@ -254,15 +278,25 @@ try {
 
   // Негатив 2: human-ключ без --human.
   r = nodeAt('task-accept.mjs', [
-    ...baseAccept, '--key', humanKeyFile, '--key-id', 'human-test',
+    ...baseAccept, '--review', reviewPath, '--key', humanKeyFile, '--key-id', 'human-test',
   ], actor);
   if (r.code === 0) fail('human-ключ без --human отклонён', 'task-accept exit 0');
   else if (fs.existsSync(acceptancePath)) fail('human-ключ без --human отклонён', 'acceptance.json создан');
   else pass('human-ключ без --human отклонён, acceptance.json не создан');
 
-  // Позитив: human-ключ + --human, acceptorNode=judge, без DSH-сессии и launch-записи.
+  // Негатив 3: high-risk без --review отклоняется (ревью обязательно).
   r = nodeAt('task-accept.mjs', [
     ...baseAccept, '--key', humanKeyFile, '--key-id', 'human-test', '--human', 'Тест Человек',
+  ], actor);
+  if (r.code === 0) fail('high-risk без независимого review отклонён', 'task-accept exit 0');
+  else if (fs.existsSync(acceptancePath)) fail('high-risk без независимого review отклонён', 'acceptance.json создан');
+  else pass('high-risk без независимого review отклонён, acceptance.json не создан');
+  /* На базовом коде негатив может создать запись — убираем её, чтобы позитив шёл с чистого листа. */
+  if (fs.existsSync(acceptancePath)) fs.rmSync(acceptancePath, { force: true });
+
+  // Позитив: human-ключ + --human, acceptorNode=judge, без DSH-сессии и launch-записи.
+  r = nodeAt('task-accept.mjs', [
+    ...baseAccept, '--review', reviewPath, '--key', humanKeyFile, '--key-id', 'human-test', '--human', 'Тест Человек',
   ], actor);
   if (r.code !== 0) {
     fail('high-risk human-signoff без launch-evidence', r.out.trim());
@@ -291,6 +325,9 @@ try {
       ['human.evidence.publicKeyFingerprint', /^[0-9a-f]{16}$/.test(String(evidence.publicKeyFingerprint || ''))],
       ['human.evidence.fingerprint matches record', evidence.publicKeyFingerprint === record.publicKeyFingerprint],
       ['actor.node не подставлен', !(record.actor && record.actor.node)],
+      ['review.decision=accepted', record.review && record.review.decision === 'accepted'],
+      ['reviewBinding.bound=true', record.reviewBinding && record.reviewBinding.bound === true],
+      ['reviewReceipt.reviewer=reviewer-1', record.reviewReceipt && record.reviewReceipt.reviewer === 'reviewer-1'],
     ];
     for (const [name, ok] of checks) {
       if (ok) pass('acceptance: ' + name);
