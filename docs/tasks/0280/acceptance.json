@@ -1,0 +1,230 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0280",
+  "title": "2.8.32: update-guard считает terminal-задачи REGISTRY и closure cancelled",
+  "risk": "medium",
+  "taskFileSha256": "5abf90cbd7077914f29cb725cbdba075945e4551ecb63be6361fcc0c7ee1b7a2",
+  "criteriaSha256": "1d42a59d51376a5e6f74ad669fef535e91362dea589a70d314e3e489e8d89ade",
+  "criteriaJsonSha256": "6ea3c701411a35c56daf4f98ca455bb710bcb58314e239cd88f313858dbc1b6b",
+  "contractCommit": "541c7413c442b7a43d2b1a2bd0fd2748cd5098c2",
+  "baseCommit": "541c7413c442b7a43d2b1a2bd0fd2748cd5098c2",
+  "candidateCommit": "116b550fbf9fc175dc7cf33c83ab2d0da7ba6fa7",
+  "tree": "422695cd0f4e1011e45c75c8dfe03f744b100b01",
+  "worktreeDigest": "a97b4bc641b3663f275d73b5efd3cdb83ec956f60223fb5b31d33accc55efc30",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-0e7c632c-2793-4505-aa38-5f8892d938e0",
+    "model": "unknown"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "5cc71a02-2454-431d-8547-a6ca71444471",
+    "model": "glm-5.3-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "7924ed06b24e4fa2231a8f03bcbe4459",
+    "runKind": "accept",
+    "startedAt": "2026-12-29T14:10:37.284Z",
+    "finishedAt": "2026-12-29T14:11:41.519Z",
+    "durationMs": 64236,
+    "host": "PC3348",
+    "node": "v24.24.0",
+    "verifySha256": "e0f52cae9cf1583723c63c485e7ecd9ae477fc20b4f5973de5781d104a177ca3",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "541c7413c442b7a43d2b1a2bd0fd2748cd5098c2",
+    "contractCommit": "541c7413c442b7a43d2b1a2bd0fd2748cd5098c2",
+    "criteriaJsonSha256": "6ea3c701411a35c56daf4f98ca455bb710bcb58314e239cd88f313858dbc1b6b",
+    "failed": 3,
+    "failedIds": [
+      "C1",
+      "C3",
+      "C4"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "mustPass": [
+        "C2",
+        "C5",
+        "C6"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 19,
+          "total": 128,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 10,
+          "window": 25
+        },
+        {
+          "id": "C4",
+          "ok": true,
+          "distance": 19,
+          "total": 28,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node --test plugin/test/update-guard-registry.test.mjs",
+      "exitCode": 0,
+      "durationMs": 241,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 59387,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 110,
+      "passed": true
+    },
+    {
+      "id": "C4",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 0,
+      "durationMs": 63599,
+      "passed": true
+    },
+    {
+      "id": "C5",
+      "command": "node --test plugin/test/api.test.mjs",
+      "exitCode": 0,
+      "durationMs": 60226,
+      "passed": true
+    },
+    {
+      "id": "C6",
+      "command": "node --test plugin/test/task-monitor.test.mjs",
+      "exitCode": 0,
+      "durationMs": 285,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "5cc71a02-2454-431d-8547-a6ca71444471",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:executor",
+    "at": "2026-12-29T14:07:20.259Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-29T14:11:41.650Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "541c7413c442b7a43d2b1a2bd0fd2748cd5098c2",
+    "taskFileSha256": "5abf90cbd7077914f29cb725cbdba075945e4551ecb63be6361fcc0c7ee1b7a2",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "541c7413c442b7a43d2b1a2bd0fd2748cd5098c2",
+    "to": "5e2ddfcecef53c387f2b1b19c4130018e4fcdea5",
+    "foreignCommits": 0,
+    "paths": [
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "docs/tasks/0280/criteria.lock",
+      "docs/tasks/0280/executor-run.json",
+      "docs/tasks/0280/gates.jsonl",
+      "docs/tasks/0280/gates.jsonl.tip",
+      "docs/tasks/0280/red.json",
+      "docs/tasks/0280/verify.json",
+      "package.json",
+      "plugin/lib/deploy.js",
+      "spec/SPEC.md"
+    ]
+  },
+  "decisions": {
+    "count": 3,
+    "digest": "e846335347de882650abb3a268540147fad31ff901f9a1f92f92443352e8d853",
+    "assumed": [],
+    "confirmed": 3
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "acceptance-generation=2.8.31",
+  "worktree": {
+    "headBefore": "5e2ddfcecef53c387f2b1b19c4130018e4fcdea5",
+    "head": "5e2ddfcecef53c387f2b1b19c4130018e4fcdea5",
+    "trackedChanges": 4,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "SacQAVyVWovkLcqgFRNzvlrVmyIgQNk4OM9YAAY34zd4yqPf1zE63BfpMEGeIU20ZA5IZoXEXWlfJDaos4ehCQ=="
+}
