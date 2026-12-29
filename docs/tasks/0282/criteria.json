@@ -1,0 +1,114 @@
+{
+  "task": "0282",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": ["C1"],
+    "mustPass": ["C2", "C3", "C4", "C5", "C6"],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "PANEL FAIL c1"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "W7: версии панели согласованы на 0.9.47 (PLUGIN_VERSION, package.json, dshPanelVersion)",
+      "command": "node spec/checks/panel-version.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/lib/compat.js",
+        "plugin/lib/state.js",
+        "plugin/package.json",
+        "package.json",
+        "spec/checks/panel-version.mjs",
+        "spec/selftest.mjs",
+        ".github/workflows/ci.yml"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PANEL OK c1"
+      },
+      "tags": ["fast", "behavior", "negative"]
+    },
+    {
+      "id": "C2",
+      "title": "Полный набор плагина зелёный, включая route-тест авто-обновления 0.9.46 → 0.9.47",
+      "command": "node plugin/tools/test.mjs",
+      "cwd": ".",
+      "covers": ["plugin/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": ["slow", "behavior"]
+    },
+    {
+      "id": "C3",
+      "title": "Версия движка 2.8.32 не изменилась; панель 0.9.47",
+      "command": "node tools/check-version.mjs",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json",
+        "README.md",
+        "spec/SPEC.md",
+        "CHANGELOG.md",
+        "plugin/package.json",
+        "plugin/lib/compat.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "VERSION OK: 2.8.32"
+      },
+      "tags": ["fast"]
+    },
+    {
+      "id": "C4",
+      "title": "Selftest зелёный, включая W7 panel-version",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": ["spec/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C5",
+      "title": "Deploy-safety не сломан",
+      "command": "node spec/checks/deploy-safety.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/lib/deploy.js",
+        "spec/checks/deploy-safety.mjs"
+      ],
+      "timeoutMs": 600000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "DEPLOY SAFETY OK"
+      },
+      "tags": ["fast", "negative"]
+    },
+    {
+      "id": "C6",
+      "title": "Update-flow не сломан",
+      "command": "node spec/checks/update-flow.mjs",
+      "cwd": ".",
+      "covers": [
+        "plugin/lib/deploy.js",
+        "spec/checks/update-flow.mjs"
+      ],
+      "timeoutMs": 600000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "UPDATE FLOW OK"
+      },
+      "tags": ["fast", "negative"]
+    }
+  ]
+}
