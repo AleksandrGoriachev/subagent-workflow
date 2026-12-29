@@ -1,0 +1,111 @@
+{
+  "task": "0281",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": ["C1", "C3"],
+    "mustPass": ["C2", "C4", "C5", "C6"],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "IGNORED-EVIDENCE-FALLBACK FAIL",
+      "C3": "VERSION OK: 2.8.32"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "W7: ignored evidence fallback с обязательным подписанным sha256",
+      "command": "node spec/checks/ignored-evidence-fallback.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-check-acceptance.mjs",
+        "spec/checks/ignored-evidence-fallback.mjs",
+        ".github/workflows/ci.yml"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "IGNORED-EVIDENCE-FALLBACK OK"
+      },
+      "tags": ["fast", "behavior", "negative"]
+    },
+    {
+      "id": "C2",
+      "title": "selftest движка зелёный, включая новую W7",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": ["spec/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C3",
+      "title": "Версия 2.8.33 согласована; панель 0.9.47",
+      "command": "node tools/check-version.mjs",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json",
+        "README.md",
+        "spec/SPEC.md",
+        "CHANGELOG.md",
+        "plugin/package.json",
+        "plugin/lib/compat.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "VERSION OK: 2.8.33"
+      },
+      "tags": ["fast"]
+    },
+    {
+      "id": "C4",
+      "title": "Полный набор плагина зелёный",
+      "command": "node plugin/tools/test.mjs",
+      "cwd": ".",
+      "covers": ["plugin/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C5",
+      "title": "Grandfathering legacy high-risk не сломан",
+      "command": "node spec/checks/acceptance-grandfathering.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-check-acceptance.mjs",
+        "spec/checks/acceptance-grandfathering.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "ACCEPTANCE-GRANDFATHERING OK"
+      },
+      "tags": ["fast", "negative"]
+    },
+    {
+      "id": "C6",
+      "title": "High-risk human-приёмка 0273 не сломана",
+      "command": "node spec/checks/human-signoff.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-check-acceptance.mjs",
+        "spec/checks/human-signoff.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "HUMAN-SIGNOFF OK"
+      },
+      "tags": ["fast", "negative"]
+    }
+  ]
+}
