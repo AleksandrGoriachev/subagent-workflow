@@ -1,0 +1,147 @@
+{
+  "version": 3,
+  "task": "0281",
+  "taskFileSha256": "6dacdd121218bd34f4ca3980620a40211948ce1a27251dd4244f4f330b9d7ad9",
+  "criteriaSha256": "66b9b6cb5912c448c1a4cf8de213d06757518721a07c425e22765ff492f9876b",
+  "criteriaJsonSha256": "0e2c28ab695411519a7fca20e068adc57f1c837a5bc5895702e58bbd8e957080",
+  "attackSha256": null,
+  "contractCommit": "c2e4e776808a07347a71ab0486d216e1cc7b8db3",
+  "protected": [
+    {
+      "path": "spec/checks/ignored-evidence-fallback.mjs",
+      "sha256": "46e71b38d1209238a436f6da95b69dafb79b503ccef6edb980888aea38c1bf81"
+    }
+  ],
+  "contract": {
+    "allowedPaths": [
+      "spec/scripts/task-check-acceptance.mjs",
+      "spec/selftest.mjs",
+      ".github/workflows/ci.yml",
+      "VERSION",
+      "package.json",
+      "README.md",
+      "spec/SPEC.md",
+      "CHANGELOG.md",
+      "docs/tasks/0281/**"
+    ],
+    "protectedPaths": [
+      "spec/checks/ignored-evidence-fallback.mjs"
+    ],
+    "redAllowDirty": [
+      "docs/tasks/0281/**"
+    ],
+    "criteria": [
+      {
+        "id": "C1",
+        "command": "node spec/checks/ignored-evidence-fallback.mjs",
+        "cwd": ".",
+        "timeoutMs": 300000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "IGNORED-EVIDENCE-FALLBACK OK"
+        },
+        "covers": [
+          ".github/workflows/ci.yml",
+          "spec/checks/ignored-evidence-fallback.mjs",
+          "spec/scripts/task-check-acceptance.mjs"
+        ],
+        "tags": [
+          "behavior",
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C2",
+        "command": "node spec/selftest.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "SELFTEST OK"
+        },
+        "covers": [
+          "spec/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C3",
+        "command": "node tools/check-version.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "VERSION OK: 2.8.33"
+        },
+        "covers": [
+          "CHANGELOG.md",
+          "README.md",
+          "VERSION",
+          "package.json",
+          "plugin/lib/compat.js",
+          "plugin/package.json",
+          "spec/SPEC.md"
+        ],
+        "tags": [
+          "fast"
+        ]
+      },
+      {
+        "id": "C4",
+        "command": "node plugin/tools/test.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "plugin/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C5",
+        "command": "node spec/checks/acceptance-grandfathering.mjs",
+        "cwd": ".",
+        "timeoutMs": 300000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "ACCEPTANCE-GRANDFATHERING OK"
+        },
+        "covers": [
+          "spec/checks/acceptance-grandfathering.mjs",
+          "spec/scripts/task-check-acceptance.mjs"
+        ],
+        "tags": [
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C6",
+        "command": "node spec/checks/human-signoff.mjs",
+        "cwd": ".",
+        "timeoutMs": 300000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "HUMAN-SIGNOFF OK"
+        },
+        "covers": [
+          "spec/checks/human-signoff.mjs",
+          "spec/scripts/task-check-acceptance.mjs"
+        ],
+        "tags": [
+          "fast",
+          "negative"
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-12-29T14:58:07.048Z",
+  "tool": "subagent-workflow/2.8.32"
+}

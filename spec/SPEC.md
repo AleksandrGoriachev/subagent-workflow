@@ -1,6 +1,6 @@
 # Спецификация: делегирование субагентам с проверяемой приёмкой
 
-Версия: 2.8.32. Дата: 2026-12-29.
+Версия: 2.8.33. Дата: 2026-12-29.
 Статус: проект-независимая, готова к разворачиванию в новом репозитории.
 Основание: редакция 1.3 (роли, риск-уровни, контракт, свежий прогон, redExpect) плюс
 исправление главного дефекта — роль приёмщика проверяется машиной, а не декларацией.
@@ -749,6 +749,17 @@ deny целиком) и M7a/M7b (чистое чтение — allow), FD5 не�
 `--force-failure`. Прогон 0451 на корне structure (коммит `0c42419`) — 77/77, расхождений 0.
 Публикация держится до тега 1.0.93: пара выпускается вместе и проверяется по
 `coordination/RELEASE-PAIR.md`.
+
+Версия 2.8.33: task-check-acceptance допускает git-ignored evidence (0281).
+Если `verify.json`, `verify.log` или `attack.json` отсутствует в candidate, но путь
+является untracked ignored (`git ls-files --others --ignored --exclude-standard`),
+checker берёт файл из рабочего дерева и сверяет с подписанной записью
+(`verifySha256`, `verifyLogSha256`, `attack.sha256`): при совпадении — проход с явным
+WARN, при отсутствии/несовпадении — ошибка. Candidate-файл остаётся первичным;
+неигнорируемый отсутствующий evidence по-прежнему ошибка; metadata-коммит остаётся
+acceptance-only, `--metadata`/HEAD не ослабляются. 0199/0200 и `.gitignore` arduino-sim
+не переразмечаются. Проверка — W7 `spec/checks/ignored-evidence-fallback.mjs` в
+selftest/CI; версия движка 2.8.33, панель 0.9.47.
 
 Версия 2.8.32: update-guard считает terminal-задачи REGISTRY (0280). `tasksInProgress`/
 `isFinished` в `plugin/lib/deploy.js` кроме `acceptance.json status=accepted` и

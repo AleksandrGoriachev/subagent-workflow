@@ -947,6 +947,28 @@ try {
   failed += 1;
   console.error('SELFTEST ERROR: ' + err.stack);
 }
+
+/*
+ * W7 (0281): evidence, игнорируемое git и отсутствующее в candidate, читается
+ * из рабочего дерева только при совпадении подписанного sha256. Постоянная
+ * проверка класса; 0199/0200 на неигнорируемых путях по-прежнему ошибка.
+ */
+try {
+  const ignoredEvidenceCheck = path.join(HERE, 'checks', 'ignored-evidence-fallback.mjs');
+  if (fs.existsSync(ignoredEvidenceCheck)) {
+    const timeoutMs = Number(process.env.WF_SELFTEST_IGNORED_EVIDENCE_TIMEOUT_MS) || 300000;
+    const result = spawnSyncPipeFree(process.execPath, [ignoredEvidenceCheck], { encoding: 'utf8', timeout: timeoutMs });
+    const hung = hungMessage(result, 'ignored-evidence-fallback', timeoutMs);
+    if (hung) throw new Error(hung);
+    const out = String(result.stdout || '') + String(result.stderr || '');
+    report('W7: ignored evidence проверяется по подписанному sha256', result.status === 0 && /IGNORED-EVIDENCE-FALLBACK OK/.test(out), out);
+  } else {
+    report('W7: ignored-evidence-fallback.mjs вне пакета — шаг не применим', true, 'SKIP: нет ' + ignoredEvidenceCheck);
+  }
+} catch (err) {
+  failed += 1;
+  console.error('SELFTEST ERROR: ' + err.stack);
+}
 if (failed) {
   console.log('\nSELFTEST FAILED: ' + failed);
   process.exit(1);

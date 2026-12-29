@@ -59,6 +59,67 @@ function fileAt(repo, rev, rel) {
   }
 }
 
+function insideRoot(root, target) {
+  const rel = path.relative(root, target);
+  return rel !== '' && rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel);
+}
+
+/*
+ * 0281: evidence, которое git игнорирует и которого нет в candidate. Берём
+ * его только из рабочего дерева и только для untracked ignored пути — той же
+ * дисциплиной, что ignoredPaths в task-accept (check-ignore не годится: он
+ * считает игнорируемым и отслеживаемый путь). Реальный путь обязан остаться
+ * внутри repo. Хеш сверяет вызывающий; без совпадения это не доказательство.
+ */
+function ignoredLocalEvidence(repo, taskRel, name) {
+  const root = path.resolve(String(repo || ''));
+  const target = path.resolve(root, taskRel, name);
+  if (!insideRoot(root, target)) return null;
+  let realRoot;
+  let realTarget;
+  try {
+    realRoot = fs.realpathSync(root);
+    realTarget = fs.realpathSync(target);
+  } catch {
+    return null;
+  }
+  if (!insideRoot(realRoot, realTarget)) return null;
+  const rel = path.relative(root, target).split(path.sep).join('/');
+  const listed = gitTry(repo, ['ls-files', '--others', '--ignored', '--exclude-standard', '--', rel]);
+  if (listed === null) return null;
+  if (!String(listed).split(/\r?\n/u).map((line) => line.trim()).includes(rel)) return null;
+  try {
+    return fs.readFileSync(realTarget);
+  } catch {
+    return null;
+  }
+}
+
+/*
+ * Candidate-файл первичен. Только при его отсутствии, если evidence реально
+ * ignored, допускается локальный файл — и только с тем же подписанным sha256.
+ */
+function checkEvidenceFile({
+  repo, candidate, taskRel, name, expected, missingMessage,
+  candidateMismatchMessage, localMismatchMessage, fallbackWarning,
+}) {
+  const inCandidate = fileAt(repo, candidate, taskRel + '/' + name);
+  if (inCandidate) {
+    if (sha256Buffer(inCandidate) !== expected) note(candidateMismatchMessage);
+    return;
+  }
+  const local = ignoredLocalEvidence(repo, taskRel, name);
+  if (!local) {
+    note(missingMessage);
+    return;
+  }
+  if (sha256Buffer(local) !== expected) {
+    note(localMismatchMessage);
+    return;
+  }
+  warnings.push(fallbackWarning);
+}
+
 const argv = parseArgs(process.argv.slice(2));
 if (argv.help) {
   console.log('Usage: task-check-acceptance.mjs --file <acceptance.json> --repo <dir> --keys <acceptors.json>');
@@ -649,9 +710,17 @@ function run() {
    */
   if (record.attack) {
     if (record.attack.attestation !== 'declared') note('attack.attestation: ожидается declared');
-    const attackInCandidate = fileAt(repo, candidate, taskRel + '/attack.json');
-    if (!attackInCandidate) note('запись ссылается на attack.json, но его нет в кандидате');
-    else if (sha256Buffer(attackInCandidate) !== record.attack.sha256) note('attack.sha256 не совпадает с файлом в кандидате');
+    checkEvidenceFile({
+      repo,
+      candidate,
+      taskRel,
+      name: 'attack.json',
+      expected: record.attack.sha256,
+      missingMessage: 'запись ссылается на attack.json, но его нет в кандидате',
+      candidateMismatchMessage: 'attack.sha256 не совпадает с файлом в кандидате',
+      localMismatchMessage: 'attack.sha256 не совпадает с локальным attack.json (файл игнорируется git)',
+      fallbackWarning: 'attack.json отсутствует в кандидате, но игнорируется git: использован локальный файл, attack.sha256 сверен',
+    });
     const findings = record.attack.findings || {};
     if (findings.unresolved !== 0) note('attack: есть blocking-находки без решения (' + findings.unresolved + ')');
     if (record.attack.session && issuedBy.session && record.attack.session === issuedBy.session) note('критик из сессии постановщика');
@@ -674,14 +743,30 @@ function run() {
   }
 
   if (runInfo.verifySha256) {
-    const verifyFile = fileAt(repo, candidate, taskRel + '/verify.json');
-    if (!verifyFile) note('запись ссылается на verify.json, но его нет в кандидате');
-    else if (sha256Buffer(verifyFile) !== runInfo.verifySha256) note('verifySha256 не совпадает с файлом в кандидате');
+    checkEvidenceFile({
+      repo,
+      candidate,
+      taskRel,
+      name: 'verify.json',
+      expected: runInfo.verifySha256,
+      missingMessage: 'запись ссылается на verify.json, но его нет в кандидате',
+      candidateMismatchMessage: 'verifySha256 не совпадает с файлом в кандидате',
+      localMismatchMessage: 'verifySha256 не совпадает с локальным verify.json (файл игнорируется git)',
+      fallbackWarning: 'verify.json отсутствует в кандидате, но игнорируется git: использован локальный файл, verifySha256 сверен',
+    });
   }
   if (runInfo.verifyLogSha256) {
-    const logFile = fileAt(repo, candidate, taskRel + '/verify.log');
-    if (!logFile) note('запись ссылается на verify.log, но его нет в кандидате');
-    else if (sha256Buffer(logFile) !== runInfo.verifyLogSha256) note('verifyLogSha256 не совпадает с файлом');
+    checkEvidenceFile({
+      repo,
+      candidate,
+      taskRel,
+      name: 'verify.log',
+      expected: runInfo.verifyLogSha256,
+      missingMessage: 'запись ссылается на verify.log, но его нет в кандидате',
+      candidateMismatchMessage: 'verifyLogSha256 не совпадает с файлом',
+      localMismatchMessage: 'verifyLogSha256 не совпадает с локальным verify.log (файл игнорируется git)',
+      fallbackWarning: 'verify.log отсутствует в кандидате, но игнорируется git: использован локальный файл, verifyLogSha256 сверен',
+    });
   }
 
   if (argv.metadata) {

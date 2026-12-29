@@ -1,4 +1,4 @@
-# subagent-workflow 2.8.32 — полный пакет делегирования и приёмки
+# subagent-workflow 2.8.33 — полный пакет делегирования и приёмки
 
 [![ci](https://github.com/AleksandrGoriachev/subagent-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/AleksandrGoriachev/subagent-workflow/actions/workflows/ci.yml)
 
@@ -93,7 +93,7 @@ node docs/subagent-workflow/scripts/task-close.mjs --task docs/tasks/0001 \
 (выйти из DSH до `pnpm install`, явные `roots`, воркспейс без движка по карте) и чек-лист
 после старта — `INSTALL.md` §7. Границы панели — `plugin/README.md`.
 
-Текущая версия панели в 2.8.32 — **0.9.47**: три источника (`PLUGIN_VERSION`,
+Текущая версия панели в 2.8.33 — **0.9.47**: три источника (`PLUGIN_VERSION`,
 `plugin/package.json`, `dshPanelVersion`) согласованы; движок остаётся 2.8.32.
 Авто-обновление профиля 0.9.46 на ассет 0.9.47 разрешено.
 

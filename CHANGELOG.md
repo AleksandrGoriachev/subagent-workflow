@@ -1,5 +1,25 @@
 # Изменения
 
+## 2.8.33 — 2026-12-29 (панель 0.9.47) — ignored evidence (verify/verify.log/attack) по подписанному sha256 (0281)
+
+- **Fallback только для untracked ignored evidence.** Если `verify.json`,
+  `verify.log` или `attack.json` отсутствует в accepted candidate, но путь
+  действительно игнорируется git (`git ls-files --others --ignored
+  --exclude-standard`), `task-check-acceptance` берёт файл из рабочего дерева.
+  Хеш из подписанной acceptance (`verifySha256`, `verifyLogSha256`,
+  `attack.sha256`) обязателен: совпал — проход с явным WARN; файла нет или хеш
+  не совпал — ошибка.
+- **Границы не ослаблены.** Candidate-файл первичен и fallback его не
+  подменяет. Неигнорируемый отсутствующий evidence — ошибка, как прежде.
+  Подпись/nonce/acceptance, metadata-коммит (только `acceptance.json`) и
+  `--metadata`/HEAD-параметры не меняются; 0199/0200 и `.gitignore` arduino-sim
+  не переразмечаются.
+- **W7.** `spec/checks/ignored-evidence-fallback.mjs` в selftest/CI: ignored
+  verify/verify.log/attack → OK+WARN; mismatch/нет файла → FAIL; неигнорируемый
+  путь → FAIL; metadata/HEAD; проверка на собственной фикстуре с
+  `.gitignore docs/tasks/` и кандидатом без verify.
+- **Версии.** `VERSION`/`package.json` — 2.8.33; панель 0.9.47 без изменений.
+
 ## 2.8.32 — 2026-12-29 (панель 0.9.47) — update-guard считает terminal-задачи REGISTRY и closure cancelled (0280/0282)
 
 - **REGISTRY как дополнительный источник terminal.** `tasksInProgress`/`isFinished`

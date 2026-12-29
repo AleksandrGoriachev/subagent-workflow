@@ -33,6 +33,8 @@ jobs:
         run: node spec/checks/closure-history-bypass.mjs
       - name: acceptance-grandfathering — legacy high-risk без review (0279)
         run: node spec/checks/acceptance-grandfathering.mjs
+      - name: ignored-evidence-fallback — ignored evidence по подписанному sha256 (0281)
+        run: node spec/checks/ignored-evidence-fallback.mjs
       - name: acceptance-record — запись приёмки принадлежит заданию (0030)
         run: node spec/checks/acceptance-record.mjs
       - name: acceptance-p0 — повторная приёмка и preflight (0011)
