@@ -17,6 +17,7 @@ import { canonicalize, sha256 as sha256Text, loadConfig, summarizeDecisions, eva
 import { policyOf, modelLevel, familyOf, applyLevel } from './lib/policy.mjs';
 import { assessIndependence, LEVEL_RANK, requiredLevel } from './actor.mjs';
 import { validateReview } from './lib/review.mjs';
+import { normalizeReviewer } from './lib/review-receipt.mjs';
 
 function parseArgs(argv) {
   const out = { _: [] };
@@ -137,6 +138,44 @@ function checkHumanAcceptorNode(record, contractMeta) {
   if (evidence.acceptorNode !== expected) {
     note('human.evidence.acceptorNode=' + JSON.stringify(evidence.acceptorNode)
       + ', а контракт объявляет ' + JSON.stringify(expected));
+  }
+}
+
+/*
+ * 2.8.29 (0276, WF-P0-01): high-risk принимается только с независимым ревью.
+ * Запись обязана нести review, привязку к контракту и квитанцию; одного
+ * human-ключа недостаточно. Исторические записи risk=high без review в
+ * корпусе отсутствуют; правило действует для всех записей v4-v6.
+ */
+function checkHighRiskReview(record) {
+  const review = record.review;
+  if (!review || typeof review !== 'object' || Array.isArray(review)) {
+    note('high-risk без review: независимое ревью обязательно');
+  } else {
+    const reviewCheck = validateReview(review);
+    for (const error of reviewCheck.errors) note('high-risk review: ' + error);
+    if (reviewCheck.releaseReady !== true) note('high-risk review не принят: decision=accepted без неразрешённых blocking');
+    if (record.releaseReady !== true) note('high-risk с review обязан иметь releaseReady=true');
+  }
+  const binding = record.reviewBinding;
+  if (!binding || typeof binding !== 'object' || binding.bound !== true) {
+    note('high-risk: review не привязан к контракту (reviewBinding.bound=true обязателен)');
+  } else {
+    if (binding.contractCommit && record.contractCommit && String(binding.contractCommit) !== String(record.contractCommit)) {
+      note('high-risk: reviewBinding.contractCommit не совпадает с contractCommit');
+    }
+    if (binding.taskFileSha256 && record.taskFileSha256 && String(binding.taskFileSha256) !== String(record.taskFileSha256)) {
+      note('high-risk: reviewBinding.taskFileSha256 не совпадает с taskFileSha256');
+    }
+  }
+  const receipt = record.reviewReceipt;
+  if (!receipt || typeof receipt !== 'object' || Array.isArray(receipt)) {
+    note('high-risk без квитанции review.receipt.json');
+  } else {
+    if (!nonEmptyText(String(receipt.reviewer || ''))) note('high-risk: reviewReceipt.reviewer пуст');
+    if (String(receipt.decision || '') !== 'accept' && String(receipt.decision || '') !== 'accepted') {
+      note('high-risk: reviewReceipt.decision должен быть accept');
+    }
   }
 }
 
@@ -336,6 +375,7 @@ function run() {
      * запись без него не доказательство человеческой приёмки.
      */
     checkHumanSignoff(record);
+    checkHighRiskReview(record);
     const active = Object.entries(record.bypasses || {}).filter(([, value]) => value === true);
     if (active.length) note('high-risk с активным обходом: ' + active.map(([key]) => key).join(', '));
   }
@@ -415,6 +455,38 @@ function run() {
   const criteriaFile = fileAt(repo, candidate, taskRel + '/criteria.json');
   if (!criteriaFile) note('в кандидате нет ' + taskRel + '/criteria.json');
   else if (sha256Text(canonicalize(criteriaFile.toString('utf8'))) !== record.criteriaJsonSha256) note('criteriaJsonSha256 не совпадает с кандидатом');
+
+  /*
+   * 2.8.29 (0276): для high-risk объявленный в контракте ревьюер обязателен и
+   * не совпадает с executor/acceptor; квитанция должна называть того же
+   * ревьюера. Иначе «независимое» ревью не доказано.
+   */
+  if (record.risk === 'high' && taskFile) {
+    const metaMatch = taskFile.toString('utf8').match(/<!--\s*TASK-META\s*([\s\S]*?)-->/);
+    let meta = null;
+    if (metaMatch) {
+      try { meta = JSON.parse(metaMatch[1].trim()); } catch { meta = null; }
+    }
+    if (!meta) {
+      note('high-risk: TASK-META контракта не читается — ревьюер не проверен');
+    } else {
+      const declared = normalizeReviewer(meta.reviewer || meta.reviewerNode || '');
+      if (declared === '') {
+        note('high-risk: TASK-META не объявляет независимого reviewer/reviewerNode');
+      } else {
+        if (declared === normalizeReviewer(meta.executor || '')) {
+          note('high-risk: reviewer совпадает с executor (' + declared + ')');
+        }
+        if (declared === normalizeReviewer(meta.acceptor || '')) {
+          note('high-risk: reviewer совпадает с acceptor (' + declared + ')');
+        }
+        const receipt = record.reviewReceipt;
+        if (receipt && typeof receipt === 'object' && normalizeReviewer(receipt.reviewer || '') !== declared) {
+          note('high-risk: reviewReceipt.reviewer не совпадает с объявленным ' + declared);
+        }
+      }
+    }
+  }
 
   /*
    * 0273: acceptorNode в human.evidence — объявление контракта, а не

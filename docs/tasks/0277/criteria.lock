@@ -1,0 +1,168 @@
+{
+  "version": 3,
+  "task": "0277",
+  "taskFileSha256": "038c85dcc9f976341034102eb239d6d0d2d976e9d1bf71852b1b7dcc6d530e0c",
+  "criteriaSha256": "8269d597b6f3f21ec7941873fa73f0551ba9f678c34470564f12de2161c74d0b",
+  "criteriaJsonSha256": "555a119a7a0bb17ef58e06453867439d7f2911656f90815cf179c41e3601584f",
+  "attackSha256": null,
+  "contractCommit": "5522d665be55f24dcdb9387d48f5eb004e61e305",
+  "protected": [
+    {
+      "path": "spec/checks/closure-accounting.mjs",
+      "sha256": "e435740dd81e79ec578e209faec2b51de5b9b0cb956748e7f8b9261ec1415b47"
+    },
+    {
+      "path": "spec/checks/closure-bypass.mjs",
+      "sha256": "7eb71d8e0466cec30c1acb8cd305ab29d3fadc99a74770a02ae739984e8bc03a"
+    },
+    {
+      "path": "spec/checks/human-signoff.mjs",
+      "sha256": "621c14bba50adaab1422fcebc6ae38771e3d41ec3e9f04c71321f6460a3f6165"
+    }
+  ],
+  "contract": {
+    "allowedPaths": [
+      "spec/scripts/task-close.mjs",
+      "spec/scripts/task-guard.mjs",
+      "spec/scripts/task-accept.mjs",
+      "spec/scripts/task-check-acceptance.mjs",
+      "spec/scripts/lib/closure-policy.mjs",
+      "spec/selftest.mjs",
+      ".github/workflows/ci.yml",
+      "VERSION",
+      "package.json",
+      "README.md",
+      "spec/SPEC.md",
+      "CHANGELOG.md",
+      "docs/tasks/0277/**"
+    ],
+    "protectedPaths": [
+      "spec/checks/closure-bypass.mjs",
+      "spec/checks/human-signoff.mjs",
+      "spec/checks/closure-accounting.mjs"
+    ],
+    "redAllowDirty": [
+      "docs/tasks/0277/**"
+    ],
+    "criteria": [
+      {
+        "id": "C1",
+        "command": "node spec/checks/closure-bypass.mjs",
+        "cwd": ".",
+        "timeoutMs": 600000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "CLOSURE-BYPASS OK"
+        },
+        "covers": [
+          ".github/workflows/ci.yml",
+          "spec/checks/closure-bypass.mjs",
+          "spec/scripts/lib/closure-policy.mjs",
+          "spec/scripts/task-close.mjs",
+          "spec/scripts/task-guard.mjs",
+          "spec/selftest.mjs"
+        ],
+        "tags": [
+          "behavior",
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C2",
+        "command": "node spec/checks/human-signoff.mjs",
+        "cwd": ".",
+        "timeoutMs": 600000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "HUMAN-SIGNOFF OK"
+        },
+        "covers": [
+          "spec/checks/human-signoff.mjs",
+          "spec/scripts/task-accept.mjs",
+          "spec/scripts/task-check-acceptance.mjs"
+        ],
+        "tags": [
+          "behavior",
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C3",
+        "command": "node spec/selftest.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "SELFTEST OK"
+        },
+        "covers": [
+          "spec/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C4",
+        "command": "node spec/checks/closure-accounting.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "closure-accounting: OK"
+        },
+        "covers": [
+          "spec/checks/closure-accounting.mjs",
+          "spec/scripts/lib/closure-policy.mjs",
+          "spec/scripts/task-close.mjs",
+          "spec/scripts/task-guard.mjs"
+        ],
+        "tags": [
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C5",
+        "command": "node tools/check-version.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "VERSION OK: 2.8.29"
+        },
+        "covers": [
+          "CHANGELOG.md",
+          "README.md",
+          "VERSION",
+          "package.json",
+          "plugin/lib/compat.js",
+          "plugin/package.json",
+          "spec/SPEC.md"
+        ],
+        "tags": [
+          "fast"
+        ]
+      },
+      {
+        "id": "C6",
+        "command": "node plugin/tools/test.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "plugin/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-12-29T10:50:05.139Z",
+  "tool": "subagent-workflow/2.8.28"
+}

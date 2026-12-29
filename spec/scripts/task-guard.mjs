@@ -65,6 +65,11 @@ import {
   readText,
   toPosix,
 } from './lib/common.mjs';
+import {
+  closureInvalidReason,
+  successEvidence,
+  successEvidenceFromDirectory,
+} from './lib/closure-policy.mjs';
 
 const DEFAULT_BYPASS_MARKER = 'workflow-bypass';
 
@@ -95,7 +100,9 @@ const HERE = fileURLToPath(import.meta.url);
 const CLOSED_TASK_ARTIFACTS = new Set([
   'acceptance.json', 'report.md', 'report.json',
   'verify.json', 'verify.log', 'red.json', 'red.log',
-  'criteria.lock', 'attack.json',
+  'verify.executor.json', 'review.json', 'review.receipt.json',
+  'gates.jsonl', 'gates.jsonl.tip', 'executor-run.json', 'executor-spawn.json',
+  'preflight.json', 'criteria.lock', 'attack.json',
   /* 2.6.82: запись закрытия — факт закрытого задания, а не приёмка. */
   'closure.json',
 ]);
@@ -151,7 +158,9 @@ function parseTaskMetaSafe(text) {
   return inspectTaskMeta(text).meta;
 }
 
-function taskFromMeta(id, dir, meta, { hasLock, hasAcceptance, hasClosure, newContract = false }) {
+function taskFromMeta(id, dir, meta, {
+  hasLock, hasAcceptance, hasClosure, newContract = false, closureInvalid = null,
+}) {
   /*
    * 2.6.82: закрытое без приёмки задание — не работа. Оно не расширяет
    * allowedPaths (active=false) и не покрывает свой каталог (open=false);
@@ -171,6 +180,12 @@ function taskFromMeta(id, dir, meta, { hasLock, hasAcceptance, hasClosure, newCo
     open: !hasAcceptance && !closed,
     closed,
     newContract: newContract === true,
+    /*
+     * 2.8.29 (0276): closure.json для high-risk/успешной работы без приёмки —
+     * не легитимный терминальный факт. Задание остаётся неактивным, но коммит
+     * самой записи закрытия отклоняется (см. closureViolationsOf).
+     */
+    closureInvalid: closureInvalid === null ? null : String(closureInvalid),
   };
 }
 
@@ -206,6 +221,11 @@ export function coverageFromWorktree(repo, config, options = {}) {
     const hasLock = exists(path.join(dir, 'criteria.lock'));
     const hasAcceptance = exists(path.join(dir, 'acceptance.json'));
     const hasClosure = exists(path.join(dir, 'closure.json'));
+    let closureInvalid = null;
+    if (hasClosure && !hasAcceptance) {
+      const evidence = successEvidenceFromDirectory(dir);
+      closureInvalid = closureInvalidReason({ meta, hasAcceptance, evidence });
+    }
     const dirRel = tasksDirRel + '/' + entry.name;
     const newContract = staged !== null
       && !hasLock && !hasAcceptance && !hasClosure
@@ -213,7 +233,7 @@ export function coverageFromWorktree(repo, config, options = {}) {
       && staged.has(dirRel + '/task.md')
       && staged.has(dirRel + '/criteria.json');
     tasks.push(taskFromMeta(entry.name, dirRel, meta, {
-      hasLock, hasAcceptance, hasClosure, newContract,
+      hasLock, hasAcceptance, hasClosure, newContract, closureInvalid,
     }));
   }
   return { tasksDirRel, tasks };
@@ -292,6 +312,27 @@ function coverageFromCommit(repo, config, rev, cache) {
       const hasLock = files.has('criteria.lock');
       const hasAcceptance = files.has('acceptance.json');
       const hasClosure = files.has('closure.json');
+      let closureInvalid = null;
+      if (hasClosure && !hasAcceptance) {
+        const readBlobJson = (name) => {
+          const blob = files.get(name);
+          if (!blob) return null;
+          const key = 'json:' + blob;
+          if (cache.has(key)) return cache.get(key);
+          const show = git(repo, ['cat-file', 'blob', blob]);
+          let value = null;
+          if (show.exitCode === 0) {
+            try { value = JSON.parse(String(show.stdout || '').replace(/^\uFEFF/u, '')); } catch { value = null; }
+          }
+          cache.set(key, value);
+          return value;
+        };
+        closureInvalid = closureInvalidReason({
+          meta,
+          hasAcceptance,
+          evidence: successEvidence({ read: readBlobJson }),
+        });
+      }
       /*
        * 0139/2.6.110: контрактный коммит нового задания — task.md и
        * criteria.json есть в коммите, замка нет, а в дереве предыдущего
@@ -302,7 +343,7 @@ function coverageFromCommit(repo, config, rev, cache) {
         && files.has('criteria.json')
         && !parentIds.has(id);
       tasks.push(taskFromMeta(id, prefix + id, meta, {
-        hasLock, hasAcceptance, hasClosure, newContract,
+        hasLock, hasAcceptance, hasClosure, newContract, closureInvalid,
       }));
     }
   }
@@ -385,15 +426,39 @@ function coverageHit(rel, coverage, guard) {
   return null;
 }
 
+/**
+ * 2.8.29 (0276): коммит, несущий closure.json недопустимого закрытия
+ * (high-risk/успешная работа без acceptance.json), отклоняется. Запись не
+ * становится «приёмкой» и не прикрывается меткой обхода.
+ */
+function closureViolationsOf(paths, coverage) {
+  const list = [];
+  const set = new Set(Array.isArray(paths) ? paths : []);
+  for (const task of coverage.tasks) {
+    if (!task.closureInvalid) continue;
+    const target = task.dir + '/closure.json';
+    if (set.has(target)) {
+      list.push({ path: target, task: task.id, reason: task.closureInvalid });
+    }
+  }
+  return list;
+}
+
 function evaluate(paths, coverage, guard) {
   const covered = [];
   const uncovered = [];
+  const closureViolations = closureViolationsOf(paths, coverage);
+  const refused = new Set(closureViolations.map((item) => item.path));
   for (const rel of paths) {
+    if (refused.has(rel)) {
+      uncovered.push(rel);
+      continue;
+    }
     const hit = coverageHit(rel, coverage, guard);
     if (hit) covered.push({ path: rel, by: hit });
     else uncovered.push(rel);
   }
-  return { covered, uncovered };
+  return { covered, uncovered, closureViolations };
 }
 
 /**
@@ -460,6 +525,8 @@ function taskDiagnostics(repo, config, paths = []) {
 function evaluateCommit(repo, config, guard, rev, cache) {
   const message = commitMessage(repo, rev);
   const paths = commitPaths(repo, rev);
+  const coverage = coverageFromCommit(repo, config, rev, cache);
+  const closureViolations = closureViolationsOf(paths, coverage);
   if (hasMarker(message, guard.bypassMarker)) {
     /*
      * 0109 (WC-75): метка обхода действует только на документацию. Коммит,
@@ -468,19 +535,21 @@ function evaluateCommit(repo, config, guard, rev, cache) {
      */
     const verdict = bypassViolation(paths);
     const risky = verdict.risky;
-    if (!verdict.ok) {
+    if (!verdict.ok || closureViolations.length > 0) {
       return {
         rev,
         message,
         bypass: true,
         covered: [],
-        uncovered: risky,
-        bypassViolation: 'метка ' + guard.bypassMarker + ' не действует на защищённые пути: ' + risky.slice(0, 3).join(', '),
+        uncovered: [...risky, ...closureViolations.map((item) => item.path)],
+        closureViolations,
+        bypassViolation: !verdict.ok
+          ? 'метка ' + guard.bypassMarker + ' не действует на защищённые пути: ' + risky.slice(0, 3).join(', ')
+          : 'метка ' + guard.bypassMarker + ' не прикрывает закрытие high-risk/успешной работы без приёмки',
       };
     }
     return { rev, message, bypass: true, covered: paths.map((p) => ({ path: p, by: 'bypass' })), uncovered: [] };
   }
-  const coverage = coverageFromCommit(repo, config, rev, cache);
   const result = evaluate(paths, coverage, guard);
   return {
     rev,
@@ -488,6 +557,7 @@ function evaluateCommit(repo, config, guard, rev, cache) {
     bypass: false,
     covered: result.covered,
     uncovered: result.uncovered,
+    closureViolations: result.closureViolations,
     contracts: contractsOf(coverage),
   };
 }
@@ -523,12 +593,19 @@ function contractHint(contracts) {
   return lines;
 }
 
-function printStagedUncovered(repo, uncovered, guard, contracts, diagnostics = []) {
-  const header = guard.mode === 'warn'
-    ? 'task-guard: WARN — изменение вне активного задания (guard.mode=warn, коммит не отклонён)'
-    : 'task-guard: коммит отклонён — изменение вне активного задания';
+function printStagedUncovered(repo, result, guard, contracts, diagnostics = []) {
+  const closures = Array.isArray(result.closureViolations) ? result.closureViolations : [];
+  const header = closures.length > 0
+    ? 'task-guard: коммит отклонён — недопустимое закрытие high-risk/успешной работы без приёмки'
+    : (guard.mode === 'warn'
+      ? 'task-guard: WARN — изменение вне активного задания (guard.mode=warn, коммит не отклонён)'
+      : 'task-guard: коммит отклонён — изменение вне активного задания');
   const lines = [header];
-  for (const rel of uncovered) lines.push('  не покрыт: ' + rel);
+  const closurePaths = new Set(closures.map((item) => item.path));
+  for (const rel of result.uncovered) {
+    if (!closurePaths.has(rel)) lines.push('  не покрыт: ' + rel);
+  }
+  for (const item of closures) lines.push('  запрещённое закрытие: ' + item.path + ' — ' + item.reason);
   /* 0165: причина, а не только констатация. Не больше десяти строк — отказ читают. */
   if (diagnostics.length > 0) {
     const shown = diagnostics.slice(0, 10);
@@ -550,6 +627,9 @@ function printRangeUncovered(repo, range, failures, guard) {
   const contracts = [];
   for (const failure of failures) {
     lines.push('  ' + failure.rev.slice(0, 12) + ' ' + firstLine(failure.message) + ' — не покрыт: ' + failure.uncovered.join(', '));
+    for (const item of failure.closureViolations || []) {
+      lines.push('    запрещённое закрытие: ' + item.path + ' — ' + item.reason);
+    }
     for (const contract of failure.contracts || []) {
       if (!contracts.some((seen) => seen.id === contract.id)) contracts.push(contract);
     }
@@ -570,7 +650,8 @@ function checkRange(repo, config, guard, range) {
   }
   if (failures.length === 0) return 0;
   printRangeUncovered(repo, range, failures, guard);
-  return guard.mode === 'warn' ? 0 : 1;
+  const closureViolation = failures.some((item) => (item.closureViolations || []).length > 0);
+  return closureViolation || guard.mode !== 'warn' ? 1 : 0;
 }
 
 function auditRange(repo, config, guard, range) {
@@ -586,6 +667,13 @@ function auditRange(repo, config, guard, range) {
     if (result.bypass) {
       markers += 1;
       lines.push('  ' + short + ' ' + subject + ' — обход по метке "' + guard.bypassMarker + '"');
+      if (result.uncovered.length > 0) {
+        violations += result.uncovered.length;
+        lines.push('    нарушение: ' + result.uncovered.join(', '));
+        for (const item of result.closureViolations || []) {
+          lines.push('    запрещённое закрытие: ' + item.path + ' — ' + item.reason);
+        }
+      }
       continue;
     }
     if (result.uncovered.length === 0) {
@@ -594,6 +682,9 @@ function auditRange(repo, config, guard, range) {
     }
     violations += result.uncovered.length;
     lines.push('  ' + short + ' ' + subject + ' — не покрыт: ' + result.uncovered.join(', '));
+    for (const item of result.closureViolations || []) {
+      lines.push('    запрещённое закрытие: ' + item.path + ' — ' + item.reason);
+    }
   }
   lines.push('  итог: меток обхода ' + markers + ', непокрытых путей ' + violations);
   console.log(lines.join('\n'));
@@ -662,7 +753,12 @@ function main() {
     console.log('task-guard: guard выключен (guard.enabled !== true) — --range не проверяется; задание обязательно для --staged');
     return 0;
   }
-  if (guard.enabled && guard.mode === 'off') return 0;
+  /*
+   * 2.8.29 (0276): mode=off больше не отключает --staged целиком — проверка
+   * недопустимого закрытия high-risk/успешной работы остаётся fail-closed.
+   * Для --range прежнее поведение mode=off сохранено ранним выходом выше.
+   */
+  if (!staged && guard.enabled && guard.mode === 'off') return 0;
 
   if (staged) {
     /*
@@ -671,12 +767,22 @@ function main() {
      */
     const paths = stagedPaths(repo);
     const message = typeof argv.message === 'string' ? argv.message : '';
+    const coverage = coverageFromWorktree(repo, config, { staged: new Set(paths) });
+    const closureViolations = closureViolationsOf(paths, coverage);
     if (hasMarker(message, guard.bypassMarker)) {
       /* 0109 (WC-75): та же проверка, что и для готовых коммитов: метка не прикрывает код. */
       const verdict = bypassViolation(paths);
-      if (!verdict.ok) {
-        console.error('task-guard: метка "' + guard.bypassMarker + '" не действует на защищённые пути: ' + verdict.risky.slice(0, 3).join(', '));
-        console.error('task-guard: нужен контракт задачи (allowedPaths) и артефакты ворот, а не метка');
+      if (!verdict.ok || closureViolations.length > 0) {
+        if (!verdict.ok) {
+          console.error('task-guard: метка "' + guard.bypassMarker + '" не действует на защищённые пути: ' + verdict.risky.slice(0, 3).join(', '));
+          console.error('task-guard: нужен контракт задачи (allowedPaths) и артефакты ворот, а не метка');
+        }
+        for (const item of closureViolations) {
+          console.error('task-guard: метка "' + guard.bypassMarker + '" не прикрывает закрытие без приёмки: ' + item.path + ' — ' + item.reason);
+        }
+        if (closureViolations.length > 0 && verdict.ok) {
+          console.error('task-guard: закрытие high-risk/успешной работы без приёмки не допускается и под меткой');
+        }
         return 1;
       }
       console.log('task-guard: обход по метке "' + guard.bypassMarker + '" — коммит допущен, след остаётся в аудите');
@@ -686,12 +792,12 @@ function main() {
      * 0139/2.6.110: индексу передаём набор путей, чтобы coverageFromWorktree
      * увидел контрактный коммит нового задания и его protectedPaths.
      */
-    const coverage = coverageFromWorktree(repo, config, { staged: new Set(paths) });
     const result = evaluate(paths, coverage, guard);
-    if (result.uncovered.length === 0) return 0;
-    printStagedUncovered(repo, result.uncovered, guard, contractsOf(coverage), taskDiagnostics(repo, config, paths));
+    if (result.uncovered.length === 0 && result.closureViolations.length === 0) return 0;
+    printStagedUncovered(repo, result, guard, contractsOf(coverage), taskDiagnostics(repo, config, paths));
+    if (result.closureViolations.length > 0) return 1;
     /* При выключенном флаге режим warn не смягчает: задание обязательно (2.6.87). */
-    return guard.enabled && guard.mode === 'warn' ? 0 : 1;
+    return guard.enabled && (guard.mode === 'warn' || guard.mode === 'off') ? 0 : 1;
   }
 
   return checkRange(repo, config, guard, range);

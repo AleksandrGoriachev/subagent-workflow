@@ -69,7 +69,7 @@ try {
   git(repo, ['config', 'user.name', 'selftest']);
 
   const taskDir = path.join(repo, 'docs', 'tasks', '0001');
-  write(path.join(taskDir, 'task.md'), '# Задание 0001\n\n<!-- TASK-META\n{ "id": "0001", "risk": "medium",\n  "issuedBy": { "kind": "agent", "session": "issuer-session" } }\n-->\n\n## Цель\n\nСложение.\n');
+  write(path.join(taskDir, 'task.md'), '# Задание 0001\n\n<!-- TASK-META\n{ "id": "0001", "risk": "medium", "executor": "subagent:executor", "acceptor": "subagent:judge", "reviewer": "reviewer-1",\n  "issuedBy": { "kind": "agent", "session": "issuer-session" } }\n-->\n\n## Цель\n\nСложение.\n');
   write(path.join(taskDir, 'criteria.json'), JSON.stringify({ task: '0001', redExpect: { mustFail: ['C1'], mustPass: [], reasons: { C1: 'add' } }, criteria: [{ id: 'C1', command: 'node checks/add.mjs', expect: { exitCode: 0 }, tags: ['behavior'] }] }, null, 2) + '\n');
   write(path.join(repo, 'src', 'app.js'), 'export const add = (a, b) => a - b;\n');
   git(repo, ['add', '-A']);
@@ -172,6 +172,9 @@ try {
     decisions: { count: 0, digest: summarizeDecisions([]).digest, assumed: [], confirmed: 0 },
     attack: null,
     releaseReady: true,
+    review: { decision: 'accepted', remarks: [] },
+    reviewBinding: { contractCommit, taskFileSha256: sha(path.join(taskDir, 'task.md')), bound: true, allowedBy: null, note: null },
+    reviewReceipt: { artifactSha256: 'c'.repeat(64), reviewer: 'reviewer-1', decision: 'accept', at: '2026-10-25T10:01:00.000Z', review: 'review.json' },
   };
 
   const acceptancePath = path.join(taskDir, 'acceptance.json');
@@ -854,6 +857,27 @@ try {
     report('W7: high-risk human-signoff без launch-evidence', result.status === 0 && /HUMAN-SIGNOFF OK/.test(out), out);
   } else {
     report('W7: human-signoff.mjs вне пакета — шаг не применим', true, 'SKIP: нет ' + humanSignoffCheck);
+  }
+} catch (err) {
+  failed += 1;
+  console.error('SELFTEST ERROR: ' + err.stack);
+}
+
+/*
+ * W7 (0276, WF-P0-01): закрытие high-risk/успешной работы без приёмки
+ * запрещено; guard fail-closed. Проверка обязана исполняться штатным набором.
+ */
+try {
+  const closureBypassCheck = path.join(HERE, 'checks', 'closure-bypass.mjs');
+  if (fs.existsSync(closureBypassCheck)) {
+    const timeoutMs = Number(process.env.WF_SELFTEST_CLOSURE_BYPASS_TIMEOUT_MS) || 600000;
+    const result = spawnSyncPipeFree(process.execPath, [closureBypassCheck], { encoding: 'utf8', timeout: timeoutMs });
+    const hung = hungMessage(result, 'closure-bypass', timeoutMs);
+    if (hung) throw new Error(hung);
+    const out = String(result.stdout || '') + String(result.stderr || '');
+    report('W7: закрытие high-risk/успешной работы без приёмки запрещено', result.status === 0 && /CLOSURE-BYPASS OK/.test(out), out);
+  } else {
+    report('W7: closure-bypass.mjs вне пакета — шаг не применим', true, 'SKIP: нет ' + closureBypassCheck);
   }
 } catch (err) {
   failed += 1;

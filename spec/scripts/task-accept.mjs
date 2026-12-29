@@ -38,6 +38,7 @@ import { signRecord, loadAcceptors, publicKeyFingerprint } from './sign.mjs';
 import { pickAcceptorEntry } from './lib/accept-key.mjs';
 import { validateReview } from './lib/review.mjs';
 import { validateReviewReceipt } from './lib/review-receipt.mjs';
+import { highRiskReviewPreflight, highRiskReviewEvidence, bindReviewToContract } from './lib/closure-policy.mjs';
 import { setProgressContext, writeProgress, fail } from './lib/accept/progress.mjs';
 import { gateHasAccept, createCandidate } from './lib/accept/candidate.mjs';
 import { validateVerify, backupExecutorVerify } from './lib/accept/validate.mjs';
@@ -272,6 +273,11 @@ try {
     if (entry.kind !== 'human') fail('high-risk принимает только ключ human-*');
     if (humanSigner === null) fail('high-risk требует --human <кто> (имя человека)');
   }
+  /* 2.8.29 (0276, WF-P0-01): high-risk — только независимое ревью. */
+  const reviewPreflightProblem = highRiskReviewPreflight({
+    meta, reviewArg: argv.review, allowUnbound: argv['allow-unbound-review'],
+  });
+  if (reviewPreflightProblem) fail(reviewPreflightProblem);
 
   /*
    * Отказ без узла и без объяснения — до прогона критериев и до подписи:
@@ -641,33 +647,19 @@ try {
    * Отсутствие обоих полей — отказ; обход только осознанным флагом и виден в
    * acceptance.reviewBinding.
    */
-  const reviewBinding = {
+  const reviewBindingResult = bindReviewToContract({
+    review,
     contractCommit,
     taskFileSha256: lockCheck.expected.taskFileSha256,
-    bound: false,
-    allowedBy: null,
-    note: null,
-  };
-  if (review) {
-    const reviewContract = review.contractCommit === undefined || review.contractCommit === null ? null : String(review.contractCommit);
-    const reviewTaskSha = review.taskFileSha256 === undefined || review.taskFileSha256 === null ? null : String(review.taskFileSha256);
-    if (reviewContract === null && reviewTaskSha === null) {
-      if (!argv['allow-unbound-review']) {
-        fail('review без привязки к контракту: нет review.contractCommit и review.taskFileSha256; перевыпустите review или укажите --allow-unbound-review --note <причина>');
-      }
-      if (!argv.note) fail('--allow-unbound-review требует --note с причиной');
-      reviewBinding.allowedBy = 'flag';
-      reviewBinding.note = String(argv.note);
-    } else {
-      if (reviewContract !== null && reviewContract !== contractCommit) {
-        fail('review.contractCommit ' + reviewContract + ' не совпадает с контрактом ' + contractCommit + ': review выпущен на другую редакцию');
-      }
-      if (reviewTaskSha !== null && reviewTaskSha !== lockCheck.expected.taskFileSha256) {
-        fail('review.taskFileSha256 не совпадает с task.md контракта: review выпущен на другую редакцию task.md');
-      }
-      reviewBinding.bound = true;
-    }
-  }
+    allowUnbound: argv['allow-unbound-review'],
+    note: argv.note,
+  });
+  if (reviewBindingResult.problem) fail(reviewBindingResult.problem);
+  const reviewBinding = reviewBindingResult.reviewBinding;
+  const reviewEvidenceProblem = highRiskReviewEvidence({
+    meta, review, reviewReceipt, releaseReady, reviewBinding,
+  });
+  if (reviewEvidenceProblem) fail(reviewEvidenceProblem);
 
   if (decisionSummary.assumed.length) releaseReady = false;
   if (attackCheck && attackCheck.summary.unresolved > 0) releaseReady = false;

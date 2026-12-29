@@ -1,5 +1,33 @@
 # Изменения
 
+## 2.8.29 — 2026-12-29 (панель 0.9.46) — закрытие high-risk/успешной работы без приёмки запрещено (WF-P0-01, 0277)
+
+- **Закрытие — не приёмка.** `task-close` отказывает `risk=high` и работе с
+  признаками успеха: зелёный `verify.json`/`verify.executor.json` (`allPassed=true`
+  либо `failed=0` при `executed>0`) или принятый `review.json`/
+  `review.receipt.json`. Неизвестный `risk` трактуется fail-closed. Брошенные
+  low/medium без этих признаков закрываются штатно, с `closure.json` и строкой
+  аудита; правило не зависит от `guard.enabled`.
+- **Доказательства сохраняются.** `--delete-contract`/`--full` отвергаются;
+  `task.md`, `criteria.json`, `criteria.lock`, `red*`, `verify*`, `review*`,
+  `attack.json`, `report*` остаются для аудита.
+- **Guard fail-closed.** Коммит, добавляющий `closure.json` для
+  high-risk/успешной работы без `acceptance.json`, отклоняется
+  `task-guard --staged` и проверкой диапазона при любом `guard.enabled` и
+  `guard.mode`; метка обхода его не прикрывает. Штатный closure брошенного
+  low/medium остаётся покрытым.
+- **Независимое ревью high-risk.** Приёмка требует объявленного в TASK-META
+  `reviewer`/`reviewerNode` (не executor и не acceptor), `--review` с
+  `decision: "accepted"` и `releaseReady: true`, привязку к контракту и
+  `review.receipt.json`; `--allow-unbound-review` для high-risk запрещён.
+  `task-check-acceptance` требует `review`, `reviewBinding.bound` и
+  `reviewReceipt` для `risk=high`; подпись остаётся human-ключом (0273).
+- **Проверки.** W7 `spec/checks/closure-bypass.mjs` в selftest и CI;
+  `spec/checks/human-signoff.mjs` проверяет обязательность ревью;
+  `spec/checks/closure-accounting.mjs` — запрет удаления доказательств.
+- **Версии.** `VERSION`/`package.json` — 2.8.29; `plugin/package.json` и
+  `PLUGIN_VERSION` — 0.9.46, панель не менялась, `dshPanelVersion` не менялся.
+
 ## 2.8.28 — 2026-12-25 (панель 0.9.46) — /workflow/api/tasks не блокирует event loop (0275)
 
 - **Неблокирующая доска.** `/workflow/api/tasks` (и `/api/compat`) читают доску в

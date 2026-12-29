@@ -1,6 +1,6 @@
 # Спецификация: делегирование субагентам с проверяемой приёмкой
 
-Версия: 2.8.28. Дата: 2026-12-25.
+Версия: 2.8.29. Дата: 2026-12-29.
 Статус: проект-независимая, готова к разворачиванию в новом репозитории.
 Основание: редакция 1.3 (роли, риск-уровни, контракт, свежий прогон, redExpect) плюс
 исправление главного дефекта — роль приёмщика проверяется машиной, а не декларацией.
@@ -749,6 +749,19 @@ deny целиком) и M7a/M7b (чистое чтение — allow), FD5 не�
 `--force-failure`. Прогон 0451 на корне structure (коммит `0c42419`) — 77/77, расхождений 0.
 Публикация держится до тега 1.0.93: пара выпускается вместе и проверяется по
 `coordination/RELEASE-PAIR.md`.
+
+Версия 2.8.29: закрытие без приёмки больше не обходит приёмку (WF-P0-01). `task-close`
+отвергает `risk=high` и работу с признаками успеха (зелёный `verify.json`/
+`verify.executor.json` или принятый `review`), неизвестный `risk` трактует fail-closed;
+брошенные low/medium закрываются штатно. Флаги `--delete-contract`/`--full` отвергаются,
+контракт и доказательства сохраняются. `task-guard --staged` и проверка диапазона
+отклоняют коммит `closure.json` для high-risk/успешной работы без `acceptance.json`
+независимо от `guard.enabled`/`guard.mode`; метка обхода его не прикрывает. Для
+`risk=high` приёмка требует объявленного независимого `reviewer`/`reviewerNode`,
+`--review` с `decision=accepted`, привязку к контракту и `review.receipt.json`;
+`--allow-unbound-review` запрещён, подпись остаётся human-ключом. Проверки — W7
+`spec/checks/closure-bypass.mjs`, обновлённые `human-signoff.mjs` и
+`closure-accounting.mjs`; панель 0.9.46.
 
 Версия 2.8.28: `/workflow/api/tasks` больше не занимает event loop DSH. Доска читается в
 worker-потоке (`plugin/lib/tasks-board.js`, `plugin/lib/tasks-worker.js`), кэш разделён по корням
@@ -2132,19 +2145,26 @@ exit 1), `task-lint` печатает `metaAttributionGap(meta)` для конт
 1. `docs/tasks/<id>/closure.json`: `{ version: 1, task, status: "closed" | "superseded", reason,
    by, at, successor, evidence[] }`. Пишет только `task-close.mjs`; файл руками не заводится.
 2. Каждое действие — строка аудита `docs/subagent-workflow/audit/task-closures.jsonl`
-   (задание, каталог, статус, причина, кто, successor, удалённые файлы).
-3. `--delete-contract` удаляет `task.md` и `criteria.json` (текст остаётся в git-истории),
-   `--full` — ещё артефакты задания. Для активного или принятого задания закрытие и удаление
-   запрещены.
+   (задание, каталог, статус, причина, кто, successor, признаки успеха; удаление не выполняется).
+3. 2.8.29 (0276, WF-P0-01): закрыть без приёмки нельзя `risk=high` (только подписанная
+   human-приёмка с независимым ревью) и работу с признаками успеха: зелёный
+   `verify.json`/`verify.executor.json` (`allPassed=true`, либо `failed=0` при `executed>0`)
+   или принятый `review` (`review.json.decision=accepted`,
+   `review.receipt.json.decision=accept`). Неизвестный `risk` — fail-closed. Брошенные
+   low/medium без этих признаков закрываются штатно. Флаги `--delete-contract`/`--full`
+   отвергаются: контракт, `criteria.lock`, `red*`, `verify*`, `review*`, `attack.json`,
+   `report*` остаются — доказательства нужны аудиту.
 4. Закрытое задание не активно: `task-guard` не считает его `active` (allowedPaths больше не
    расширяет гейт записи) и не считает его каталог `open`; в каталоге допустимы только
-   артефакты (`closure.json`, `report*`, `red*`, `verify*`, `criteria.lock`, `attack.json`).
+   артефакты (`closure.json`, `report*`, `red*`, `verify*`, `review*`, `gates*`,
+   `executor-run*`, `preflight*`, `criteria.lock`, `attack.json`).
 5. `task-accept` и `task-verify` отказывают закрытому заданию; `task-lint` предупреждает
    «закрыто без приёмки» и запрещает `closure.json` вместе с `acceptance.json`.
 6. Переоткрытие — новым id; закрытый каталог не переоткрывается.
-7. Коммит закрытия: `docs/tasks/**` не входит в защищённые пути `task-guard`; при включённом
-   guard удаление контракта идёт с меткой `[workflow-bypass: закрытие без приёмки — task-close]`
-   (след обхода остаётся в аудите).
+7. Коммит, добавляющий `closure.json` для high-risk/успешной работы без `acceptance.json`,
+   отклоняется `task-guard --staged` (и проверкой диапазона) независимо от `guard.enabled`
+   и `guard.mode`; метка обхода его не прикрывает. Штатный closure брошенного low/medium
+   остаётся покрытым как артефакт задания. Проверка — W7 `spec/checks/closure-bypass.mjs`.
 
 ## 8. Слепая приёмка
 
@@ -2156,6 +2176,11 @@ exit 1), `task-lint` печатает `metaAttributionGap(meta)` для конт
 5. Только теперь читает отчёт и сравнивает с фактическим прогоном.
 6. Подписывает запись; high-risk — человек своим ключом.
 7. Возвращает: принято / принято с замечаниями (follow-up ID) / отклонено с причиной.
+8. Для high-risk до подписи обязательно независимое ревью: `reviewer`/`reviewerNode`
+   в TASK-META (не executor и не acceptor), `--review` с `decision: "accepted"` и
+   `releaseReady: true`, привязка к контракту и квитанция `review.receipt.json`;
+   `--allow-unbound-review` для high-risk запрещён. Запись хранит `review`,
+   `reviewBinding`, `reviewReceipt`; `task-check-acceptance` требует их для `risk=high`.
 
 ### 8.1. Разбор замечаний приёмщика
 

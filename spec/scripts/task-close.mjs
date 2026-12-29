@@ -12,6 +12,12 @@
  *   closure.json    — «не будет принято: брошено или заменено».
  * Смешивать их нельзя: один файл не может означать и то, и другое.
  *
+ * 2.8.29 (0276, WF-P0-01): закрывать без приёмки нельзя успешную работу
+ * (зелёный verify/review) и risk=high; неизвестный risk — fail-closed. Это
+ * правило не зависит от guard.enabled. Удаление контракта и артефактов
+ * отключено: --delete-contract/--full отвергаются, доказательства остаются
+ * для аудита.
+ *
  * Формат closure.json:
  *   { version: 1, task, status: 'closed'|'superseded', reason, by, at,
  *     successor: '<id>'|null, evidence: [] }
@@ -21,24 +27,24 @@
  *
  * Использование:
  *   node task-close.mjs --task <dir> --status closed|superseded --reason "<почему>" --by "<кто>"
- *     [--successor <id>] [--evidence <письмо|отчёт>]... [--delete-contract] [--full]
- *     [--repo <dir>] [--dry-run] [--json]
+ *     [--successor <id>] [--evidence <письмо|отчёт>]... [--repo <dir>]
+ *     [--dry-run] [--json]
  *
- * --delete-contract удаляет task.md и criteria.json (контракт остаётся в
- * git-истории); --full добавляет артефакты задания (criteria.lock, red*,
- * verify*, attack.json, report*, preflight.json). Для активного (не закрытого)
- * задания удаление запрещено — это делает только сам task-close в том же
- * действии, которым пишется closure.json.
+ * Флаги --delete-contract/--full оставлены только для явного отказа: с 2.8.29
+ * они не удаляют ничего. Контракт и артефакты задания — доказательства для
+ * аудита, закрытие пишет только closure.json и строку аудита.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import {
   parseArgv, parseTaskMeta, readText, exists, writeJson, repoRoot, relPosix, toPosix,
-  TASK_ARTIFACTS, isMainModule, loadConfig,
+  isMainModule,
 } from './lib/common.mjs';
+import {
+  CLOSURE_FILE, CLOSURE_VERSION, closureRefusal, successEvidenceFromDirectory,
+} from './lib/closure-policy.mjs';
 
-export const CLOSURE_FILE = 'closure.json';
-export const CLOSURE_VERSION = 1;
+export { CLOSURE_FILE, CLOSURE_VERSION };
 
 /** Файл аудита закрытий: одна строка JSON на действие. */
 export function auditFile(repo) {
@@ -61,15 +67,6 @@ function requiredString(value, label) {
   const text = typeof value === 'string' ? value.trim() : '';
   if (text === '') fail(label + ' обязателен и не может быть пустым');
   return text;
-}
-
-/** Список файлов, которые удаляются вместе с контрактом. */
-export function contractFilesToDelete(full) {
-  const base = ['task.md', 'criteria.json'];
-  if (!full) return base;
-  const extra = [...TASK_ARTIFACTS].filter((name) => name !== 'acceptance.json' && name !== 'task.md' && name !== 'criteria.json');
-  /* attack.json — разбор атаки спецификации; preflight.json — предполёт контракта. */
-  return [...base, ...extra, 'attack.json', 'preflight.json'];
 }
 
 /**
@@ -108,6 +105,9 @@ export function closeTask(options) {
   if (!['closed', 'superseded'].includes(String(status))) fail('status должен быть closed или superseded');
   const reasonText = requiredString(reason, '--reason');
   const byText = requiredString(by, '--by');
+  if (deleteContract || full) {
+    fail('удаление контракта/артефактов отключено (2.8.29): --delete-contract и --full отвергнуты; доказательства нужны аудиту — закройте без этих флагов');
+  }
   let meta = null;
   try { meta = parseTaskMeta(readText(taskMd)); } catch { meta = null; }
   const id = String((meta && meta.id) || path.basename(dir));
@@ -121,6 +121,13 @@ export function closeTask(options) {
   const evidenceList = (Array.isArray(evidence) ? evidence : [evidence])
     .map((item) => String(item || '').trim())
     .filter((item) => item !== '');
+  /*
+   * WF-P0-01: закрытие — не приёмка. Проверка не смотрит на guard.enabled:
+   * выключенный панелью guard не делает успешную/high-risk работу бросовой.
+   */
+  const successEvidence = successEvidenceFromDirectory(dir);
+  const refusal = closureRefusal({ meta, evidence: successEvidence });
+  if (refusal) fail(refusal);
 
   const closure = {
     version: CLOSURE_VERSION,
@@ -134,28 +141,12 @@ export function closeTask(options) {
   };
   const closureFile = path.join(dir, CLOSURE_FILE);
   const auditPath = auditFile(repo);
-  const deleted = [];
 
   if (options.dryRun) {
-    return { closure, closureFile, audit: auditPath, deleted: deleteContract ? contractFilesToDelete(full) : [], dryRun: true };
+    return { closure, closureFile, audit: auditPath, deleted: [], dryRun: true };
   }
 
   writeJson(closureFile, closure);
-  let deleteError = null;
-  if (deleteContract) {
-    for (const name of contractFilesToDelete(full)) {
-      const target = path.join(dir, name);
-      if (!exists(target)) continue;
-      try {
-        fs.rmSync(target, { force: true });
-        deleted.push(name);
-      } catch (error) {
-        /* Аудит обязан состояться и при сбое удаления: иначе действие невидимо. */
-        deleteError = error;
-        break;
-      }
-    }
-  }
   const audit = {
     version: CLOSURE_VERSION,
     at: closure.at,
@@ -166,26 +157,25 @@ export function closeTask(options) {
     by: closure.by,
     successor: closure.successor,
     evidence: closure.evidence,
-    deleted,
-    deleteContract: Boolean(deleteContract),
+    deleted: [],
+    deleteContract: false,
+    successEvidence,
   };
-  if (deleteError) audit.error = String(deleteError.message || deleteError);
   fs.mkdirSync(path.dirname(auditPath), { recursive: true });
   fs.appendFileSync(auditPath, JSON.stringify(audit) + String.fromCharCode(10), 'utf8');
-  if (deleteError) fail('closure.json записан, но удаление не завершено (' + deleted.join(', ') + '): ' + String(deleteError.message || deleteError));
-  return { closure, closureFile, audit: auditPath, deleted, dryRun: false };
+  return { closure, closureFile, audit: auditPath, deleted: [], dryRun: false };
 }
 
 if (isMainModule(import.meta.url)) {
   const argv = parseArgv(process.argv.slice(2));
   if (argv.help) {
     console.log('Usage: node task-close.mjs --task <dir> --status closed|superseded --reason "<почему>" --by "<кто>"');
-    console.log('       [--successor <id>] [--evidence <ссылка>]... [--delete-contract] [--full] [--repo <dir>] [--dry-run] [--json]');
+    console.log('       [--successor <id>] [--evidence <ссылка>]... [--repo <dir>] [--dry-run] [--json]');
+    console.log('       --delete-contract/--full с 2.8.29 отвергаются: доказательства не удаляются');
     process.exit(0);
   }
   const taskDir = path.resolve(argv.task || argv._[0] || '.');
   const repo = path.resolve(argv.repo || repoRoot(taskDir));
-  const config = loadConfig(repo);
   /* --evidence можно указать несколько раз: parseArgv хранит только последнее значение. */
   const rawArgs = process.argv.slice(2);
   const evidence = [];
@@ -216,11 +206,6 @@ if (isMainModule(import.meta.url)) {
       console.log('  closure: ' + relPosix(repo, result.closureFile));
       console.log('  audit: ' + relPosix(repo, result.audit));
       if (c.successor) console.log('  successor: ' + c.successor);
-      if (result.deleted.length) console.log('  удалено: ' + result.deleted.join(', '));
-      if (result.deleted.length > 0 && !result.dryRun) {
-        const marker = (config.guard && config.guard.bypassMarker) || 'workflow-bypass';
-        console.log('  коммит: docs/tasks не защищён guard; при включённом guard удаление контракта идёт с меткой [' + marker + ': закрытие без приёмки — task-close]');
-      }
       if (result.dryRun) console.log('  dry-run: файлы не изменены');
     }
     process.exit(0);

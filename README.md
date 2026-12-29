@@ -1,4 +1,4 @@
-# subagent-workflow 2.8.28 — полный пакет делегирования и приёмки
+# subagent-workflow 2.8.29 — полный пакет делегирования и приёмки
 
 [![ci](https://github.com/AleksandrGoriachev/subagent-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/AleksandrGoriachev/subagent-workflow/actions/workflows/ci.yml)
 
@@ -36,6 +36,11 @@ node docs/subagent-workflow/scripts/task-check-acceptance.mjs \
 node docs/subagent-workflow/scripts/task-close.mjs --task docs/tasks/0001 \
   --status superseded --reason "заменено 0002" --successor 0002 --by coordinator
 ~~~
+
+`task-close` — только для брошенной low/medium-работы без признаков успеха.
+`risk=high` и работа с зелёным `verify.json`/`verify.executor.json` или принятым
+`review.json` не закрываются: нужна приёмка. Флаги `--delete-contract`/`--full`
+с 2.8.29 отвергаются — контракт и доказательства остаются для аудита.
 
 ## Что внутри
 
@@ -215,6 +220,12 @@ pre-receive и не защита от владельца машины. Метк�
 (`blocking` / `non-blocking` / `follow-up`), решение фиксируется в `review.json`
 и попадает в запись. `task-accept --review review.json` отказывает, если `blocking`
 без `resolution`; `releaseReady` вычисляется и проверяется в CI.
+
+Для `risk=high` независимое ревью обязательно: в TASK-META объявляется
+`reviewer`/`reviewerNode` (не executor и не acceptor), `task-accept` требует
+`--review` с `decision: "accepted"` и `releaseReady: true`, привязку к контракту и
+`review.receipt.json`. `--allow-unbound-review` для high-risk запрещён; затем
+запись подписывает человек своим ключом (`--human`).
 
 ## Уровни независимости
 
