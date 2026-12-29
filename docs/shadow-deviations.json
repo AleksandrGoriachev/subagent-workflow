@@ -86,6 +86,28 @@
           ]
         }
       ]
+    },
+    {
+      "task": "0283",
+      "facts": "docs/facts/0283.jsonl",
+      "reason": "первый verify 0283 упал на C4 из-за известного средового флейка plugin-теста tasks-nonblocking (21279 мс при пороге 1500; усугублён параллельным прогоном plugin-тестов); чистый повторный verify и accept-прогон 6/6 зелёные; plugin/** в 0283 не менялся, журнал append-only — failed-доказательство сохранено",
+      "by": "lead (координатор)",
+      "at": "2026-12-29T22:36:00+03:00",
+      "conflicts": [
+        {
+          "gate": "verify",
+          "exits": [
+            0,
+            1
+          ],
+          "evidence": [
+            "4893e0c19dc6fba1fad80914e09aa4206db1b35973e1aab880711dd221b5a12b",
+            "cea89cac1bb8a35adf2141bcca21dab112f902a735a3884a0ccb412dd3eaefd7",
+            "d63d83409f6a391a4d2f298f3d92d27af71ea1cdfa502b18dc3872bddc009fc4",
+            "ff165d61ad4c672b18a4839bd230368f2777d6e5cf782000848eca7b0f7192a6"
+          ]
+        }
+      ]
     }
   ]
 }
