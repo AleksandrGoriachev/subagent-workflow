@@ -29,6 +29,8 @@ jobs:
         run: node spec/checks/human-signoff.mjs
       - name: closure-bypass — закрытие high-risk/успешной работы без приёмки (0276)
         run: node spec/checks/closure-bypass.mjs
+      - name: closure-history-bypass — удаление evidence не открывает закрытие (0278)
+        run: node spec/checks/closure-history-bypass.mjs
       - name: acceptance-record — запись приёмки принадлежит заданию (0030)
         run: node spec/checks/acceptance-record.mjs
       - name: acceptance-p0 — повторная приёмка и preflight (0011)

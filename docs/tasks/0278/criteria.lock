@@ -1,0 +1,153 @@
+{
+  "version": 3,
+  "task": "0278",
+  "taskFileSha256": "a20d524002db80ccf5be2c3560f06c90453c380fea03f9fa02996668d3ede299",
+  "criteriaSha256": "1d806f3b77679a3b3d1d66350e163e247a861d8f2e439733879d394e7a25c238",
+  "criteriaJsonSha256": "3605be046948a7825d833e067c877abfdb6db403bc2d3d0a124311213addb754",
+  "attackSha256": null,
+  "contractCommit": "60d1bd810e1dda639b47e1bd4aa405c49bdbe270",
+  "protected": [
+    {
+      "path": "spec/checks/closure-history-bypass.mjs",
+      "sha256": "77c548cdc6c19e0cb39ade7f120a2d0e69d98c2d36755ef801cb3702d9c6e56f"
+    }
+  ],
+  "contract": {
+    "allowedPaths": [
+      "spec/scripts/task-guard.mjs",
+      "spec/scripts/task-close.mjs",
+      "spec/scripts/lib/closure-policy.mjs",
+      "spec/selftest.mjs",
+      ".github/workflows/ci.yml",
+      "VERSION",
+      "package.json",
+      "README.md",
+      "spec/SPEC.md",
+      "CHANGELOG.md",
+      "docs/tasks/0278/**"
+    ],
+    "protectedPaths": [
+      "spec/checks/closure-history-bypass.mjs"
+    ],
+    "redAllowDirty": [
+      "docs/tasks/0278/**"
+    ],
+    "criteria": [
+      {
+        "id": "C1",
+        "command": "node spec/checks/closure-history-bypass.mjs",
+        "cwd": ".",
+        "timeoutMs": 600000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "CLOSURE-HISTORY-BYPASS OK"
+        },
+        "covers": [
+          ".github/workflows/ci.yml",
+          "spec/checks/closure-history-bypass.mjs",
+          "spec/scripts/lib/closure-policy.mjs",
+          "spec/scripts/task-close.mjs",
+          "spec/scripts/task-guard.mjs",
+          "spec/selftest.mjs"
+        ],
+        "tags": [
+          "behavior",
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C2",
+        "command": "node spec/selftest.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "SELFTEST OK"
+        },
+        "covers": [
+          "spec/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C3",
+        "command": "node tools/check-version.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "VERSION OK: 2.8.30"
+        },
+        "covers": [
+          "CHANGELOG.md",
+          "README.md",
+          "VERSION",
+          "package.json",
+          "plugin/lib/compat.js",
+          "plugin/package.json",
+          "spec/SPEC.md"
+        ],
+        "tags": [
+          "fast"
+        ]
+      },
+      {
+        "id": "C4",
+        "command": "node plugin/tools/test.mjs",
+        "cwd": ".",
+        "timeoutMs": 1800000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "plugin/**"
+        ],
+        "tags": [
+          "slow"
+        ]
+      },
+      {
+        "id": "C5",
+        "command": "node spec/checks/closure-accounting.mjs",
+        "cwd": ".",
+        "timeoutMs": 120000,
+        "expect": {
+          "exitCode": 0,
+          "stdoutContains": "closure-accounting: OK"
+        },
+        "covers": [
+          "spec/checks/closure-accounting.mjs",
+          "spec/scripts/lib/closure-policy.mjs",
+          "spec/scripts/task-close.mjs",
+          "spec/scripts/task-guard.mjs"
+        ],
+        "tags": [
+          "fast",
+          "negative"
+        ]
+      },
+      {
+        "id": "C6",
+        "command": "node spec/checks/guard-acceptance.mjs --all",
+        "cwd": ".",
+        "timeoutMs": 600000,
+        "expect": {
+          "exitCode": 0
+        },
+        "covers": [
+          "spec/scripts/lib/closure-policy.mjs",
+          "spec/scripts/task-guard.mjs"
+        ],
+        "tags": [
+          "negative",
+          "slow"
+        ]
+      }
+    ]
+  },
+  "createdAt": "2026-12-29T12:16:49.173Z",
+  "tool": "subagent-workflow/2.8.29"
+}

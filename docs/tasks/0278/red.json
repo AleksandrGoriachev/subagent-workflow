@@ -1,0 +1,156 @@
+{
+  "version": 5,
+  "kind": "red",
+  "tool": "subagent-workflow/2.8.29",
+  "task": "0278",
+  "createdAt": "2026-12-29T12:19:22.813Z",
+  "base": "HEAD",
+  "baseSha": "60d1bd810e1dda639b47e1bd4aa405c49bdbe270",
+  "headSha": "60d1bd810e1dda639b47e1bd4aa405c49bdbe270",
+  "contractCommit": "60d1bd810e1dda639b47e1bd4aa405c49bdbe270",
+  "criteriaSha256": "1d806f3b77679a3b3d1d66350e163e247a861d8f2e439733879d394e7a25c238",
+  "criteriaJsonSha256": "3605be046948a7825d833e067c877abfdb6db403bc2d3d0a124311213addb754",
+  "dirtyPaths": [
+    "docs/tasks/0278/criteria.lock"
+  ],
+  "results": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/closure-history-bypass.mjs",
+      "exitCode": 1,
+      "durationMs": 971,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "exit code 1 != 0",
+        "stdout не содержит: CLOSURE-HISTORY-BYPASS OK"
+      ],
+      "stdoutSha256": "7ea7e6eeded82050c0e3981a2786e4dd1af6c1f4bd584454d6e854c9c90490fd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "FAIL guard: удаление зелёного verify + closure в одном staged-коммите — exit=0 \nFAIL guard --range: удаление зелёного verify + closure в одном коммите — exit=0 \nFAIL guard: удаление accepted review + closure — exit=0 \nFAIL guard: удаление verify отдельным коммитом перед closure — exit=0 \nPASS guard: брошенная low с незелёным verify закрывается\nPASS guard: high-risk по-прежнему не закрывается\nFAIL task-close: успешная работа не закрывается после удаления evidence из дерева — closure.json записан\nFAIL task-close: успешная работа не закрывается после коммита удаления evidence — closure.json записан\nPASS task-close: брошенная low без успеха закрывается\nFAIL W7: проверка включена в CI — в .github/workflows/ci.yml нет запуска spec/checks/closure-history-bypass.mjs\nFAIL W7: проверка упомянута в selftest — spec/selftest.mjs не вызывает/не импортирует closure-history-bypass.mjs\n\nCLOSURE-HISTORY-BYPASS FAIL: 8\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 7528,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "a9408ada331ef5d0f7754f5343a87130a65fedc7ba883da2676239cb3fa0399d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nPASS  secrets: контекстная строка диффа не сканируется\nPASS  secrets: добавленная строка диффа сканируется\nPASS  secrets: удалённая строка диффа не сканируется\nPASS  secrets: заголовок +++ не считается добавленной строкой\nPASS  secrets: i18n-ключ не считается секретом\nPASS  secrets: добавленный секрет ловится\nPASS  regress: задача из baseline с регрессом всё равно валит прогон\nPASS  regress: погашенный долг валит только при --strict и просрочке\nPASS  regress: нарушение не гасится baseline\nPASS  regress: --write-baseline берёт только законный долг\nPASS  regress: нарушения попадают в baseline только с --include-violations\nPASS  запись medium с отдельной сессией принимается\nPASS  подмена поля ломает подпись\nPASS  запись v3 принимается как legacy\nPASS  самоприёмка (сессия = issuedBy) отклоняется\nPASS  medium без аттестованной сессии отклоняется\nPASS  declared-актор не проходит для medium\nPASS  high-risk с ключом агента отклоняется\nPASS  high-risk с человеческим ключом принимается\nPASS  high-risk human без блока human отклоняется\nPASS  low с declared-актором принимается\nPASS  актор harness: env / separate-session\nPASS  актор runner: env / separate-session\nPASS  актор ci: declared / declared\nPASS  актор manual: declared / declared\nPASS  пустое окружение: none/declared, сессии и источника нет\nPASS  legacy-конфиг: primary → harness, fallback → manual\nPASS  legacy-конфиг не меняет поведения: env/separate-session и declared\nPASS  конфиг без legacy-полей не падает: дефолты подставлены\nPASS  неизвестный вид источника: ошибка конфига, а не сессия\nPASS  модель берётся из modelSources, без них — unknown\nPASS  запись с источником runner и separate-session принимается\nPASS  источник ci с уровнем separate-session отклоняется\nPASS  запись v5 с assumed-решением принимается, но releaseReady=false\nPASS  releaseReady=true при assumed-решениях отклоняется\nPASS  спрятанный assumed ловится по контракту\nPASS  красный прогон от другого контракта отклоняется\nPASS  запись со ссылкой на отсутствующий attack.json отклоняется\nPASS  metadata-коммит с правкой кода отклоняется\nPASS  acceptance внутри кандидата отклоняется\nPASS  U1: решение ссылается на измеритель — связь есть\nPASS  U2: решение ссылается на носитель — связь есть\nPASS  U3: решение вне цепи эффекта — ошибка с именем решения и цепи\nPASS  U4: наружу выходит только несвязанное решение\nPASS  U5: внутреннее решение вне цепи — не нарушение\nPASS  U6: доказательство спецификацией — не применимо\nPASS  U7: manual-критерий — человеческое доказательство, не применимо\nPASS  U8a: mechanical user-visible без эффекта — required ловит, consistency молчит\nPASS  U8b: mechanical user-visible вне цепи — consistency не применяется\nPASS  U9: решений нет — правило молчит, checked=false\nPASS  U10: решение входит во вторую цепь — pass\nPASS  U11: мусор в decisions не роняет проверку\nPASS  U12: невалидный эффект не даёт каскада consistency\nPASS  R1: согласованная запись принимается\nPASS  R2: ok=false при согласованном контракте — расхождение записи\nPASS  R4: links не совпадают с контрактом\nPASS  R5: запись без блока (до 2.4.0) не ломается\nPASS  R6: запись без блока и без флага не ломается\nPASS  R3a: policy.decisions=fail валит несогласованную запись\nPASS  R3b: policy.decisions=warn — предупреждение, запись принимается\nPASS  TOOL совпадает с VERSION\nPASS  doctor: без задач risk: high про ключ human-* молчит\nPASS  doctor: задача risk: high включает предупреждение о human-*\nPASS  W5: обращений в чужие воркспейсы без разрешения нет\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тен\n…[truncated 1169 chars]",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 66,
+      "passed": false,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [
+        "stdout не содержит: VERSION OK: 2.8.30"
+      ],
+      "stdoutSha256": "6214a7aac9000b246742cc604013d426b40a5ee17d98b3be76e1578f3b56c567",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  VERSION                       — 2.8.29\nPASS  package.json                  — 2.8.29\nPASS  README.md                     — # subagent-workflow 2.8.29 — полный пакет делегирования и приёмки\nPASS  spec/SPEC.md                  — Версия: 2.8.29. Дата: 2026-12-29.\nPASS  spec/scripts/lib/common.mjs   — subagent-workflow/2.8.29\nPASS  CHANGELOG.md                  — ## 2.8.29 — 2026-12-29 (панель 0.9.46) — закрытие high-risk/успешной работы без приёмки запрещено (WF-P0-01, 0277)\nPASS  spec/SPEC.md (раздел)         — есть абзац «Версия 2.8.29:»\nPASS  plugin/package.json           — 0.9.46\nплагин — 0.9.46\n\nVERSION OK: 2.8.29\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 0,
+      "durationMs": 21815,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "e9fd177e6b09b144cb3a11608974176b8ec95f9e6be5ad8c0048267168bfdbcc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "plugin test: 61 файл(ов)\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node spec/checks/closure-accounting.mjs",
+      "exitCode": 0,
+      "durationMs": 213,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "f8cd4ff48b223ac5330390b5cc8b95a8edbcc4a4bdad3cc2208eb393abc063a2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "closure-accounting: OK c1–c7\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6",
+      "command": "node spec/checks/guard-acceptance.mjs --all",
+      "exitCode": 0,
+      "durationMs": 15097,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "4b38c1ec80bee24565fed4791b27f7024cf7ce4be6acb62891e306fc8ae83902",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS allow — exit=0 \nPASS deny — exit=1 path=true explains=true task-guard: коммит отклонён — изменение вне активного задания\n  не покрыт: notes.txt\n  причин неактивности: 1\n  ПРИЧИНА docs/tasks/0001: активное задание, но allowedPaths не покрывает: notes.txt (allowedPaths: src/**)\n\nПокрытие (D3): allowe\nPASS bypass — allow=0 audit=0 mentions=true task-guard: аудит диапазона HEAD~1..HEAD (коммитов: 1)\n  7478940767a9 hotfix [workflow-bypass: срочно] — обход по метке \"workflow-bypass\"\n  итог: меток обхода 1, непокрытых путей 0\nPASS disabled — covered=0 exit=1 path=true explains=true task-guard: коммит отклонён — изменение вне активного задания\n  не покрыт: notes.txt\n  причин неактивности: 1\n  ПРИЧИНА docs/tasks/0001: активное задание, но allowedPaths не покрывает: notes.txt (allowedPaths: src/**)\n\nПокрытие (D3): allowe\nPASS disabledAudit — audit=0 staged(clean)=0 task-guard: guard выключен (guard.enabled !== true) — аудит не выполняется\nPASS disabledBypass — allowed=0 protected=1 text=true task-guard: метка \"workflow-bypass\" не действует на защищённые пути: tools/x.mjs\ntask-guard: нужен контракт задачи (allowedPaths) и артефакты ворот, а не метка\nPASS contract-checks — contract=0 afterLock=1 task-guard: коммит отклонён — изменение вне активного задания\n  не покрыт: checks/c1.php\n  не покрыт: checks/c2.php\n  причин неактивности: 1\n  ПРИЧИНА docs/tasks/0002: активное задание, но allowedPaths не покрывает: checks/c1.php, checks/c2\nPASS contract-code — exit=1 path=true explains=true task-guard: коммит отклонён — изменение вне активного задания\n  не покрыт: src/a.js\n  причин неактивности: 1\n  ПРИЧИНА docs/tasks/0002: нет criteria.lock — контракт не заперт, задание не активно (node spec/scripts/task-hash.mjs --task docs/\nPASS docs-after-accept — exit=0 bypass=true task-guard: обход по метке \"workflow-bypass\" — коммит допущен, след остаётся в аудите\nPASS hooks — init=0 hooksPath=\"docs/subagent-workflow/hooks\" global=1 preCommit=true prePush=true\nPASS pushAfterAcceptance — commit=0 push=0 To /tmp/wf-task-red-C7NnrA/wf-push-o2Jyb2/remote.git\n   bbe99b6..c881a6e  HEAD -> main\nPASS bypassOnPush — commit=0 push=0 To /tmp/wf-task-red-C7NnrA/wf-pushby-Es14oM/remote.git\n   400ffd7..a8d1d98  HEAD -> main\nPASS panel — restSame=true logged=true toggled=true first={\"root\":\"/tmp/wf-task-red-C7NnrA/wf-guard-TSHnor\",\"configPath\":\"/tmp/wf-task-red-C7NnrA/wf-guard-TSHnor/docs/subagent-workflow/workflow.config.json\",\"logPath\":\"/tmp/wf-task-red-C7NnrA/wf-guard-TSHnor/docs/subagent-workflow/guard.log\",\"guard\":{\"enabled\":true},\"previous\":false,\"changed\":true,\"actor\":\"655b0331-9bcb-4724-9cf6-245a8ac99457\",\"loggedAt\":\"2026-12-29T12:19:21.824Z\"} second={\"root\":\"/tmp/wf-task-red-C7NnrA/wf-guard-TSHnor\",\"configPath\":\"/tmp/wf-task-red-C7NnrA/wf-guard-TSHnor/docs/subagent-workflow/workflow.config.json\",\"logPath\":\"/tmp/wf-task-red-C7NnrA/wf-guard-TSHnor/docs/subagent-workflow/guard.log\",\"guard\":{\"enabled\":false},\"previous\":true,\"changed\":true,\"actor\":\"655b0331-9bcb-4724-9cf6-245a8ac99457\",\"loggedAt\":\"2026-12-29T12:19:21.825Z\"}\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 6,
+  "failed": 2,
+  "failedIds": [
+    "C1",
+    "C3"
+  ],
+  "allGreen": false,
+  "redProven": true,
+  "redKind": "proven",
+  "noRed": null,
+  "redExpectation": {
+    "configured": true,
+    "ok": true,
+    "errors": [],
+    "mustFail": [
+      "C1",
+      "C3"
+    ],
+    "mustPass": [
+      "C2",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "noRed": null,
+    "checkDefects": [],
+    "reasonChecks": [
+      {
+        "id": "C1",
+        "ok": true,
+        "distance": 0,
+        "total": 12,
+        "window": 25
+      },
+      {
+        "id": "C3",
+        "ok": true,
+        "distance": 0,
+        "total": 10,
+        "window": 25
+      }
+    ],
+    "reasonWindow": 25
+  },
+  "bypasses": {
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "log": "red.log"
+}

@@ -1,4 +1,4 @@
-# subagent-workflow 2.8.29 — полный пакет делегирования и приёмки
+# subagent-workflow 2.8.30 — полный пакет делегирования и приёмки
 
 [![ci](https://github.com/AleksandrGoriachev/subagent-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/AleksandrGoriachev/subagent-workflow/actions/workflows/ci.yml)
 
@@ -41,6 +41,9 @@ node docs/subagent-workflow/scripts/task-close.mjs --task docs/tasks/0001 \
 `risk=high` и работа с зелёным `verify.json`/`verify.executor.json` или принятым
 `review.json` не закрываются: нужна приёмка. Флаги `--delete-contract`/`--full`
 с 2.8.29 отвергаются — контракт и доказательства остаются для аудита.
+С 2.8.30 guard и `task-close` смотрят git-историю: удаление зелёного
+`verify.json` или принятого `review.json` перед закрытием не помогает — успешная
+работа всё равно не закрывается без приёмки.
 
 ## Что внутри
 

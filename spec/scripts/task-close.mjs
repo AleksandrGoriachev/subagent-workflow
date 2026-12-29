@@ -38,10 +38,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   parseArgv, parseTaskMeta, readText, exists, writeJson, repoRoot, relPosix, toPosix,
-  isMainModule,
+  isMainModule, headCommit,
 } from './lib/common.mjs';
 import {
   CLOSURE_FILE, CLOSURE_VERSION, closureRefusal, successEvidenceFromDirectory,
+  historicalSuccessEvidence,
 } from './lib/closure-policy.mjs';
 
 export { CLOSURE_FILE, CLOSURE_VERSION };
@@ -125,7 +126,19 @@ export function closeTask(options) {
    * WF-P0-01: закрытие — не приёмка. Проверка не смотрит на guard.enabled:
    * выключенный панелью guard не делает успешную/high-risk работу бросовой.
    */
-  const successEvidence = successEvidenceFromDirectory(dir);
+  const currentEvidence = successEvidenceFromDirectory(dir);
+  const head = repo ? headCommit(repo) : null;
+  const history = head
+    ? historicalSuccessEvidence(repo, head, relPosix(repo, dir), { cache: new Map() })
+    : { applicable: false, evidence: [], at: null, error: null };
+  if (history.error) {
+    fail('не удалось проверить историю успеха (' + history.error + '): закрытие запрещено (fail-closed)');
+  }
+  const successEvidence = [...new Set([
+    ...currentEvidence,
+    ...history.evidence.map((item) => 'история'
+      + (history.at ? ' ' + String(history.at).slice(0, 12) : '') + ': ' + item),
+  ])];
   const refusal = closureRefusal({ meta, evidence: successEvidence });
   if (refusal) fail(refusal);
 

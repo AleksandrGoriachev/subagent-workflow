@@ -883,6 +883,27 @@ try {
   failed += 1;
   console.error('SELFTEST ERROR: ' + err.stack);
 }
+
+/*
+ * W7 (0278, R1 WF-P0-01): удаление признаков успеха не открывает закрытие
+ * без приёмки; guard/task-close смотрят историю. Проверка в штатном наборе.
+ */
+try {
+  const closureHistoryCheck = path.join(HERE, 'checks', 'closure-history-bypass.mjs');
+  if (fs.existsSync(closureHistoryCheck)) {
+    const timeoutMs = Number(process.env.WF_SELFTEST_CLOSURE_HISTORY_TIMEOUT_MS) || 600000;
+    const result = spawnSyncPipeFree(process.execPath, [closureHistoryCheck], { encoding: 'utf8', timeout: timeoutMs });
+    const hung = hungMessage(result, 'closure-history-bypass', timeoutMs);
+    if (hung) throw new Error(hung);
+    const out = String(result.stdout || '') + String(result.stderr || '');
+    report('W7: удаление признаков успеха не открывает закрытие без приёмки', result.status === 0 && /CLOSURE-HISTORY-BYPASS OK/.test(out), out);
+  } else {
+    report('W7: closure-history-bypass.mjs вне пакета — шаг не применим', true, 'SKIP: нет ' + closureHistoryCheck);
+  }
+} catch (err) {
+  failed += 1;
+  console.error('SELFTEST ERROR: ' + err.stack);
+}
 if (failed) {
   console.log('\nSELFTEST FAILED: ' + failed);
   process.exit(1);

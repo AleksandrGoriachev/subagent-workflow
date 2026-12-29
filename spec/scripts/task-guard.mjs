@@ -58,6 +58,7 @@ import {
   exists,
   fail,
   git,
+  headCommit,
   loadConfig,
   matchesAny,
   parseArgv,
@@ -67,6 +68,7 @@ import {
 } from './lib/common.mjs';
 import {
   closureInvalidReason,
+  historicalSuccessEvidence,
   successEvidence,
   successEvidenceFromDirectory,
 } from './lib/closure-policy.mjs';
@@ -178,6 +180,7 @@ function taskFromMeta(id, dir, meta, {
     protectedPaths: Array.isArray(meta.protectedPaths) ? meta.protectedPaths.map(String) : [],
     active: hasLock && !hasAcceptance && !closed,
     open: !hasAcceptance && !closed,
+    accepted: hasAcceptance === true,
     closed,
     newContract: newContract === true,
     /*
@@ -430,24 +433,38 @@ function coverageHit(rel, coverage, guard) {
  * 2.8.29 (0276): коммит, несущий closure.json недопустимого закрытия
  * (high-risk/успешная работа без acceptance.json), отклоняется. Запись не
  * становится «приёмкой» и не прикрывается меткой обхода.
+ *
+ * 2.8.30 (0278, R1): для closure.json проверяется ещё и история от контракта
+ * до ревизии — удаление зелёного verify/принятого review не открывает закрытие.
  */
-function closureViolationsOf(paths, coverage) {
+function closureViolationsOf(paths, coverage, context = null) {
   const list = [];
   const set = new Set(Array.isArray(paths) ? paths : []);
+  const ctx = context && typeof context === 'object' ? context : {};
+  const cache = ctx.cache instanceof Map ? ctx.cache : null;
   for (const task of coverage.tasks) {
-    if (!task.closureInvalid) continue;
+    if (task.accepted) continue;
     const target = task.dir + '/closure.json';
-    if (set.has(target)) {
-      list.push({ path: target, task: task.id, reason: task.closureInvalid });
+    if (!set.has(target)) continue;
+    let reason = task.closureInvalid;
+    if (!reason && ctx.repo && ctx.rev) {
+      const history = historicalSuccessEvidence(ctx.repo, ctx.rev, task.dir, { cache });
+      if (history.error) {
+        reason = 'история успеха недоступна (' + history.error + '): закрытие запрещено (fail-closed)';
+      } else if (history.evidence.length > 0) {
+        reason = 'история: ' + history.evidence.join('; ')
+          + (history.at ? ' (коммит ' + String(history.at).slice(0, 12) + ')' : '');
+      }
     }
+    if (reason) list.push({ path: target, task: task.id, reason });
   }
   return list;
 }
 
-function evaluate(paths, coverage, guard) {
+function evaluate(paths, coverage, guard, context = null) {
   const covered = [];
   const uncovered = [];
-  const closureViolations = closureViolationsOf(paths, coverage);
+  const closureViolations = closureViolationsOf(paths, coverage, context);
   const refused = new Set(closureViolations.map((item) => item.path));
   for (const rel of paths) {
     if (refused.has(rel)) {
@@ -526,7 +543,8 @@ function evaluateCommit(repo, config, guard, rev, cache) {
   const message = commitMessage(repo, rev);
   const paths = commitPaths(repo, rev);
   const coverage = coverageFromCommit(repo, config, rev, cache);
-  const closureViolations = closureViolationsOf(paths, coverage);
+  const historyContext = { repo, rev, cache };
+  const closureViolations = closureViolationsOf(paths, coverage, historyContext);
   if (hasMarker(message, guard.bypassMarker)) {
     /*
      * 0109 (WC-75): метка обхода действует только на документацию. Коммит,
@@ -550,7 +568,7 @@ function evaluateCommit(repo, config, guard, rev, cache) {
     }
     return { rev, message, bypass: true, covered: paths.map((p) => ({ path: p, by: 'bypass' })), uncovered: [] };
   }
-  const result = evaluate(paths, coverage, guard);
+  const result = evaluate(paths, coverage, guard, historyContext);
   return {
     rev,
     message,
@@ -695,7 +713,8 @@ function auditStaged(repo, config, guard) {
   /* 0139/2.6.110: аудит показывает то же покрытие, что и --staged: контракт нового задания. */
   const paths = stagedPaths(repo);
   const coverage = coverageFromWorktree(repo, config, { staged: new Set(paths) });
-  const result = evaluate(paths, coverage, guard);
+  const historyContext = { repo, rev: headCommit(repo), cache: new Map() };
+  const result = evaluate(paths, coverage, guard, historyContext);
   const lines = ['task-guard: аудит индекса (сообщение создаваемого коммита здесь недоступно — его видит commit-msg)'];
   for (const rel of result.uncovered) lines.push('  не покрыт: ' + rel);
   lines.push('  итог: покрыто ' + result.covered.length + ', не покрыто ' + result.uncovered.length);
@@ -768,7 +787,8 @@ function main() {
     const paths = stagedPaths(repo);
     const message = typeof argv.message === 'string' ? argv.message : '';
     const coverage = coverageFromWorktree(repo, config, { staged: new Set(paths) });
-    const closureViolations = closureViolationsOf(paths, coverage);
+    const historyContext = { repo, rev: headCommit(repo), cache: new Map() };
+    const closureViolations = closureViolationsOf(paths, coverage, historyContext);
     if (hasMarker(message, guard.bypassMarker)) {
       /* 0109 (WC-75): та же проверка, что и для готовых коммитов: метка не прикрывает код. */
       const verdict = bypassViolation(paths);
@@ -792,7 +812,7 @@ function main() {
      * 0139/2.6.110: индексу передаём набор путей, чтобы coverageFromWorktree
      * увидел контрактный коммит нового задания и его protectedPaths.
      */
-    const result = evaluate(paths, coverage, guard);
+    const result = evaluate(paths, coverage, guard, historyContext);
     if (result.uncovered.length === 0 && result.closureViolations.length === 0) return 0;
     printStagedUncovered(repo, result, guard, contractsOf(coverage), taskDiagnostics(repo, config, paths));
     if (result.closureViolations.length > 0) return 1;

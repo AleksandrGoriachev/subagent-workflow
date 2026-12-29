@@ -13,14 +13,22 @@
  * Брошенные low/medium без этих признаков закрываются штатно. Функции чистые
  * настолько, насколько возможно: task-close читает каталог, task-guard — blobs
  * коммита; правила одни и те же.
+ *
+ * 2.8.30 (0278, R1 WF-P0-01): признаки успеха ищутся не только в текущем
+ * дереве, но и в истории git от контракта до проверяемой ревизии. Удаление
+ * зелёного verify или принятого review перед closure не открывает закрытие.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { normalizeReviewer } from './review-receipt.mjs';
+import { git } from './common.mjs';
 
 export const CLOSURE_FILE = 'closure.json';
 export const CLOSURE_VERSION = 1;
 export const VERIFY_ARTIFACTS = ['verify.json', 'verify.executor.json'];
+export const EVIDENCE_ARTIFACTS = [
+  'verify.json', 'verify.executor.json', 'review.json', 'review.receipt.json',
+];
 
 /** Зелёный verify: allPassed=true или (если поля нет) failed=0 при executed>0. */
 export function verifyPassed(record) {
@@ -71,6 +79,65 @@ export function successEvidenceFromDirectory(taskDir) {
     return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/u, ''));
   };
   return successEvidence({ read });
+}
+
+/**
+ * 2.8.30 (0278): признаки успеха в дереве конкретной ревизии. Читает только
+ * четыре артефакта успеха; ошибка чтения/JSON не считается доказательством.
+ */
+export function successEvidenceFromCommit(repo, rev, taskRel, gitFn = git) {
+  const base = String(taskRel || '').replace(/\\/gu, '/').replace(/\/+$/u, '');
+  if (base === '' || !repo || !rev) return [];
+  const read = (name) => {
+    const result = gitFn(repo, ['show', rev + ':' + base + '/' + name]);
+    if (result.exitCode !== 0) return null;
+    try { return JSON.parse(String(result.stdout || '').replace(/^\uFEFF/u, '')); } catch { return null; }
+  };
+  return successEvidence({ read });
+}
+
+/**
+ * Признаки успеха в истории от контракта до ревизии. Смотрим коммиты, которые
+ * трогали четыре артефакта успеха, и проверяем дерево каждого. Так ловится и
+ * удаление в том же коммите, что closure, и удаление отдельным коммитом.
+ *
+ * Возвращает { applicable, evidence[], at, error }. applicable=false — это не
+ * git-репозиторий (не ошибка); error применим только к git-репозиторию и
+ * означает отказ проверки (вызывающий обязан трактовать fail-closed).
+ */
+export function historicalSuccessEvidence(repo, rev, taskRel, { gitFn = git, cache = null } = {}) {
+  if (!rev || !repo) return { applicable: false, evidence: [], at: null, error: null };
+  const probe = gitFn(repo, ['rev-parse', '--is-inside-work-tree']);
+  if (probe.exitCode !== 0 || String(probe.stdout || '').trim() !== 'true') {
+    return { applicable: false, evidence: [], at: null, error: null };
+  }
+  const base = String(taskRel || '').replace(/\\/gu, '/').replace(/\/+$/u, '');
+  if (base === '') return { applicable: true, evidence: [], at: null, error: 'путь задания не определён' };
+  const key = 'history:' + String(rev) + ':' + base;
+  if (cache instanceof Map && cache.has(key)) return cache.get(key);
+  const files = EVIDENCE_ARTIFACTS.map((name) => base + '/' + name);
+  const log = gitFn(repo, ['log', '--format=%H', String(rev), '--', ...files]);
+  let result;
+  if (log.exitCode !== 0) {
+    result = {
+      applicable: true,
+      evidence: [],
+      at: null,
+      error: 'git log ' + String(rev).slice(0, 12) + ' завершился с кодом ' + log.exitCode,
+    };
+  } else {
+    result = { applicable: true, evidence: [], at: null, error: null };
+    const commits = String(log.stdout || '').split(/\r?\n/u).map((line) => line.trim()).filter(Boolean);
+    for (const sha of commits) {
+      const evidence = successEvidenceFromCommit(repo, sha, base, gitFn);
+      if (evidence.length > 0) {
+        result = { applicable: true, evidence, at: sha, error: null };
+        break;
+      }
+    }
+  }
+  if (cache instanceof Map) cache.set(key, result);
+  return result;
 }
 
 /**
