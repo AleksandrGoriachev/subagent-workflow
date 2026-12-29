@@ -1,6 +1,6 @@
 # Изменения
 
-## 2.8.32 — 2026-12-29 (панель 0.9.46) — update-guard считает terminal-задачи REGISTRY и closure cancelled (0280)
+## 2.8.32 — 2026-12-29 (панель 0.9.47) — update-guard считает terminal-задачи REGISTRY и closure cancelled (0280/0282)
 
 - **REGISTRY как дополнительный источник terminal.** `tasksInProgress`/`isFinished`
   в `plugin/lib/deploy.js` опционально читают `docs/tasks/REGISTRY.json`
@@ -18,7 +18,14 @@
   cancelled/absorbed без closure, superseded/closed, closure cancelled,
   active/open, отсутствие REGISTRY, битый/мусорный REGISTRY, реальные
   task.md/acceptance/closure. 54 задачи Structure не переразмечаются.
-- **Версии.** `VERSION`/`package.json` — 2.8.32; панель 0.9.46.
+- **Панель 0.9.47 (0282).** `PLUGIN_VERSION`, `plugin/package.json` и корневой
+  `dshPanelVersion` согласованы на 0.9.47 (пре-существующий 0.9.41 исправлен);
+  движок остаётся 2.8.32. `/api/plugin/update` принимает релизный ассет 0.9.47
+  поверх профиля 0.9.46 (`compareVersions(0.9.47, 0.9.46) > 0`); проверка —
+  `plugin/test/panel-version-update.test.mjs` (копия старого профиля, без
+  реального обновления). W7 `spec/checks/panel-version.mjs` включена в
+  selftest/CI.
+- **Версии.** `VERSION`/`package.json` — 2.8.32; панель 0.9.47.
 
 ## 2.8.31 — 2026-12-29 (панель 0.9.46) — grandfathering legacy high-risk-приёмок без review (маркер поколения, 0279)
 

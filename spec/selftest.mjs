@@ -925,6 +925,28 @@ try {
   failed += 1;
   console.error('SELFTEST ERROR: ' + err.stack);
 }
+
+/*
+ * W7 (0282): версии панели согласованы (PLUGIN_VERSION, plugin/package.json,
+ * dshPanelVersion) и TOOL выводится из PLUGIN_VERSION. Проверка обязана
+ * исполняться штатным набором, иначе дрейф снова пройдёт молча.
+ */
+try {
+  const panelVersionCheck = path.join(HERE, 'checks', 'panel-version.mjs');
+  if (fs.existsSync(panelVersionCheck)) {
+    const timeoutMs = Number(process.env.WF_SELFTEST_PANEL_VERSION_TIMEOUT_MS) || 120000;
+    const result = spawnSyncPipeFree(process.execPath, [panelVersionCheck], { encoding: 'utf8', timeout: timeoutMs });
+    const hung = hungMessage(result, 'panel-version', timeoutMs);
+    if (hung) throw new Error(hung);
+    const out = String(result.stdout || '') + String(result.stderr || '');
+    report('W7: версии панели согласованы', result.status === 0 && /PANEL OK c1/.test(out), out);
+  } else {
+    report('W7: panel-version.mjs вне пакета — шаг не применим', true, 'SKIP: нет ' + panelVersionCheck);
+  }
+} catch (err) {
+  failed += 1;
+  console.error('SELFTEST ERROR: ' + err.stack);
+}
 if (failed) {
   console.log('\nSELFTEST FAILED: ' + failed);
   process.exit(1);

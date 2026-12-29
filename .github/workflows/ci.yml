@@ -57,6 +57,8 @@ jobs:
         run: node spec/checks/job-runner.mjs c1 && node spec/checks/job-runner.mjs c2 && node spec/checks/job-runner.mjs c3 && node spec/checks/job-runner.mjs c4 && node spec/checks/job-runner.mjs c5
       - name: panel-deploy — развёртывание движка из панели (0015)
         run: node spec/checks/panel-deploy.mjs
+      - name: panel-version — версии панели согласованы (0136/0282)
+        run: node spec/checks/panel-version.mjs
       - name: engine-root — внешний движок для воркспейса без спеки (0034)
         run: node spec/checks/engine-root.mjs
       - name: update-flow — обновление движка из панели (0026)

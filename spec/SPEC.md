@@ -759,7 +759,13 @@ deny целиком) и M7a/M7b (чистое чтение — allow), FD5 не�
 REGISTRY игнорируется, мусорные записи в корректном массиве — поштучно. Активная задача
 и `allowInProgress` не ослабляются; 54 исторические задачи Structure не
 переразмечаются. Проверка — W7 `plugin/test/update-guard-registry.test.mjs` в штатном
-plugin-test/CI; версия 2.8.32, панель 0.9.46.
+plugin-test/CI; версия движка 2.8.32. Панель поднята до **0.9.47** (0282):
+`PLUGIN_VERSION`, `plugin/package.json` и корневой `dshPanelVersion` согласованы
+(пре-существующий 0.9.41 исправлен); авто-обновление профиля 0.9.46 на релизный
+ассет 0.9.47 разрешено (`compareVersions(0.9.47, 0.9.46) > 0`). W7
+`spec/checks/panel-version.mjs` включена в selftest и CI; route-тест
+`plugin/test/panel-version-update.test.mjs` проверяет `/api/plugin/update` на
+копии старого профиля без реального обновления.
 
 Версия 2.8.31: grandfathering legacy high-risk-приёмок без review (0279). Критерий
 поколения не требует инвентаря и нового поля: новые acceptance получают в существующем
