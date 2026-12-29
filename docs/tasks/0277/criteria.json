@@ -1,0 +1,120 @@
+{
+  "task": "0277",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": ["C1", "C2", "C3", "C4", "C5"],
+    "mustPass": ["C6"],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "CLOSURE-BYPASS FAIL",
+      "C2": "HUMAN-SIGNOFF FAIL",
+      "C3": "SELFTEST FAILED",
+      "C4": "CLOSURE-ACCOUNTING FAIL",
+      "C5": "VERSION OK: 2.8.28"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "W7: high-risk/успешные работы не закрываются без приёмки; guard fail-closed; W7 в штатном прогоне",
+      "command": "node spec/checks/closure-bypass.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-close.mjs",
+        "spec/scripts/task-guard.mjs",
+        "spec/scripts/lib/closure-policy.mjs",
+        "spec/checks/closure-bypass.mjs",
+        "spec/selftest.mjs",
+        ".github/workflows/ci.yml"
+      ],
+      "timeoutMs": 600000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "CLOSURE-BYPASS OK"
+      },
+      "tags": ["fast", "behavior", "negative"]
+    },
+    {
+      "id": "C2",
+      "title": "W7: high-risk принимается только с независимым ревью и подписанной human-приёмкой",
+      "command": "node spec/checks/human-signoff.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-accept.mjs",
+        "spec/scripts/task-check-acceptance.mjs",
+        "spec/checks/human-signoff.mjs"
+      ],
+      "timeoutMs": 600000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "HUMAN-SIGNOFF OK"
+      },
+      "tags": ["fast", "negative", "behavior"]
+    },
+    {
+      "id": "C3",
+      "title": "selftest движка зелёный (включая W7 closure-bypass и human-signoff)",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": ["spec/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C4",
+      "title": "Закрытие брошенных заданий, аудит и запрет удаления контракта/доказательств",
+      "command": "node spec/checks/closure-accounting.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-close.mjs",
+        "spec/scripts/task-guard.mjs",
+        "spec/scripts/lib/closure-policy.mjs",
+        "spec/checks/closure-accounting.mjs"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "closure-accounting: OK"
+      },
+      "tags": ["fast", "negative"]
+    },
+    {
+      "id": "C5",
+      "title": "Версия 2.8.29 согласована; панель 0.9.46",
+      "command": "node tools/check-version.mjs",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json",
+        "README.md",
+        "spec/SPEC.md",
+        "CHANGELOG.md",
+        "plugin/package.json",
+        "plugin/lib/compat.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "VERSION OK: 2.8.29"
+      },
+      "tags": ["fast"]
+    },
+    {
+      "id": "C6",
+      "title": "Полный набор плагина зелёный (панель не менялась)",
+      "command": "node plugin/tools/test.mjs",
+      "cwd": ".",
+      "covers": ["plugin/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": ["slow"]
+    }
+  ]
+}
