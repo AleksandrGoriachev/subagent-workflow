@@ -64,6 +64,28 @@
           ]
         }
       ]
+    },
+    {
+      "task": "0279",
+      "facts": "docs/facts/0279.jsonl",
+      "reason": "два промежуточных verify 0279 упали на C4 из-за средового таймингового флейка plugin-теста tasks-nonblocking (1970/2361 мс при пороге 1500); тот же тест падал и на базе 8762428 у judge (2999 мс); plugin/** в 0279 не менялся, на тихой машине и в финальном verify/accept C4 зелёный 6/6; журнал append-only — failed-доказательства сохранены",
+      "by": "lead (координатор)",
+      "at": "2026-12-29T16:43:00+03:00",
+      "conflicts": [
+        {
+          "gate": "verify",
+          "exits": [
+            0,
+            1
+          ],
+          "evidence": [
+            "0de553ac96d5ad4362367f060f588328bfea4c6b5a77029fe83b35248eefa3b8",
+            "5c2d79135f10cc7796dfc50329678b050c106d0af90d8f5c1f7722ffd6026315",
+            "dc00cfdeb3546cbc81f214a6cc97dfd13037f1ea1656a043545a1d13e43873bc",
+            "e6abd9efd6ab02a770de90fcf5ce717cc459f0d504875972d95e29f84b7a8bd1"
+          ]
+        }
+      ]
     }
   ]
 }
