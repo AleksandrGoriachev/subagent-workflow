@@ -1,10 +1,10 @@
 {
   "version": 4,
   "kind": "verify",
-  "acceptanceNonce": null,
-  "runKind": "self",
+  "acceptanceNonce": "9118ef3ac0fc8fed39ec0c078fd9efaa",
+  "runKind": "accept",
   "task": "0279",
-  "createdAt": "2026-12-29T13:22:52.774Z",
+  "createdAt": "2026-12-29T13:37:11.161Z",
   "headSha": "87624282cb27d7d3ec609ba5961182d742699bcc",
   "vcs": "git",
   "contractCommit": "87624282cb27d7d3ec609ba5961182d742699bcc",
@@ -12,55 +12,11 @@
   "criteriaJsonSha256": "6eda1fc49f5dd674ff4859090ee6b794af7c6529f1f007f0b6f94243e4a456bb",
   "taskFileSha256": "a7ba1e0cb6cd1aaee9c1c116ddb96cf95b7fd4ae313738b46801a288bf6ead4c",
   "changedPaths": [
-    ".github/workflows/ci.yml",
-    "CHANGELOG.md",
-    "README.md",
-    "VERSION",
-    "docs/tasks/0279/criteria.lock",
-    "docs/tasks/0279/executor-run.json",
-    "docs/tasks/0279/gates.jsonl",
-    "docs/tasks/0279/gates.jsonl.tip",
-    "docs/tasks/0279/red.json",
-    "docs/tasks/0279/verify.json",
-    "package.json",
-    "spec/SPEC.md",
-    "spec/scripts/lib/acceptance-policy.mjs",
-    "spec/scripts/task-accept.mjs",
-    "spec/scripts/task-check-acceptance.mjs",
-    "spec/selftest.mjs"
+    "docs/tasks/0279/verify.executor.json"
   ],
   "coverage": {
     "declared": 20,
-    "covered": [
-      {
-        "path": ".github/workflows/ci.yml",
-        "criterion": "C1"
-      },
-      {
-        "path": "VERSION",
-        "criterion": "C3"
-      },
-      {
-        "path": "package.json",
-        "criterion": "C3"
-      },
-      {
-        "path": "spec/scripts/lib/acceptance-policy.mjs",
-        "criterion": "C1"
-      },
-      {
-        "path": "spec/scripts/task-accept.mjs",
-        "criterion": "C1"
-      },
-      {
-        "path": "spec/scripts/task-check-acceptance.mjs",
-        "criterion": "C1"
-      },
-      {
-        "path": "spec/selftest.mjs",
-        "criterion": "C1"
-      }
-    ],
+    "covered": [],
     "uncovered": [],
     "mode": "fail",
     "warnings": []
@@ -78,7 +34,7 @@
       "id": "C1",
       "command": "node spec/checks/acceptance-grandfathering.mjs",
       "exitCode": 0,
-      "durationMs": 6531,
+      "durationMs": 2225,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -92,7 +48,7 @@
       "id": "C2",
       "command": "node spec/selftest.mjs",
       "exitCode": 0,
-      "durationMs": 40086,
+      "durationMs": 38399,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -106,7 +62,7 @@
       "id": "C3",
       "command": "node tools/check-version.mjs",
       "exitCode": 0,
-      "durationMs": 122,
+      "durationMs": 62,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -120,7 +76,7 @@
       "id": "C4",
       "command": "node plugin/tools/test.mjs",
       "exitCode": 0,
-      "durationMs": 41796,
+      "durationMs": 40838,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -134,7 +90,7 @@
       "id": "C5",
       "command": "node spec/checks/human-signoff.mjs",
       "exitCode": 0,
-      "durationMs": 14323,
+      "durationMs": 12144,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -148,7 +104,7 @@
       "id": "C6",
       "command": "node spec/checks/acceptance-record.mjs",
       "exitCode": 0,
-      "durationMs": 5089,
+      "durationMs": 4253,
       "passed": true,
       "timedOut": false,
       "checkDefect": null,
@@ -220,8 +176,30 @@
     "log": "red.log"
   },
   "changes": "own-uncommitted",
-  "headAtVerify": "87624282cb27d7d3ec609ba5961182d742699bcc",
-  "headDrift": null,
+  "headAtVerify": "f427a900c7e5c8a822eb2086b10e2f9cc520f783",
+  "headDrift": {
+    "from": "87624282cb27d7d3ec609ba5961182d742699bcc",
+    "to": "f427a900c7e5c8a822eb2086b10e2f9cc520f783",
+    "foreignCommits": 0,
+    "paths": [
+      ".github/workflows/ci.yml",
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "docs/tasks/0279/criteria.lock",
+      "docs/tasks/0279/executor-run.json",
+      "docs/tasks/0279/gates.jsonl",
+      "docs/tasks/0279/gates.jsonl.tip",
+      "docs/tasks/0279/red.json",
+      "docs/tasks/0279/verify.json",
+      "package.json",
+      "spec/SPEC.md",
+      "spec/scripts/lib/acceptance-policy.mjs",
+      "spec/scripts/task-accept.mjs",
+      "spec/scripts/task-check-acceptance.mjs",
+      "spec/selftest.mjs"
+    ]
+  },
   "worktreeDigest": "866dc52be8eff6f7f08fbc412c1857aae9bcfaac2ad6ebf040c91e9e5e018f48",
   "log": "verify.log"
 }
