@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "task": "0276",
+  "status": "superseded",
+  "reason": "red не доказан: причина C5 ожидала VERSION MISMATCH, а check-version на базе 2.8.28 печатает VERSION OK: 2.8.28 и выходит 0; критерий исправлен и переиздан как 0277",
+  "by": "session-655b0331-9bcb-4724-9cf6-245a8ac99457",
+  "at": "2026-12-29T10:49:06.106Z",
+  "successor": "0277",
+  "evidence": []
+}
