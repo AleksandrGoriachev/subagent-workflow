@@ -1,0 +1,193 @@
+{
+  "version": 4,
+  "kind": "verify",
+  "acceptanceNonce": null,
+  "runKind": "self",
+  "task": "0282",
+  "createdAt": "2026-12-29T14:35:56.455Z",
+  "headSha": "fbea5e967a3c266930db8542856fc703b1330b13",
+  "vcs": "git",
+  "contractCommit": "fbea5e967a3c266930db8542856fc703b1330b13",
+  "criteriaSha256": "8bf0d3716bde51a0cd4483f9b37598c6a67d6af5cd1038e8701eaa987a810703",
+  "criteriaJsonSha256": "04e7e4825bc488abc47b3e0de35d7ec69ac21d04c6bc8d4800dcf8298d0ed443",
+  "taskFileSha256": "b19de35dc4ca1e8f64d20fff53438b7a6adaca14688253bfe3651d45aab5b31c",
+  "changedPaths": [],
+  "coverage": {
+    "declared": 20,
+    "covered": [],
+    "uncovered": [],
+    "mode": "fail",
+    "warnings": []
+  },
+  "effects": {
+    "required": false,
+    "checked": false,
+    "mode": "fail",
+    "declared": [],
+    "links": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/panel-version.mjs",
+      "exitCode": 0,
+      "durationMs": 58,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "fee12630fb9d29564710c7b649a9075ed941f22ac568281bd78831cf65cb3b2f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PANEL OK c1\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C2",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 0,
+      "durationMs": 63317,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "71d668a9e6b71c3aac523cb17c50ab9188dbaf48eb40d688f6398d02ecf40b73",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "plugin test: 63 файл(ов)\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C3",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 59,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "9176f9064c61cd166a1227af369fe9c2c8bc7f22bfbda88eb45deb38e4db9e19",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  VERSION                       — 2.8.32\nPASS  package.json                  — 2.8.32\nPASS  README.md                     — # subagent-workflow 2.8.32 — полный пакет делегирования и приёмки\nPASS  spec/SPEC.md                  — Версия: 2.8.32. Дата: 2026-12-29.\nPASS  spec/scripts/lib/common.mjs   — subagent-workflow/2.8.32\nPASS  CHANGELOG.md                  — ## 2.8.32 — 2026-12-29 (панель 0.9.47) — update-guard считает terminal-задачи REGISTRY и closure cancelled (0280/0282)\nPASS  spec/SPEC.md (раздел)         — есть абзац «Версия 2.8.32:»\nPASS  plugin/package.json           — 0.9.47\nплагин — 0.9.47\n\nVERSION OK: 2.8.32\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C4",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 61528,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "9f05a329773fd037998d97b24d3b6c2fbd9327d5d99f40d747f0fd7ca42a865d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS  regress: medium без красного — нарушение\nPASS  regress: low без красного и без обхода — нарушение\nPASS  regress: low + allowMissingRed — законный долг\nPASS  regress: запись v3 — legacy\nPASS  regress: подпись не сходится — untrusted\nPASS  regress: свежий красный — ok\nPASS  regress: красный от другого контракта — нарушение\nPASS  regress: baseline просрочен\nPASS  regress: baseline находит запись по задаче и статусу\nPASS  secrets: контекстная строка диффа не сканируется\nPASS  secrets: добавленная строка диффа сканируется\nPASS  secrets: удалённая строка диффа не сканируется\nPASS  secrets: заголовок +++ не считается добавленной строкой\nPASS  secrets: i18n-ключ не считается секретом\nPASS  secrets: добавленный секрет ловится\nPASS  regress: задача из baseline с регрессом всё равно валит прогон\nPASS  regress: погашенный долг валит только при --strict и просрочке\nPASS  regress: нарушение не гасится baseline\nPASS  regress: --write-baseline берёт только законный долг\nPASS  regress: нарушения попадают в baseline только с --include-violations\nPASS  запись medium с отдельной сессией принимается\nPASS  подмена поля ломает подпись\nPASS  запись v3 принимается как legacy\nPASS  самоприёмка (сессия = issuedBy) отклоняется\nPASS  medium без аттестованной сессии отклоняется\nPASS  declared-актор не проходит для medium\nPASS  high-risk с ключом агента отклоняется\nPASS  high-risk с человеческим ключом принимается\nPASS  high-risk human без блока human отклоняется\nPASS  low с declared-актором принимается\nPASS  актор harness: env / separate-session\nPASS  актор runner: env / separate-session\nPASS  актор ci: declared / declared\nPASS  актор manual: declared / declared\nPASS  пустое окружение: none/declared, сессии и источника нет\nPASS  legacy-конфиг: primary → harness, fallback → manual\nPASS  legacy-конфиг не меняет поведения: env/separate-session и declared\nPASS  конфиг без legacy-полей не падает: дефолты подставлены\nPASS  неизвестный вид источника: ошибка конфига, а не сессия\nPASS  модель берётся из modelSources, без них — unknown\nPASS  запись с источником runner и separate-session принимается\nPASS  источник ci с уровнем separate-session отклоняется\nPASS  запись v5 с assumed-решением принимается, но releaseReady=false\nPASS  releaseReady=true при assumed-решениях отклоняется\nPASS  спрятанный assumed ловится по контракту\nPASS  красный прогон от другого контракта отклоняется\nPASS  запись со ссылкой на отсутствующий attack.json отклоняется\nPASS  metadata-коммит с правкой кода отклоняется\nPASS  acceptance внутри кандидата отклоняется\nPASS  U1: решение ссылается на измеритель — связь есть\nPASS  U2: решение ссылается на носитель — связь есть\nPASS  U3: решение вне цепи эффекта — ошибка с именем решения и цепи\nPASS  U4: наружу выходит только несвязанное решение\nPASS  U5: внутреннее решение вне цепи — не нарушение\nPASS  U6: доказательство спецификацией — не применимо\nPASS  U7: manual-критерий — человеческое доказательство, не применимо\nPASS  U8a: mechanical user-visible без эффекта — required ловит, consistency молчит\nPASS  U8b: mechanical user-visible вне цепи — consistency не применяется\nPASS  U9: решений нет — правило молчит, checked=false\nPASS  U10: решение входит во вторую цепь — pass\nPASS  U11: мусор в decisions не роняет проверку\nPASS  U12: невалидный эффект не даёт каскада consistency\nPASS  R1: согласованная запись принимается\nPASS  R2: ok=false при согласованном контракте — расхождение записи\nPASS  R4: links не совпадают с контрактом\nPASS  R5: запись без блока (до 2.4.0) не ломается\nPASS  R6: запись без блока и без флага не ломается\nPASS  R3a: policy.decisions=fail валит несогласованную запись\nPASS  R3b: policy.decisions=warn — предупреждение, запись принимается\nPASS  TOOL совпадает с VERSION\nPASS  doctor: без задач risk: high про ключ human-* молчит\nPASS  doctor: задача risk: high включает предупреждение о human-*\nPASS  W5: обращений в чужие воркспейсы без разрешения нет\nPASS  CORPUS: пять закреплённых задач остаются accepted\nPASS  SHADOW: расхождения тен\n…[truncated 1689 chars]",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C5",
+      "command": "node spec/checks/deploy-safety.mjs",
+      "exitCode": 0,
+      "durationMs": 13426,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "cb5a7819ad4e5cf08f5a650bcee1ae02bb86c55262aca6b72456540143aaba58",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS deploy A: глобальный ключ не тронут\nPASS deploy A: ключ проекта в корне проекта\nPASS deploy B: ключ A сохранился\nPASS init: сломанный конфиг не оставляет VERSION\nPASS api /workflow/api/guard: text/plain отклонён\nPASS api /workflow/api/guard: чужой Origin отклонён\nPASS api /workflow/api/deploy: text/plain отклонён\nPASS api /workflow/api/deploy: чужой Origin отклонён\nPASS VERSION: версия читается\nPASS VERSION совпадает с package.json спеки\nPASS плагин: package.json совпадает с compat.PLUGIN_VERSION\nPASS SPEC: абзац «Версия 2.8.32:»\n\nDEPLOY SAFETY OK\n",
+      "stderrPreview": ""
+    },
+    {
+      "id": "C6",
+      "command": "node spec/checks/update-flow.mjs",
+      "exitCode": 0,
+      "durationMs": 13355,
+      "passed": true,
+      "timedOut": false,
+      "checkDefect": null,
+      "reasons": [],
+      "stdoutSha256": "533bae11a4f840d68d3a8f1151cb52ec1f45bfcfdcc1e387cc4126c931b6fd6e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutPreview": "PASS deploy: экспорт updateWorkflow\nPASS deploy: экспорт tasksInProgress\nPASS deploy старой версии 2.6.0\nPASS update: незавершённое задание блокирует\nPASS update: allowInProgress обновляет до 2.8.32\nPASS update: ключи проекта не изменились\nPASS update: глобальный ключ не создан\nPASS update: повтор — up-to-date\nPASS update: журнал развёртывания\nPASS api update: без confirm — 400\nPASS api update: text/plain — 415\nPASS api update: чужой Origin — 403\nPASS плагин: версия совпадает с compat.PLUGIN_VERSION\nPASS LICENSE в files\nPASS LICENSE существует\n\nUPDATE FLOW OK\n",
+      "stderrPreview": ""
+    }
+  ],
+  "executed": 6,
+  "failed": 0,
+  "manualSkipped": 0,
+  "allPassed": true,
+  "violations": [],
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "fbea5e967a3c266930db8542856fc703b1330b13",
+    "contractCommit": "fbea5e967a3c266930db8542856fc703b1330b13",
+    "criteriaJsonSha256": "04e7e4825bc488abc47b3e0de35d7ec69ac21d04c6bc8d4800dcf8298d0ed443",
+    "failed": 1,
+    "failedIds": [
+      "C1"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1"
+      ],
+      "mustPass": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 1,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    },
+    "bypasses": {
+      "allowDirty": false,
+      "allowBaseMismatch": false
+    },
+    "log": "red.log"
+  },
+  "changes": "own-uncommitted",
+  "headAtVerify": "0251c6485483b745293eb47ac2ed60485cdc54b6",
+  "headDrift": {
+    "from": "fbea5e967a3c266930db8542856fc703b1330b13",
+    "to": "0251c6485483b745293eb47ac2ed60485cdc54b6",
+    "foreignCommits": 0,
+    "paths": [
+      ".github/workflows/ci.yml",
+      "CHANGELOG.md",
+      "README.md",
+      "docs/tasks/0282/criteria.lock",
+      "docs/tasks/0282/executor-run.json",
+      "docs/tasks/0282/gates.jsonl",
+      "docs/tasks/0282/gates.jsonl.tip",
+      "docs/tasks/0282/red.json",
+      "docs/tasks/0282/verify.json",
+      "package.json",
+      "plugin/lib/compat.js",
+      "plugin/package.json",
+      "spec/SPEC.md",
+      "spec/selftest.mjs"
+    ]
+  },
+  "worktreeDigest": "f303dd57e92d6d5968f2314ebaa13c83148f3fc204b2f06f8c88ae31c7190c33",
+  "log": "verify.log"
+}
