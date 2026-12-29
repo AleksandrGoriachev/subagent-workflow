@@ -1,0 +1,115 @@
+{
+  "task": "0279",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": ["C1", "C3"],
+    "mustPass": ["C2", "C4", "C5", "C6"],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "ACCEPTANCE-GRANDFATHERING FAIL",
+      "C3": "VERSION OK: 2.8.30"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "W7: grandfathering legacy high-risk без review и строгие требования к новым",
+      "command": "node spec/checks/acceptance-grandfathering.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-accept.mjs",
+        "spec/scripts/task-check-acceptance.mjs",
+        "spec/scripts/lib/acceptance-policy.mjs",
+        "spec/checks/acceptance-grandfathering.mjs",
+        "spec/selftest.mjs",
+        ".github/workflows/ci.yml"
+      ],
+      "timeoutMs": 600000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "ACCEPTANCE-GRANDFATHERING OK"
+      },
+      "tags": ["fast", "behavior", "negative"]
+    },
+    {
+      "id": "C2",
+      "title": "selftest движка зелёный (включая новую W7)",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": ["spec/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C3",
+      "title": "Версия 2.8.31 согласована; панель 0.9.46",
+      "command": "node tools/check-version.mjs",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json",
+        "README.md",
+        "spec/SPEC.md",
+        "CHANGELOG.md",
+        "plugin/package.json",
+        "plugin/lib/compat.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "VERSION OK: 2.8.31"
+      },
+      "tags": ["fast"]
+    },
+    {
+      "id": "C4",
+      "title": "Полный набор плагина зелёный (панель не менялась)",
+      "command": "node plugin/tools/test.mjs",
+      "cwd": ".",
+      "covers": ["plugin/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C5",
+      "title": "High-risk human-приёмка 0273 и её проверка по-прежнему зелёные",
+      "command": "node spec/checks/human-signoff.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-accept.mjs",
+        "spec/scripts/task-check-acceptance.mjs",
+        "spec/checks/human-signoff.mjs"
+      ],
+      "timeoutMs": 600000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "HUMAN-SIGNOFF OK"
+      },
+      "tags": ["fast", "negative"]
+    },
+    {
+      "id": "C6",
+      "title": "Проверка записи приёмки не сломана",
+      "command": "node spec/checks/acceptance-record.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/scripts/task-check-acceptance.mjs",
+        "spec/checks/acceptance-record.mjs"
+      ],
+      "timeoutMs": 300000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "ACCEPTANCE RECORD OK"
+      },
+      "tags": ["fast", "negative"]
+    }
+  ]
+}
