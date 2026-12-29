@@ -1,0 +1,108 @@
+{
+  "task": "0283",
+  "setup": [],
+  "teardown": [],
+  "redExpect": {
+    "mustFail": ["C1", "C5"],
+    "mustPass": ["C2", "C3", "C4", "C6"],
+    "reasonWindow": 25,
+    "reasons": {
+      "C1": "PANEL FAIL c3",
+      "C5": "VERSION OK: 2.8.33"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "W7: panel-version c3 — согласованная копия проходит, подменённая отклоняется",
+      "command": "node spec/checks/panel-version.mjs c3",
+      "cwd": ".",
+      "covers": [
+        "spec/checks/panel-version.mjs",
+        ".github/workflows/ci.yml"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PANEL OK c3"
+      },
+      "tags": ["fast", "behavior", "negative"]
+    },
+    {
+      "id": "C2",
+      "title": "c1/c2 остаются зелёными",
+      "command": "node spec/checks/panel-version.mjs c1 && node spec/checks/panel-version.mjs c2",
+      "cwd": ".",
+      "covers": [
+        "spec/checks/panel-version.mjs"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "PANEL OK c2"
+      },
+      "tags": ["fast", "behavior"]
+    },
+    {
+      "id": "C3",
+      "title": "selftest зелёный, включая c3",
+      "command": "node spec/selftest.mjs",
+      "cwd": ".",
+      "covers": ["spec/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "SELFTEST OK"
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C4",
+      "title": "Полный набор плагина зелёный",
+      "command": "node plugin/tools/test.mjs",
+      "cwd": ".",
+      "covers": ["plugin/**"],
+      "timeoutMs": 1800000,
+      "expect": {
+        "exitCode": 0
+      },
+      "tags": ["slow"]
+    },
+    {
+      "id": "C5",
+      "title": "Версия 2.8.34 согласована; панель 0.9.47",
+      "command": "node tools/check-version.mjs",
+      "cwd": ".",
+      "covers": [
+        "VERSION",
+        "package.json",
+        "README.md",
+        "spec/SPEC.md",
+        "CHANGELOG.md",
+        "plugin/package.json",
+        "plugin/lib/compat.js"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "VERSION OK: 2.8.34"
+      },
+      "tags": ["fast"]
+    },
+    {
+      "id": "C6",
+      "title": "Литералы текущих версий в spec/checks не разошлись",
+      "command": "node spec/checks/version-drift.mjs",
+      "cwd": ".",
+      "covers": [
+        "spec/checks/panel-version.mjs"
+      ],
+      "timeoutMs": 120000,
+      "expect": {
+        "exitCode": 0,
+        "stdoutContains": "VERSION DRIFT OK"
+      },
+      "tags": ["fast", "negative"]
+    }
+  ]
+}
