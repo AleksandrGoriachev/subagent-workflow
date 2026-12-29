@@ -1,4 +1,4 @@
-# subagent-workflow 2.8.30 — полный пакет делегирования и приёмки
+# subagent-workflow 2.8.31 — полный пакет делегирования и приёмки
 
 [![ci](https://github.com/AleksandrGoriachev/subagent-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/AleksandrGoriachev/subagent-workflow/actions/workflows/ci.yml)
 
@@ -229,6 +229,12 @@ pre-receive и не защита от владельца машины. Метк�
 `--review` с `decision: "accepted"` и `releaseReady: true`, привязку к контракту и
 `review.receipt.json`. `--allow-unbound-review` для high-risk запрещён; затем
 запись подписывает человек своим ключом (`--human`).
+
+Legacy high-risk-записи без review не ломаются: запись без маркера поколения
+`acceptance-generation=2.8.31` в `notes` и без review-следов проходит
+`task-check-acceptance` с WARN grandfathering. Новые записи `task-accept` несут
+маркер; они и legacy-записи с любыми review-следами проверяются строго.
+Контракт и acceptance v6 при этом не меняются.
 
 ## Уровни независимости
 

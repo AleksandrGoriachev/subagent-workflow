@@ -904,6 +904,27 @@ try {
   failed += 1;
   console.error('SELFTEST ERROR: ' + err.stack);
 }
+
+/*
+ * W7 (0279): grandfathering legacy high-risk-приёмок без review и строгие
+ * требования к новым. Проверка обязана исполняться штатным набором.
+ */
+try {
+  const acceptanceGrandfatheringCheck = path.join(HERE, 'checks', 'acceptance-grandfathering.mjs');
+  if (fs.existsSync(acceptanceGrandfatheringCheck)) {
+    const timeoutMs = Number(process.env.WF_SELFTEST_ACCEPTANCE_GRANDFATHERING_TIMEOUT_MS) || 600000;
+    const result = spawnSyncPipeFree(process.execPath, [acceptanceGrandfatheringCheck], { encoding: 'utf8', timeout: timeoutMs });
+    const hung = hungMessage(result, 'acceptance-grandfathering', timeoutMs);
+    if (hung) throw new Error(hung);
+    const out = String(result.stdout || '') + String(result.stderr || '');
+    report('W7: grandfathering legacy high-risk без review', result.status === 0 && /ACCEPTANCE-GRANDFATHERING OK/.test(out), out);
+  } else {
+    report('W7: acceptance-grandfathering.mjs вне пакета — шаг не применим', true, 'SKIP: нет ' + acceptanceGrandfatheringCheck);
+  }
+} catch (err) {
+  failed += 1;
+  console.error('SELFTEST ERROR: ' + err.stack);
+}
 if (failed) {
   console.log('\nSELFTEST FAILED: ' + failed);
   process.exit(1);

@@ -29,7 +29,7 @@ import {
   policyEnforced,
   acceptorModelDeclaration,
 } from './lib/launch-evidence.mjs';
-import { reportReadGuard, reportReadRecord, actorModel } from './lib/acceptance-policy.mjs';
+import { reportReadGuard, reportReadRecord, actorModel, withAcceptanceGeneration } from './lib/acceptance-policy.mjs';
 import { evaluateAttack } from './lib/attack.mjs';
 import { detectActor, assessIndependence } from './actor.mjs';
 import { convertToWorkspace } from './facts-convert.mjs';
@@ -816,7 +816,7 @@ try {
         }
       : null,
     releaseReady,
-    notes: acceptanceNotes(argv.note, reworkReason),
+    notes: withAcceptanceGeneration(acceptanceNotes(argv.note, reworkReason)),
     ...(deviation !== '' ? { deviation } : {}),
   };
 
@@ -881,7 +881,7 @@ try {
   }
   body.worktree = worktree;
   if (extrasNote !== '') {
-    body.notes = acceptanceNotes(argv.note ? String(argv.note) + '; ' + extrasNote : extrasNote, reworkReason);
+    body.notes = withAcceptanceGeneration(acceptanceNotes(argv.note ? String(argv.note) + '; ' + extrasNote : extrasNote, reworkReason));
   }
   /*
    * 0011: запись текущего задания передаётся в кандидат явно — createCandidate

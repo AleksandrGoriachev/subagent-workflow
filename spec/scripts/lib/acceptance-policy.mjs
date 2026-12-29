@@ -67,3 +67,31 @@ export function actorModel(config = {}, env = {}) {
   if (fromConfig !== '') return fromConfig;
   return 'unknown';
 }
+
+/*
+ * 2.8.31 (0279): признак поколения acceptance-записей. Новые записи получают
+ * маркер в существующем строковом поле notes; старые записи его не имеют и
+ * считаются legacy. Нового поля и новой версии контракта не требуется:
+ * acceptance v6 и frozen workflow-readonly допускают notes как строку.
+ */
+export const ACCEPTANCE_GENERATION = '2.8.31';
+const GENERATION_RE = /(?:^|;\s*)acceptance-generation=([^\s;]+)/u;
+
+export function acceptanceGeneration(record) {
+  const notes = record && typeof record === 'object' && typeof record.notes === 'string'
+    ? record.notes
+    : '';
+  if (notes === '') return null;
+  const match = notes.match(GENERATION_RE);
+  return match ? match[1] : null;
+}
+
+export function withAcceptanceGeneration(notes, generation = ACCEPTANCE_GENERATION) {
+  const text = typeof notes === 'string' ? notes.trim() : '';
+  if (text !== '' && GENERATION_RE.test(text)) return text;
+  const value = typeof generation === 'string' && generation.trim() !== ''
+    ? generation.trim()
+    : ACCEPTANCE_GENERATION;
+  const marker = 'acceptance-generation=' + value;
+  return text === '' ? marker : text + '; ' + marker;
+}

@@ -1,5 +1,28 @@
 # Изменения
 
+## 2.8.31 — 2026-12-29 (панель 0.9.46) — grandfathering legacy high-risk-приёмок без review (маркер поколения, 0279)
+
+- **Критерий поколения без инвентаря и нового поля.** `task-accept` пишет в
+  существующее строковое поле `notes` маркер `acceptance-generation=2.8.31`
+  (в обе ветки формирования notes). Записи без маркера — legacy независимо от
+  даты; старый харнесс, принявший high-risk после 2.8.29, тоже не имеет маркера.
+  Контракт `workflow-readonly` 1.0.0/1.1.0, acceptance v6 и JSON-схема не
+  меняются: `notes` уже разрешено схемой и входит в подпись.
+- **Grandfathering только для review-политики.** Legacy high-risk без маркера и
+  без review-следов проходит `task-check-acceptance` с явным WARN
+  grandfathering. Если маркер есть или присутствуют
+  `review`/`reviewBinding.bound`/`reviewReceipt`, требования 0277 (review,
+  привязка, квитанция, независимый reviewer) применяются полностью.
+- **Остальные проверки сохранены.** Подпись/ключ, human-блок 0273,
+  независимость, schema/candidate/contract, red, decisions, эффекты, attack и
+  metadata не ослабляются. Legacy с испорченным review/подписью/без human
+  падает по соответствующей причине. Medium/low не затронуты.
+- **Проверка.** W7 `spec/checks/acceptance-grandfathering.mjs` в selftest и CI:
+  legacy без review → OK+WARN, новая без review → FAIL, валидный review → OK,
+  legacy spoilt → FAIL, medium/low → OK, маркер в новых записях.
+- **Версии.** `VERSION`/`package.json` — 2.8.31; `plugin/package.json` и
+  `PLUGIN_VERSION` — 0.9.46, панель не менялась.
+
 ## 2.8.30 — 2026-12-29 (панель 0.9.46) — удаление признаков успеха не открывает закрытие (R1 WF-P0-01, 0278)
 
 - **История вместо нового дерева.** Коммит, удаляющий зелёный

@@ -18,6 +18,7 @@ import { policyOf, modelLevel, familyOf, applyLevel } from './lib/policy.mjs';
 import { assessIndependence, LEVEL_RANK, requiredLevel } from './actor.mjs';
 import { validateReview } from './lib/review.mjs';
 import { normalizeReviewer } from './lib/review-receipt.mjs';
+import { acceptanceGeneration } from './lib/acceptance-policy.mjs';
 
 function parseArgs(argv) {
   const out = { _: [] };
@@ -142,10 +143,27 @@ function checkHumanAcceptorNode(record, contractMeta) {
 }
 
 /*
+ * 0279: есть ли в записи хоть какой-то след ревью. У старых v4-v6 записей
+ * бывает reviewBinding с bound:false и пустыми полями — это не ревью. Если же
+ * появился review, reviewReceipt, bound:true или непустой след привязки,
+ * запись проверяется по строгой политике 0277.
+ */
+function hasReviewEvidence(record) {
+  if (record.review !== undefined && record.review !== null) return true;
+  if (record.reviewReceipt !== undefined && record.reviewReceipt !== null) return true;
+  const binding = record.reviewBinding;
+  if (binding === undefined || binding === null) return false;
+  if (typeof binding !== 'object' || Array.isArray(binding)) return true;
+  if (binding.bound !== undefined && binding.bound !== null && binding.bound !== false) return true;
+  if (binding.allowedBy !== undefined && binding.allowedBy !== null && binding.allowedBy !== '') return true;
+  return typeof binding.note === 'string' && binding.note.trim() !== '';
+}
+
+/*
  * 2.8.29 (0276, WF-P0-01): high-risk принимается только с независимым ревью.
  * Запись обязана нести review, привязку к контракту и квитанцию; одного
- * human-ключа недостаточно. Исторические записи risk=high без review в
- * корпусе отсутствуют; правило действует для всех записей v4-v6.
+ * human-ключа недостаточно. С 0279 legacy-записи без маркера поколения и без
+ * review-следов не проверяются здесь: их отбор и WARN — в run().
  */
 function checkHighRiskReview(record) {
   const review = record.review;
@@ -328,6 +346,14 @@ function run() {
   const issuedBy = record.issuedBy || {};
   const actor = record.actor || {};
   const risk = record.risk;
+  /*
+   * 0279: legacy high-risk — только запись без маркера поколения и без
+   * review-следов. Новая запись всегда несёт маркер; legacy с review
+   * проверяется строго, чтобы испорченное ревью не проходило.
+   */
+  const legacyHighRisk = risk === 'high'
+    && acceptanceGeneration(record) === null
+    && !hasReviewEvidence(record);
 
   if (!actor.session && actor.kind !== 'human' && risk !== 'low') note('actor.session пуст: актор не аттестован');
   if (actor.attestedBy === 'declared' && risk !== 'low') note('attestedBy=declared допустим только для low');
@@ -375,7 +401,11 @@ function run() {
      * запись без него не доказательство человеческой приёмки.
      */
     checkHumanSignoff(record);
-    checkHighRiskReview(record);
+    if (legacyHighRisk) {
+      warnings.push('grandfathering: legacy high-risk-запись без review (нет acceptance-generation и review-следов) — требования review не применялись');
+    } else {
+      checkHighRiskReview(record);
+    }
     const active = Object.entries(record.bypasses || {}).filter(([, value]) => value === true);
     if (active.length) note('high-risk с активным обходом: ' + active.map(([key]) => key).join(', '));
   }
@@ -461,7 +491,7 @@ function run() {
    * не совпадает с executor/acceptor; квитанция должна называть того же
    * ревьюера. Иначе «независимое» ревью не доказано.
    */
-  if (record.risk === 'high' && taskFile) {
+  if (record.risk === 'high' && taskFile && !legacyHighRisk) {
     const metaMatch = taskFile.toString('utf8').match(/<!--\s*TASK-META\s*([\s\S]*?)-->/);
     let meta = null;
     if (metaMatch) {
