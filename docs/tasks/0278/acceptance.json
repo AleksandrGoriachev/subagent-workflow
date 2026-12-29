@@ -1,0 +1,226 @@
+{
+  "version": 6,
+  "status": "accepted",
+  "task": "0278",
+  "title": "2.8.30: guard/task-close не закрывают успешную работу после удаления evidence (R1 WF-P0-01)",
+  "risk": "medium",
+  "taskFileSha256": "a20d524002db80ccf5be2c3560f06c90453c380fea03f9fa02996668d3ede299",
+  "criteriaSha256": "1d806f3b77679a3b3d1d66350e163e247a861d8f2e439733879d394e7a25c238",
+  "criteriaJsonSha256": "3605be046948a7825d833e067c877abfdb6db403bc2d3d0a124311213addb754",
+  "contractCommit": "60d1bd810e1dda639b47e1bd4aa405c49bdbe270",
+  "baseCommit": "60d1bd810e1dda639b47e1bd4aa405c49bdbe270",
+  "candidateCommit": "6eafb1fa84902b5b66922ffaec9d9d354fd28002",
+  "tree": "0f25c0c2cc83670b3ce57a7daab888d3b4392639",
+  "worktreeDigest": "866bd46012614ce63ed808d197f81d312657b0b8301d1bac82c2f0add1e5758f",
+  "issuedBy": {
+    "kind": "agent",
+    "session": "session-0e7c632c-2793-4505-aa38-5f8892d938e0",
+    "model": "unknown"
+  },
+  "actor": {
+    "kind": "agent",
+    "session": "1ec592e9-ca57-4a91-99c7-ac8aa4ba7b65",
+    "model": "glm-5.3-flash",
+    "modelSource": "session-projcache",
+    "family": null,
+    "host": "PC3348",
+    "keyId": "agent-judge",
+    "attestedBy": "env",
+    "source": "DSH_SESSION_ID",
+    "sourceKind": "harness",
+    "node": "judge"
+  },
+  "independence": {
+    "level": "separate-session",
+    "basis": "harness",
+    "separateSession": true,
+    "reportWithheld": true,
+    "reportRead": "not-declared",
+    "reportReadVerified": false,
+    "reportReadReason": "",
+    "keyCustody": "agent-key",
+    "modelLevel": "unknown"
+  },
+  "acceptor": "judge",
+  "acceptorRun": {
+    "fresh": true,
+    "nonce": "4a4d4a7b6ff8ed7a2db43399381b2936",
+    "runKind": "accept",
+    "startedAt": "2026-12-29T12:37:06.938Z",
+    "finishedAt": "2026-12-29T12:38:13.054Z",
+    "durationMs": 66117,
+    "host": "PC3348",
+    "node": "v24.24.0",
+    "verifySha256": "0b75f7d4c8d865c1301aa001897005359ddca3824619e45b6e1d60f524ef76c3",
+    "verifyLogSha256": null
+  },
+  "effects": [],
+  "effectsRequired": false,
+  "effectConsistency": {
+    "checked": false,
+    "ok": true,
+    "mode": "fail",
+    "links": []
+  },
+  "bypasses": {
+    "allowMissingRed": false,
+    "allowManual": false,
+    "allowDirty": false,
+    "allowBaseMismatch": false
+  },
+  "red": {
+    "kind": "proven",
+    "noRed": null,
+    "baseSha": "60d1bd810e1dda639b47e1bd4aa405c49bdbe270",
+    "contractCommit": "60d1bd810e1dda639b47e1bd4aa405c49bdbe270",
+    "criteriaJsonSha256": "3605be046948a7825d833e067c877abfdb6db403bc2d3d0a124311213addb754",
+    "failed": 2,
+    "failedIds": [
+      "C1",
+      "C3"
+    ],
+    "redExpectation": {
+      "configured": true,
+      "ok": true,
+      "errors": [],
+      "mustFail": [
+        "C1",
+        "C3"
+      ],
+      "mustPass": [
+        "C2",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "noRed": null,
+      "checkDefects": [],
+      "reasonChecks": [
+        {
+          "id": "C1",
+          "ok": true,
+          "distance": 0,
+          "total": 12,
+          "window": 25
+        },
+        {
+          "id": "C3",
+          "ok": true,
+          "distance": 0,
+          "total": 10,
+          "window": 25
+        }
+      ],
+      "reasonWindow": 25
+    }
+  },
+  "checks": [
+    {
+      "id": "C1",
+      "command": "node spec/checks/closure-history-bypass.mjs",
+      "exitCode": 0,
+      "durationMs": 14263,
+      "passed": true
+    },
+    {
+      "id": "C2",
+      "command": "node spec/selftest.mjs",
+      "exitCode": 0,
+      "durationMs": 57708,
+      "passed": true
+    },
+    {
+      "id": "C3",
+      "command": "node tools/check-version.mjs",
+      "exitCode": 0,
+      "durationMs": 139,
+      "passed": true
+    },
+    {
+      "id": "C4",
+      "command": "node plugin/tools/test.mjs",
+      "exitCode": 0,
+      "durationMs": 65297,
+      "passed": true
+    },
+    {
+      "id": "C5",
+      "command": "node spec/checks/closure-accounting.mjs",
+      "exitCode": 0,
+      "durationMs": 505,
+      "passed": true
+    },
+    {
+      "id": "C6",
+      "command": "node spec/checks/guard-acceptance.mjs --all",
+      "exitCode": 0,
+      "durationMs": 62903,
+      "passed": true
+    }
+  ],
+  "executorRun": {
+    "session": "1ec592e9-ca57-4a91-99c7-ac8aa4ba7b65",
+    "node": null,
+    "model": null,
+    "source": "env",
+    "declared": "subagent:executor",
+    "at": "2026-12-29T12:36:24.096Z"
+  },
+  "executorSpawn": null,
+  "acceptedAt": "2026-12-29T12:38:13.285Z",
+  "humanSignoff": false,
+  "signedBy": null,
+  "securityReview": false,
+  "review": null,
+  "reviewReceipt": null,
+  "reviewBinding": {
+    "contractCommit": "60d1bd810e1dda639b47e1bd4aa405c49bdbe270",
+    "taskFileSha256": "a20d524002db80ccf5be2c3560f06c90453c380fea03f9fa02996668d3ede299",
+    "bound": false,
+    "allowedBy": null,
+    "note": null
+  },
+  "headDrift": {
+    "from": "60d1bd810e1dda639b47e1bd4aa405c49bdbe270",
+    "to": "28ef8fbd7fa5cb19ab124b7e13617aa3039b6f09",
+    "foreignCommits": 0,
+    "paths": [
+      ".github/workflows/ci.yml",
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "docs/tasks/0278/criteria.lock",
+      "docs/tasks/0278/executor-run.json",
+      "docs/tasks/0278/gates.jsonl",
+      "docs/tasks/0278/gates.jsonl.tip",
+      "docs/tasks/0278/red.json",
+      "docs/tasks/0278/verify.json",
+      "package.json",
+      "spec/SPEC.md",
+      "spec/scripts/lib/closure-policy.mjs",
+      "spec/scripts/task-close.mjs",
+      "spec/scripts/task-guard.mjs",
+      "spec/selftest.mjs"
+    ]
+  },
+  "decisions": {
+    "count": 3,
+    "digest": "0fd0ef92f01cca16ca70b25b15e0f40861c6b6322adb23230906db97facdb07d",
+    "assumed": [],
+    "confirmed": 3
+  },
+  "attack": null,
+  "releaseReady": true,
+  "notes": "Follow-up (вне объёма R1, не блокер): SPEC §7.1.7 и инвариант 1 task.md wording «проверка диапазона отклоняет… независимо от guard.enabled/guard.mode» шире реализации: --range при guard.enabled=false или mode=off выходит раньше (граница 2.6.87); enforcement-точки R1 (--staged в хуках и task-close) от флага не зависят — проверено пробами. Остаток: признаки успеха, никогда не попадавшие в коммиты (working-tree-only), историей не видны.",
+  "worktree": {
+    "headBefore": "28ef8fbd7fa5cb19ab124b7e13617aa3039b6f09",
+    "head": "28ef8fbd7fa5cb19ab124b7e13617aa3039b6f09",
+    "trackedChanges": 4,
+    "extras": [],
+    "stashes": []
+  },
+  "signatureAlgorithm": "ed25519",
+  "keyId": "agent-judge",
+  "publicKeyFingerprint": "90abeb0b5a9124b5",
+  "signature": "liIeZvSS+JrAMmnym3W2WeeMgfACbo7ebtYxLDHCBbFtOZx2uDGMMFdJq7pZW8kZbBwkLNNVP0OEyxH+y2nWAw=="
+}
